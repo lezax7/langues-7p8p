@@ -58,7 +58,20 @@ h1 small{display:block;font-size:.66rem;letter-spacing:.18em;color:var(--title-s
 .setrow{display:flex;gap:6px;flex-wrap:nowrap;align-items:center;justify-content:center;color:var(--mut)}
 .setrow .chip{padding:5px 9px;font-size:.78rem;white-space:nowrap}
 .topbar{display:flex;gap:5px;align-items:center;justify-content:center;flex-wrap:nowrap;width:100%}
-.topbar .chip{padding:4px 9px;font-size:1.15rem;line-height:1.2;flex:0 0 auto}
+.topbar{gap:8px;justify-content:space-between}
+.tgroup{display:flex;gap:8px}
+.topbar .chip{padding:5px 14px;font-size:1.25rem;line-height:1.2;text-align:center;flex:0 0 auto}
+.topbar .chip.vb{padding:5px 22px}
+#themes{position:relative}
+.vpop{position:absolute;top:100%;margin-top:6px;left:50%;transform:translateX(-50%);width:min(320px,92vw);background:var(--card);border:3px solid var(--edge);border-radius:20px;box-shadow:0 8px 0 var(--edge-d);padding:10px;z-index:15;display:flex;flex-direction:column;gap:8px}
+.vlist{display:flex;flex-direction:column;gap:5px;max-height:38vh;overflow:auto}
+.vspeed{display:flex;gap:5px}
+.vrow{flex:1;border:3px solid var(--edge);background:var(--panel);color:var(--ink);border-radius:14px;padding:8px 10px;font-weight:800;font-size:.9rem;text-align:left;cursor:pointer;font-family:inherit}
+.vspeed .vrow{text-align:center;padding:8px 2px;font-size:.78rem}
+.vrow small{color:var(--mut);font-weight:700;margin-left:4px}
+.vrow.on{background:var(--main);border-color:var(--main);color:var(--main-ink)}
+.vrow.on small{color:var(--main-ink);opacity:.8}
+.vmore{color:var(--mut);text-align:center}
 .topbar select{font-size:.8rem;font-weight:800;padding:7px 4px;min-width:0;flex:1 1 0;max-width:132px;border-radius:14px;border:3px solid var(--edge);background:var(--panel);color:var(--ink)}
 nav{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:10px 0}
 nav button{border:3px solid var(--bd);border-radius:18px;padding:6px 0;background:var(--nav-bg);color:var(--ink);font-size:.62rem;font-weight:800;box-shadow:0 3px 0 var(--edge);cursor:pointer}
@@ -3667,23 +3680,26 @@ function applyTheme(t) {
   renderSettings();
 }
 let settingsOpen = false;
+let voiceMenu = false;
 function renderSettings() {
   const t = curTheme;
   try { if (!voices.length) loadVoices(); pickDefault(); } catch (e) {}
   const sfxl = v => v.lang.replace('_', '-').slice(-2).toUpperCase();
-  const vopts = voices.map((v, i) => `<option value='${i}' ${v.name === VOICE.name ? 'selected' : ''}>${v.name} · ${sfxl(v)}</option>`).join('') + `<option value='all'>${showAllVoices ? '↩ Voix choisies' : '… Toutes les voix'}</option>`;
-  const rate = VOICE.rate;
-  $('themes').innerHTML = `<div class='topbar'>` + THEMES.map(x => `<span class='chip ${x.id === t ? 'on' : ''}' data-t='${x.id}' title='${x.n}'>${x.n.split(' ')[0]}</span>`).join('') +
-    `<select id='vsel' aria-label='Voix'>${voices.length ? vopts : `<option value=''>Voix auto</option>`}</select>` +
-    `<select id='vrate' aria-label='Vitesse'><option value='0.6' ${rate === 0.6 ? 'selected' : ''}>🐢 Très lent</option><option value='0.75' ${rate === 0.75 ? 'selected' : ''}>🐢 Lent</option><option value='0.9' ${rate === 0.9 ? 'selected' : ''}>🚶 Normal</option></select></div>`;
+  const rows = voices.map((v, i) => `<button class='vrow ${v.name === VOICE.name ? 'on' : ''}' data-v='${i}'>${v.name} <small>${sfxl(v)}</small></button>`).join('') + `<button class='vrow vmore' data-v='all'>${showAllVoices ? '↩ Voix choisies' : '… Toutes les voix'}</button>`;
+  const rates = [[0.6, '🐢 Très lent'], [0.75, '🐢 Lent'], [0.9, '🚶 Normal']];
+  $('themes').innerHTML = `<div class='topbar'><div class='tgroup'>` + THEMES.map(x => `<span class='chip ${x.id === t ? 'on' : ''}' data-t='${x.id}' title='${x.n}'>${x.n.split(' ')[0]}</span>`).join('') +
+    `</div><span class='chip vb ${voiceMenu ? 'on' : ''}' id='vbtn' title='Voix et vitesse'>🔊</span></div>` +
+    (voiceMenu ? `<div class='vpop'><div class='vlist'>${voices.length ? rows : `<div class='sub'>Voix automatique</div>`}</div><div class='vspeed'>${rates.map(x => `<button class='vrow ${VOICE.rate === x[0] ? 'on' : ''}' data-r='${x[0]}'>${x[1]}</button>`).join('')}</div></div>` : '');
   $('themes').querySelectorAll('.chip[data-t]').forEach(c => { c.onclick = () => applyTheme(c.dataset.t); });
-  $('vsel').onchange = () => {
-    const i = $('vsel').value;
-    if (i === 'all') { showAllVoices = !showAllVoices; loadVoices(); renderSettings(); return; }
-    if (i !== '' && voices[+i]) { VOICE.name = voices[+i].name; saveVoice(); speak('Hello! Can you understand me?'); }
-  };
-  $('vrate').onchange = () => { VOICE.rate = +$('vrate').value; saveVoice(); speak('Hello! Can you understand me?'); };
+  $('vbtn').onclick = e => { e.stopPropagation(); voiceMenu = !voiceMenu; renderSettings(); };
+  $('themes').querySelectorAll('[data-v]').forEach(bn => { bn.onclick = e => {
+    e.stopPropagation();
+    if (bn.dataset.v === 'all') { showAllVoices = !showAllVoices; loadVoices(); renderSettings(); return; }
+    VOICE.name = voices[+bn.dataset.v].name; saveVoice(); renderSettings(); speak('Hello! Can you understand me?');
+  }; });
+  $('themes').querySelectorAll('[data-r]').forEach(bn => { bn.onclick = e => { e.stopPropagation(); VOICE.rate = +bn.dataset.r; saveVoice(); renderSettings(); speak('Hello! Can you understand me?'); }; });
 }
+document.addEventListener('click', e => { if (voiceMenu && !e.target.closest('#themes')) { voiceMenu = false; renderSettings(); } });
 function renderNav() {
   $('nav').innerHTML = MODES.map(m => `<button class='${m.id === mode ? 'on' : ''}' data-m='${m.id}'><span class='e'>${iconFor(m)}</span>${m.name}</button>`).join('');
   $('nav').querySelectorAll('button').forEach(b => {
