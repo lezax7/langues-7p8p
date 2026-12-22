@@ -3526,7 +3526,7 @@ const iconFor = m => curTheme === 'kawaii' ? chibi(m.id) : m.e;
 function applyTheme(t) {
   curTheme = t;
   document.body.className = t === 'ocean' ? '' : 't-' + t;
-  try { localStorage.setItem('vocab-theme2', t); } catch (e) {}
+  try { localStorage.setItem('vocab-theme4', t); } catch (e) {}
   const mm = MODES.find(x => x.id === mode);
   if (mm && $('mascot')) $('mascot').innerHTML = iconFor(mm);
   if ($('nav')) renderNav();
@@ -3539,10 +3539,33 @@ function renderNav() {
     b.onclick = () => { mode = b.dataset.m; streak = 0; renderNav(); renderFilters(); next(); };
   });
 }
+let filtersOpen = false;
+function selSummary() {
+  const parts = [];
+  Object.keys(VOCAB).forEach(b => {
+    const us = Object.keys(VOCAB[b]).filter(u => sel[b + '-' + u]);
+    if (!us.length) return;
+    if (us.length === Object.keys(VOCAB[b]).length) { parts.push(b + ' · tout'); return; }
+    const nums = us.map(Number).sort((a, c) => a - c), rs = [];
+    let a0 = nums[0], p0 = nums[0];
+    for (let i = 1; i <= nums.length; i++) {
+      if (nums[i] === p0 + 1) { p0 = nums[i]; continue; }
+      rs.push(a0 === p0 ? '' + a0 : a0 + '-' + p0);
+      a0 = p0 = nums[i];
+    }
+    parts.push(b + ' · unité' + (nums.length > 1 ? 's ' : ' ') + rs.join(', '));
+  });
+  return parts.length ? parts.join('  |  ') : 'Aucune unité choisie';
+}
 function renderFilters() {
   const f = $('filters');
   if (mode === 'lexique') { f.innerHTML = ''; return; }
-  let h = '';
+  let h = `<div class='chips' style='justify-content:center'><span class='chip on' id='ftoggle'>📚 ${selSummary()} ${filtersOpen ? '▲' : '▼'}</span></div>`;
+  if (!filtersOpen) {
+    f.innerHTML = h;
+    $('ftoggle').onclick = () => { filtersOpen = true; renderFilters(); };
+    return;
+  }
   Object.keys(VOCAB).forEach(b => {
     const us = Object.keys(VOCAB[b]);
     const all = us.every(u => sel[b + '-' + u]);
@@ -3551,8 +3574,10 @@ function renderFilters() {
     h += `</div>`;
   });
   h += `<div class='chips'><span class='chip ${withPhrases ? 'on' : ''}' data-p='1'>Avec les phrases</span></div>`;
-  f.innerHTML = h;
-  f.querySelectorAll('.chip').forEach(c => {
+  f.innerHTML = h + `<div class='chips' style='justify-content:center'><span class='chip' id='fclose'>OK, c'est choisi ✔</span></div>`;
+  $('ftoggle').onclick = () => { filtersOpen = false; renderFilters(); };
+  $('fclose').onclick = () => { filtersOpen = false; renderFilters(); };
+  f.querySelectorAll('.chip[data-b],.chip[data-k],.chip[data-p]').forEach(c => {
     c.onclick = () => {
       if (c.dataset.b) {
         const b = c.dataset.b, us = Object.keys(VOCAB[b]);
@@ -3774,25 +3799,25 @@ function cards() {
   $('b3').onclick = () => { if (back) say(`Pas de souci, on le reverra !`); next(back); };
 }
 
-const NOVELTY = ['Albert', 'Bad News', 'Bahh', 'Bells', 'Boing', 'Bubbles', 'Cellos', 'Good News', 'Jester', 'Organ', 'Superstar', 'Trinoids', 'Whisper', 'Wobble', 'Zarvox', 'Fred', 'Junior', 'Ralph', 'Kathy'];
+const NOVELTY = ['Albert', 'Bad News', 'Bahh', 'Bells', 'Boing', 'Bubbles', 'Cellos', 'Good News', 'Jester', 'Organ', 'Superstar', 'Trinoids', 'Whisper', 'Wobble', 'Zarvox', 'Fred', 'Junior', 'Ralph', 'Kathy', 'Daniel'];
 const VOICE = { name: '', rate: 0.75 };
 let voices = [], voiceOpen = false, showAllVoices = false;
 function loadVoices() {
   try {
     voices = speechSynthesis.getVoices().filter(v => v.lang.toLowerCase().indexOf('en') === 0 && !NOVELTY.some(n => v.name.indexOf(n) === 0));
     voices.sort((a, b) => (a.lang + a.name).localeCompare(b.lang + b.name));
-    const ORDER = ['Karen', 'Tessa', 'Daniel', 'Samantha', 'Moira', 'Fiona', 'Rishi', 'Arthur', 'Martha', 'Aaron', 'Nicky', 'Google'];
+    const ORDER = ['Samantha', 'Karen', 'Tessa', 'Moira', 'Fiona', 'Rishi', 'Arthur', 'Martha', 'Aaron', 'Nicky', 'Google'];
     const rank = v => { const i = ORDER.findIndex(n => v.name.indexOf(n) === 0); return i < 0 ? 99 : i; };
     const fav = voices.filter(v => rank(v) < 99).sort((a, b) => rank(a) - rank(b)).slice(0, 7);
     if (fav.length && !showAllVoices) voices = fav;
   } catch (e) { voices = []; }
 }
 function saveVoice() {
-  try { localStorage.setItem('vocab-voice', JSON.stringify(VOICE)); } catch (e) {}
+  try { localStorage.setItem('vocab-voice2', JSON.stringify(VOICE)); } catch (e) {}
 }
 function loadVoice() {
   try {
-    const s = JSON.parse(localStorage.getItem('vocab-voice') || 'null');
+    const s = JSON.parse(localStorage.getItem('vocab-voice2') || 'null');
     if (s) { VOICE.name = s.name || ''; VOICE.rate = s.rate || 0.75; }
   } catch (e) {}
 }
@@ -3800,7 +3825,7 @@ function pickDefault() {
   try {
     if (!voices.length) loadVoices();
     if (!voices.some(v => v.name === VOICE.name)) {
-      const f = voices.find(v => v.name.indexOf('Karen') === 0) || voices.find(v => v.name.indexOf('Tessa') === 0) || voices[0];
+      const f = voices.find(v => v.name.indexOf('Samantha') === 0) || voices.find(v => v.name.indexOf('Karen') === 0) || voices.find(v => v.name.indexOf('Tessa') === 0) || voices[0];
       if (f) VOICE.name = f.name;
     }
   } catch (e) {}
@@ -4018,7 +4043,7 @@ function lexique() {
 }
 
 load();
-let th = 'ocean'; try { th = localStorage.getItem('vocab-theme2') || 'ocean'; } catch (e) {}
+let th = 'ocean'; try { th = localStorage.getItem('vocab-theme4') || 'ocean'; } catch (e) {}
 if (!THEMES.some(x => x.id === th)) th = 'ocean';
 applyTheme(th);
 $('stars').textContent = '⭐ ' + stars;
