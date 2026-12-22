@@ -52,8 +52,14 @@ h1 small{display:block;font-size:.66rem;letter-spacing:.18em;color:var(--title-s
 .lvstats div{flex:1;background:var(--field);border:2px solid var(--edge);border-radius:14px;padding:6px 2px}
 .lvstats b{display:block;font-size:1.3rem;color:var(--title)}
 .lvstats span{font-size:.7rem;color:var(--mut);font-weight:800}
-#themes{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;margin:2px 0 4px;font-size:.75rem;color:var(--mut);font-weight:800}
-#themes .chip{padding:3px 10px;font-size:.78rem}
+#themes{display:flex;flex-direction:column;align-items:center;gap:8px;justify-content:center;align-items:center;margin:2px 0 4px;font-size:.75rem;color:var(--mut);font-weight:800}
+#themes .chip{padding:4px 11px;font-size:.82rem}
+.setbox{width:100%;max-width:520px;background:var(--card);border:3px solid var(--edge);border-radius:20px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.setrow{display:flex;gap:6px;flex-wrap:nowrap;align-items:center;justify-content:center;color:var(--mut)}
+.setrow .chip{padding:5px 9px;font-size:.78rem;white-space:nowrap}
+.topbar{display:flex;gap:5px;align-items:center;justify-content:center;flex-wrap:nowrap;width:100%}
+.topbar .chip{padding:4px 9px;font-size:1.15rem;line-height:1.2;flex:0 0 auto}
+.topbar select{font-size:.8rem;font-weight:800;padding:7px 4px;min-width:0;flex:1 1 0;max-width:132px;border-radius:14px;border:3px solid var(--edge);background:var(--panel);color:var(--ink)}
 nav{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:10px 0}
 nav button{border:3px solid var(--bd);border-radius:18px;padding:6px 0;background:var(--nav-bg);color:var(--ink);font-size:.62rem;font-weight:800;box-shadow:0 3px 0 var(--edge);cursor:pointer}
 nav button .e{display:block;font-size:1.4rem}
@@ -3663,11 +3669,20 @@ function applyTheme(t) {
 let settingsOpen = false;
 function renderSettings() {
   const t = curTheme;
-  $('themes').innerHTML = `<span class='chip' id='settoggle'>⚙️ Réglages ${settingsOpen ? '▲' : '▼'}</span>` + (settingsOpen ? `<span>Style :</span>` + THEMES.map(x => `<span class='chip ${x.id === t ? 'on' : ''}' data-t='${x.id}'>${x.n}</span>`).join('') : '');
-  $('settoggle').onclick = () => { settingsOpen = !settingsOpen; renderSettings(); };
+  try { if (!voices.length) loadVoices(); pickDefault(); } catch (e) {}
+  const sfxl = v => v.lang.replace('_', '-').slice(-2).toUpperCase();
+  const vopts = voices.map((v, i) => `<option value='${i}' ${v.name === VOICE.name ? 'selected' : ''}>${v.name} · ${sfxl(v)}</option>`).join('') + `<option value='all'>${showAllVoices ? '↩ Voix choisies' : '… Toutes les voix'}</option>`;
+  const rate = VOICE.rate;
+  $('themes').innerHTML = `<div class='topbar'>` + THEMES.map(x => `<span class='chip ${x.id === t ? 'on' : ''}' data-t='${x.id}' title='${x.n}'>${x.n.split(' ')[0]}</span>`).join('') +
+    `<select id='vsel' aria-label='Voix'>${voices.length ? vopts : `<option value=''>Voix auto</option>`}</select>` +
+    `<select id='vrate' aria-label='Vitesse'><option value='0.6' ${rate === 0.6 ? 'selected' : ''}>🐢 Très lent</option><option value='0.75' ${rate === 0.75 ? 'selected' : ''}>🐢 Lent</option><option value='0.9' ${rate === 0.9 ? 'selected' : ''}>🚶 Normal</option></select></div>`;
   $('themes').querySelectorAll('.chip[data-t]').forEach(c => { c.onclick = () => applyTheme(c.dataset.t); });
-  const vb = $('voicebox');
-  if (vb) vb.style.display = settingsOpen ? '' : 'none';
+  $('vsel').onchange = () => {
+    const i = $('vsel').value;
+    if (i === 'all') { showAllVoices = !showAllVoices; loadVoices(); renderSettings(); return; }
+    if (i !== '' && voices[+i]) { VOICE.name = voices[+i].name; saveVoice(); speak('Hello! Can you understand me?'); }
+  };
+  $('vrate').onchange = () => { VOICE.rate = +$('vrate').value; saveVoice(); speak('Hello! Can you understand me?'); };
 }
 function renderNav() {
   $('nav').innerHTML = MODES.map(m => `<button class='${m.id === mode ? 'on' : ''}' data-m='${m.id}'><span class='e'>${iconFor(m)}</span>${m.name}</button>`).join('');
@@ -3982,27 +3997,10 @@ function accent(l) {
   const m = { 'EN-GB': '🇬🇧 Anglais (Angleterre)', 'EN-US': '🇺🇸 Américain', 'EN-AU': '🇦🇺 Australien', 'EN-IE': '🇮🇪 Irlandais', 'EN-ZA': '🇿🇦 Sud-africain', 'EN-IN': '🇮🇳 Indien', 'EN-SC': '🏴 Écossais', 'EN-CA': '🇨🇦 Canadien', 'EN-NZ': '🇳🇿 Néo-zélandais' };
   return m[c] || c;
 }
-function renderVoicePanel() {
-  pickDefault();
-  const b = $('voicebox');
-  if (!voiceOpen) {
-    b.innerHTML = `<span class='chip' id='vtoggle'>🔊 Voix et vitesse</span>`;
-    $('vtoggle').onclick = () => { loadVoices(); voiceOpen = true; renderVoicePanel(); };
-    return;
-  }
-  const opts = [`<option value=''>Voix automatique</option>`].concat(voices.map((v, i) => `<option value='${i}' ${v.name === VOICE.name ? 'selected' : ''}>${accent(v.lang)} ${v.name}</option>`)).join('');
-  b.innerHTML = `<div class='item' style='flex-direction:column;align-items:stretch'><div class='sub'>Choisis un accent. Il n'y a que les voix installées sur l'appareil : sur iPhone, Réglages, Accessibilité, Contenu énoncé, Voix, Anglais, pour en télécharger d'autres.</div><select id='vsel' style='font-size:1rem;padding:8px'>${opts}</select><select id='vrate' style='font-size:1rem;padding:8px;margin-top:6px'><option value='0.6'>Très lent</option><option value='0.75'>Lent</option><option value='0.9'>Normal</option></select><div style='text-align:center'><span class='chip' id='vall'>${showAllVoices ? 'Voix choisies' : 'Voir toutes les voix'}</span><br><button class='btn soft' id='vtest'>🔊 Tester</button><button class='btn' id='vclose'>OK</button></div></div>`;
-  $('vrate').value = String(VOICE.rate);
-  $('vsel').onchange = () => { const i = $('vsel').value; VOICE.name = i === '' ? '' : voices[+i].name; saveVoice(); speak('Hello! Can you understand me?'); };
-  $('vrate').onchange = () => { VOICE.rate = +$('vrate').value; saveVoice(); speak('Hello! Can you understand me?'); };
-  $('vall').onclick = () => { showAllVoices = !showAllVoices; loadVoices(); renderVoicePanel(); };
-  $('vtest').onclick = () => speak('The weather is beautiful today.');
-  $('vclose').onclick = () => { voiceOpen = false; renderVoicePanel(); };
-}
-$('themes').insertAdjacentHTML('afterend', `<div id='voicebox' style='margin:6px 0;display:none;text-align:center'></div>`);
+function renderVoicePanel() { renderSettings(); }
 loadVoice();
 loadVoices();
-try { speechSynthesis.onvoiceschanged = () => { loadVoices(); if (voiceOpen) renderVoicePanel(); }; } catch (e) {}
+try { speechSynthesis.onvoiceschanged = () => { loadVoices(); renderSettings(); }; } catch (e) {}
 renderVoicePanel();
 
 function parler() {
