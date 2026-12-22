@@ -3686,10 +3686,9 @@ function renderSettings() {
   try { if (!voices.length) loadVoices(); pickDefault(); } catch (e) {}
   const sfxl = v => v.lang.replace('_', '-').slice(-2).toUpperCase();
   const rows = voices.map((v, i) => `<button class='vrow ${v.name === VOICE.name ? 'on' : ''}' data-v='${i}'>${v.name} <small>${sfxl(v)}</small></button>`).join('') + `<button class='vrow vmore' data-v='all'>${showAllVoices ? '↩ Voix choisies' : '… Toutes les voix'}</button>`;
-  const rates = [[0.6, '🐢 Très lent'], [0.75, '🐢 Lent'], [0.9, '🚶 Normal']];
   $('themes').innerHTML = `<div class='topbar'><div class='tgroup'>` + THEMES.map(x => `<span class='chip ${x.id === t ? 'on' : ''}' data-t='${x.id}' title='${x.n}'>${x.n.split(' ')[0]}</span>`).join('') +
     `</div><span class='chip vb ${voiceMenu ? 'on' : ''}' id='vbtn' title='Voix et vitesse'>🔊</span></div>` +
-    (voiceMenu ? `<div class='vpop'><div class='vlist'>${voices.length ? rows : `<div class='sub'>Voix automatique</div>`}</div><div class='vspeed'>${rates.map(x => `<button class='vrow ${VOICE.rate === x[0] ? 'on' : ''}' data-r='${x[0]}'>${x[1]}</button>`).join('')}</div></div>` : '');
+    (voiceMenu ? `<div class='vpop'><div class='vlist'>${voices.length ? rows : `<div class='sub'>Voix automatique</div>`}</div></div>` : '');
   $('themes').querySelectorAll('.chip[data-t]').forEach(c => { c.onclick = () => applyTheme(c.dataset.t); });
   $('vbtn').onclick = e => { e.stopPropagation(); voiceMenu = !voiceMenu; renderSettings(); };
   $('themes').querySelectorAll('[data-v]').forEach(bn => { bn.onclick = e => {
@@ -3697,8 +3696,7 @@ function renderSettings() {
     if (bn.dataset.v === 'all') { showAllVoices = !showAllVoices; loadVoices(); renderSettings(); return; }
     VOICE.name = voices[+bn.dataset.v].name; saveVoice(); renderSettings(); speak('Hello! Can you understand me?');
   }; });
-  $('themes').querySelectorAll('[data-r]').forEach(bn => { bn.onclick = e => { e.stopPropagation(); VOICE.rate = +bn.dataset.r; saveVoice(); renderSettings(); speak('Hello! Can you understand me?'); }; });
-}
+  }
 document.addEventListener('click', e => { if (voiceMenu && !e.target.closest('#themes')) { voiceMenu = false; renderSettings(); } });
 function renderNav() {
   $('nav').innerHTML = MODES.map(m => `<button class='${m.id === mode ? 'on' : ''}' data-m='${m.id}'><span class='e'>${iconFor(m)}</span>${m.name}</button>`).join('');
@@ -3973,26 +3971,26 @@ function loadVoices() {
   try {
     voices = speechSynthesis.getVoices().filter(v => v.lang.toLowerCase().indexOf('en') === 0 && !NOVELTY.some(n => v.name.indexOf(n) === 0));
     voices.sort((a, b) => (a.lang + a.name).localeCompare(b.lang + b.name));
-    const ORDER = ['Samantha', 'Karen', 'Tessa', 'Moira', 'Fiona', 'Rishi', 'Arthur', 'Martha', 'Aaron', 'Nicky', 'Google'];
+    const ORDER = ['Moira', 'Samantha', 'Karen', 'Tessa', 'Fiona', 'Rishi', 'Arthur', 'Martha', 'Aaron', 'Nicky', 'Google'];
     const rank = v => { const i = ORDER.findIndex(n => v.name.indexOf(n) === 0); return i < 0 ? 99 : i; };
     const fav = voices.filter(v => rank(v) < 99).sort((a, b) => rank(a) - rank(b)).slice(0, 7);
     if (fav.length && !showAllVoices) voices = fav;
   } catch (e) { voices = []; }
 }
 function saveVoice() {
-  try { localStorage.setItem('vocab-voice2', JSON.stringify(VOICE)); } catch (e) {}
+  try { localStorage.setItem('vocab-voice3', JSON.stringify(VOICE)); } catch (e) {}
 }
 function loadVoice() {
   try {
-    const s = JSON.parse(localStorage.getItem('vocab-voice2') || 'null');
-    if (s) { VOICE.name = s.name || ''; VOICE.rate = s.rate || 0.75; }
+    const s = JSON.parse(localStorage.getItem('vocab-voice3') || 'null');
+    if (s) { VOICE.name = s.name || ''; }
   } catch (e) {}
 }
 function pickDefault() {
   try {
     if (!voices.length) loadVoices();
     if (!voices.some(v => v.name === VOICE.name)) {
-      const f = voices.find(v => v.name.indexOf('Samantha') === 0) || voices.find(v => v.name.indexOf('Karen') === 0) || voices.find(v => v.name.indexOf('Tessa') === 0) || voices[0];
+      const f = voices.find(v => v.name.indexOf('Moira') === 0) || voices.find(v => v.name.indexOf('Samantha') === 0) || voices.find(v => v.name.indexOf('Karen') === 0) || voices.find(v => v.name.indexOf('Tessa') === 0) || voices[0];
       if (f) VOICE.name = f.name;
     }
   } catch (e) {}
