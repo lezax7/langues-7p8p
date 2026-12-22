@@ -1,0 +1,1262 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cuisine Airfryer</title>
+<meta name="description" content="Recettes familiales pour l'airfryer Philips NA565, par région.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f3ec; --surface:#fffdf9; --surface2:#efe8dc; --ink:#1f1b16; --muted:#6f665b; --line:#e2d9cb;
+  --accent:#c2410c; --accent-ink:#fff;
+  --airfry:#c2410c; --steamfry:#0f766e; --steam:#2563eb;
+  --europe:#2f5fb3; --asie:#c0392b; --amerique:#d97706; --orient:#0f766e; --bases:#78716c;
+  --shadow:0 1px 2px rgba(0,0,0,.05),0 4px 14px rgba(0,0,0,.06);
+  --radius:16px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#16130f; --surface:#211d18; --surface2:#2c2620; --ink:#f3ede4; --muted:#a89e90; --line:#3a332b;
+    --accent:#fb923c; --accent-ink:#1a120b;
+    --airfry:#fb923c; --steamfry:#2dd4bf; --steam:#60a5fa;
+    --europe:#7fa6f0; --asie:#f28b82; --amerique:#fbbf24; --orient:#5eead4; --bases:#a8a29e;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.3);
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:700;line-height:1.15;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+header.top{padding:28px 0 8px}
+header.top h1{font-size:clamp(28px,6vw,40px)}
+header.top p{margin:6px 0 0;color:var(--muted)}
+.search{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0 8px}
+.search input{width:100%;padding:13px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;outline:none}
+.search input:focus{border-color:var(--accent)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1px solid var(--line);background:var(--surface);padding:7px 14px;border-radius:999px;font-size:14px;font-weight:500;white-space:nowrap;display:inline-flex;align-items:center;gap:7px}
+.chip .dot{width:9px;height:9px;border-radius:50%}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filters{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:10px 12px 6px;margin:4px 0 10px;box-shadow:var(--shadow)}
+.frow{display:flex;flex-direction:column;gap:2px;padding:4px 0}
+.flabel{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.frow .chips{padding:2px 0 4px}
+.frow .chip{background:var(--surface2);border-color:transparent;padding:6px 12px;font-size:13.5px}
+.frow .chip.on{background:var(--ink);color:var(--bg)}
+.clear{background:none;border:0;color:var(--accent);font-weight:600;font-size:14px;padding:6px 0}
+.tags{display:flex;flex-wrap:wrap;gap:5px}
+.tags span{font-size:12px;padding:2px 8px;border-radius:999px;background:var(--surface2);color:var(--muted)}
+.count{color:var(--muted);font-size:14px;margin:6px 0 12px}
+.section-title{display:flex;align-items:center;gap:10px;margin:22px 0 12px;font-size:22px}
+.section-title .bar{width:6px;height:22px;border-radius:3px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;text-align:left;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px;position:relative;transition:transform .12s ease}
+.card:active{transform:scale(.98)}
+.card .region{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.card h3{font-size:19px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--muted)}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600;color:#fff}
+.b-Airfry{background:var(--airfry)} .b-Steamfry{background:var(--steamfry)} .b-Steam{background:var(--steam)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .badge{color:#111}}
+.fav{position:absolute;top:10px;right:10px;background:var(--surface)!important;border-radius:50%!important;width:34px;height:34px;display:grid;place-items:center;box-shadow:var(--shadow);font-size:20px;line-height:1;color:var(--accent);background:none;border:0;padding:4px}
+.ill-wrap{height:128px;margin:-16px -16px 4px;border-radius:var(--radius) var(--radius) 0 0;overflow:hidden;line-height:0}
+.ill{display:block;width:100%;height:100%}
+.ill-big .ill{height:auto;aspect-ratio:240/130;max-height:220px}
+.ill-big{margin:-20px -20px 14px;overflow:hidden;line-height:0}
+.ph{display:block;width:100%;height:100%;object-fit:cover;background:var(--surface2)}
+.ill-big .ph{height:auto;aspect-ratio:16/9;max-height:300px}
+.credit{font-size:12px;color:var(--muted);margin:10px 0 0}
+.credit a{color:inherit}
+.cart-btn{margin-top:14px;width:100%;justify-content:center;padding:11px 14px;font-size:15px}
+.cart-actions{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.cart-actions .tbtn{margin:0}
+.cart-recipes{list-style:none;margin:0;padding:0}
+.cart-recipes li{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.cart-recipes li:last-child{border-bottom:0}
+.cart-recipes a{flex:1;color:var(--ink);font-weight:500;text-decoration:none}
+.cart-recipes span{color:var(--muted);font-size:14px}
+.cart-recipes button{border:0;background:var(--surface2);border-radius:50%;width:30px;height:30px}
+.shop{margin-bottom:12px}
+.shop-list li{align-items:flex-start}
+.shop-list .box{flex:0 0 22px;height:22px;border:2px solid var(--line);border-radius:6px;display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--accent)}
+.shop-list .q{flex:0 0 84px}
+.shop-list small{display:block;color:var(--muted);font-size:12px}
+.cbadge{position:absolute;top:4px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--accent);color:var(--accent-ink);font-size:11px;font-weight:700;display:none;place-items:center}
+.empty{padding:40px 0;text-align:center;color:var(--muted)}
+/* recipe view */
+.back{display:inline-flex;align-items:center;gap:6px;margin:18px 0 10px;background:none;border:0;color:var(--muted);font-weight:500;padding:6px 0}
+.rhead{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);border-top:6px solid var(--rc);overflow:hidden}
+.rhead h2{font-size:clamp(26px,5vw,34px);margin:6px 0 10px}
+.rhead .note{margin:12px 0 0;color:var(--muted)}
+.cols{display:grid;grid-template-columns:1fr;gap:16px;margin-top:16px}
+@media (min-width:820px){.cols{grid-template-columns:340px 1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.panel h3{font-size:20px;margin-bottom:12px}
+.servings{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.servings button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--surface2);font-size:20px;line-height:1}
+.servings b{min-width:90px;text-align:center}
+ul.ing{list-style:none;margin:0;padding:0}
+ul.ing li{display:flex;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);cursor:pointer}
+ul.ing li:last-child{border-bottom:0}
+ul.ing .q{flex:0 0 104px;font-weight:600}
+ul.ing li.done{opacity:.4;text-decoration:line-through}
+ol.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line)}
+ol.steps li:last-child{border-bottom:0}
+ol.steps li::before{content:counter(s);width:28px;height:28px;border-radius:50%;background:var(--surface2);display:grid;place-items:center;font-weight:600;font-size:14px}
+.tbtn{margin-top:8px;display:inline-flex;align-items:center;gap:6px;border:0;border-radius:999px;padding:7px 14px;background:var(--accent);color:var(--accent-ink);font-weight:600;font-size:14px}
+/* timers */
+.timers{position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom));z-index:20;display:flex;flex-direction:column;gap:6px;padding:0 12px 8px;pointer-events:none}
+.timer{pointer-events:auto;max-width:520px;margin:0 auto;width:100%;display:flex;align-items:center;gap:12px;background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 14px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.timer .t{font-variant-numeric:tabular-nums;font-weight:700;font-size:20px;min-width:66px}
+.timer .l{flex:1;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.timer button{background:none;border:1px solid currentColor;border-radius:999px;padding:4px 12px;font-size:13px;color:inherit}
+.timer.ring{background:var(--accent);color:var(--accent-ink);animation:pulse 1s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(194,65,12,.35)}}
+.timer button[data-next]{background:var(--accent-ink);color:var(--accent);border-color:var(--accent-ink);font-weight:700;padding:8px 16px;font-size:15px}
+/* nav */
+nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--surface);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom)}
+nav.bottom a{flex:1;max-width:140px;text-align:center;padding:10px 4px 12px;color:var(--muted);text-decoration:none;font-size:13px;font-weight:600}
+nav.bottom a.on{color:var(--accent)}
+nav.bottom svg{display:block;margin:0 auto 3px;width:22px;height:22px}
+/* tables */
+.tbl{width:100%;border-collapse:collapse;background:var(--surface);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.tbl th,.tbl td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--line);font-size:15px;vertical-align:top}
+.tbl th{background:var(--surface2);font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.tbl tr:last-child td{border-bottom:0}
+@media (max-width:640px){
+  .tbl thead{display:none}
+  .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%}
+  .tbl tr{border-bottom:1px solid var(--line);padding:8px 0}
+  .tbl td{border:0;padding:4px 14px}
+  .tbl td::before{content:attr(data-l);display:block;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+}
+.menu-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+.menu-card h3{font-size:19px;margin:4px 0 12px}
+.zones{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.zone{background:var(--surface2);border-radius:12px;padding:10px 12px;text-align:left;border:0}
+.zone small{display:block;color:var(--muted);font-size:12px;font-weight:600;text-transform:uppercase}
+.zone b{display:block;margin:2px 0}
+.prose{max-width:720px}
+.prose h3{font-size:21px;margin:24px 0 8px}
+.prose li{margin:5px 0}
+.pagehead{margin:26px 0 14px}
+.pagehead h2{font-size:clamp(26px,5vw,34px)}
+.pagehead p{color:var(--muted);margin:6px 0 0}
+</style>
+</head>
+<body>
+<main id="app" style="padding-bottom:90px"></main>
+<div class="timers" id="timers"></div>
+<nav class="bottom" id="nav">
+  <a href="#/" data-r="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2.5z"/><path d="M8 7h7M8 11h5"/></svg>Recettes</a>
+  <a href="#/menus" data-r="menus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M12 5v14"/></svg>Menus</a>
+  <a href="#/courses" data-r="courses" style="position:relative"><span id="cartBadge" class="cbadge"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11h11l2-8H6.2"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg>Courses</a>
+  <a href="#/memo" data-r="memo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>Temps</a>
+  <a href="#/guide" data-r="guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>Guide</a>
+</nav>
+
+<script>
+/* ===================== DONNÉES ===================== */
+/* Format : ingrédients "quantité|unité|nom" (quantité vide = sans quantité).
+   Étapes : texte, avec "@minutes" à la fin pour afficher un minuteur. */
+const REGIONS = {
+  europe:{nom:"Europe",c:"--europe"}, asie:{nom:"Asie",c:"--asie"}, amerique:{nom:"Amérique",c:"--amerique"},
+  orient:{nom:"Moyen-Orient & Maghreb",c:"--orient"},
+  bases:{nom:"Les bases",c:"--bases"}
+};
+/* pays d'origine -> grande région */
+const PAYS = {liban:["orient","Liban"],maroc:["orient","Maroc"],chypre:["orient","Chypre"],tunisie:["orient","Tunisie"],thailande:["asie","Thaïlande"],argentine:["amerique","Argentine"],mexique:["amerique","Mexique"],chine:["asie","Chine"],inde:["asie","Inde"],coree:["asie","Corée"],vietnam:["asie","Vietnam"],portugal:["europe","Portugal"],japon:["asie","Japon"],italie:["europe","Italie"],espagne:["europe","Espagne"],grece:["europe","Grèce"],
+  suisse:["europe","Suisse"],france:["europe","France"],usa:["amerique","États-Unis"],bases:["bases",""]};
+const R = [];
+function r(id,nom,region,type,mode,portions,temps,tempsNote,ing,steps,note){R.push({id,nom,region,type,mode,portions,temps,tempsNote,ing,steps,note})}
+
+/* ---------- JAPON ---------- */
+r("tonkatsu","Tonkatsu","japon","Plat","Airfry",4,25,"",
+["4||côtelettes de porc désossées (1,5–2 cm)","50|g|farine","2||œufs battus","150|g|panko","||sel, poivre","||huile en spray","||sauce tonkatsu","||chou blanc émincé très finement","||riz japonais pour servir"],
+["Entaille le gras sur le bord pour que la viande ne se torde pas. Sale et poivre.","Toaste le panko avec un filet d'huile, 3 min à 180 °C : il dorera mieux.@3","Passe la viande dans la farine, l'œuf, puis presse-la bien dans le panko.","Vaporise d'huile des deux côtés. Cuis à 200 °C en retournant à mi-cuisson, jusqu'à 63 °C à cœur.@13","Laisse reposer 3 min, coupe en lamelles. Sers avec la sauce, le chou et le riz.@3"],
+"Avec du poulet (blancs aplatis) ça devient un chicken katsu, même cuisson jusqu'à 74 °C.");
+r("karaage","Karaage (poulet frit)","japon","Plat","Airfry",4,25,"+ 30 min de marinade",
+["800|g|cuisses de poulet désossées, en morceaux de 4 cm","3|c. à soupe|sauce soja","1|c. à soupe|saké ou mirin","1|c. à soupe|gingembre râpé","2||gousses d'ail râpées","80|g|fécule de pomme de terre","||huile en spray","||citron et mayonnaise japonaise"],
+["Mélange soja, saké, gingembre et ail. Marine le poulet.@30","Égoutte, roule dans la fécule, vaporise généreusement d'huile.","Cuis à 200 °C en secouant deux fois.@16","Sers avec du citron et de la mayonnaise japonaise."],"");
+r("poulet-teriyaki","Poulet teriyaki","japon","Plat","Steamfry",4,22,"",
+["800|g|cuisses de poulet désossées","4|c. à soupe|sauce soja","3|c. à soupe|mirin","1|c. à soupe|sucre","1|c. à café|gingembre râpé","||sésame, oignon nouveau"],
+["Mélange soja, mirin, sucre et gingembre. Garde la moitié de la sauce.","Badigeonne le poulet avec l'autre moitié, peau vers le haut. Steamfry à 190 °C.@15","Badigeonne avec la sauce gardée et finis en Airfry à 200 °C pour laquer.@3","Coupe en tranches, parsème de sésame et d'oignon nouveau. Sers sur du riz."],
+"Très apprécié des enfants. Double la sauce pour en arroser le riz.");
+r("yakitori","Yakitori (brochettes)","japon","Plat","Airfry",4,25,"",
+["700|g|cuisses de poulet en cubes de 3 cm","4||oignons nouveaux en tronçons de 3 cm","4|c. à soupe|sauce soja","4|c. à soupe|mirin","1|c. à soupe|sucre","12||pics à brochette en bambou (trempés 10 min)"],
+["Fais la sauce tare : soja, mirin et sucre, mélangés.","Enfile poulet et oignon en alternance. Badigeonne de sauce.","Cuis à 200 °C. Retourne et badigeonne à mi-cuisson, puis encore une fois à la fin.@12"],
+"Coupe les pics pour qu'ils tiennent dans le panier.");
+r("saumon-teriyaki","Saumon teriyaki","japon","Plat","Steamfry",4,15,"",
+["4||pavés de saumon (env. 150 g)","3|c. à soupe|sauce soja","2|c. à soupe|mirin","1|c. à soupe|miel","1|c. à café|gingembre râpé","||sésame, oignon nouveau"],
+["Mélange la sauce. Garde-en 2 c. à soupe, badigeonne le saumon avec le reste.","Steamfry à 180 °C, peau dessous.@10","Arrose du reste de sauce, parsème de sésame et d'oignon nouveau."],"");
+r("saumon-miso","Saumon au miso","japon","Plat","Airfry",4,15,"",
+["4||pavés de saumon","2|c. à soupe|miso blanc","1|c. à soupe|mirin","1|c. à soupe|miel"],
+["Mélange miso, mirin et miel. Étale sur le dessus du saumon.","Cuis à 190 °C, peau dessous. Le miso doit caraméliser sans noircir.@9"],
+"Peut mariner une nuit au frigo pour plus de goût.");
+r("gyoza","Gyoza","japon","Entrée","Steamfry",4,12,"",
+["28||gyoza surgelés ou maison","1|c. à soupe|huile de sésame","3|c. à soupe|sauce soja (sauce)","1|c. à soupe|vinaigre de riz (sauce)","||huile pimentée (sauce)"],
+["Badigeonne d'huile de sésame, en une seule couche.","Steamfry à 190 °C : dessous croustillant, pâte tendre.@11","Mélange soja, vinaigre et huile pimentée pour la sauce."],"");
+r("nasu-dengaku","Aubergines au miso (nasu dengaku)","japon","Accompagnement","Steamfry",4,20,"",
+["2||aubergines coupées en deux dans la longueur","1|c. à soupe|huile","3|c. à soupe|miso","2|c. à soupe|mirin","1|c. à soupe|sucre","||sésame"],
+["Quadrille la chair au couteau, badigeonne d'huile.","Steamfry à 180 °C, chair vers le haut, jusqu'à ce qu'elle soit fondante.@12","Tartine du mélange miso-mirin-sucre. Airfry à 200 °C.@3","Parsème de sésame."],"");
+r("yaki-onigiri","Yaki onigiri (boules de riz grillées)","japon","Accompagnement","Airfry",4,15,"",
+["600|g|riz japonais cuit (du rice cooker)","||sel","2|c. à soupe|sauce soja","1|c. à soupe|mirin","||furikake (facultatif)"],
+["Avec les mains mouillées et salées, forme 8 triangles bien serrés.","Cuis à 200 °C sur papier cuisson troué.@5","Badigeonne de soja-mirin, retourne, badigeonne l'autre face et cuis encore.@5","Saupoudre de furikake si tu veux."],
+"Parfait pour utiliser le riz de la veille.");
+r("tofu-croustillant","Tofu croustillant","japon","Plat","Airfry",4,20,"",
+["400|g|tofu ferme","2|c. à soupe|fécule","2|c. à soupe|sauce soja","1|c. à café|huile de sésame","||oignon nouveau"],
+["Presse le tofu 10 min entre deux torchons, coupe en cubes de 2 cm.","Mélange avec soja et huile de sésame, puis la fécule.","Cuis à 200 °C en secouant deux fois.@15"],"");
+r("legumes-japon","Edamame et pak choï vapeur","japon","Accompagnement","Steam",4,10,"",
+["300|g|edamame","200|g|pak choï","||sel","1|c. à café|huile de sésame","||sésame grillé"],
+["Cuis en Steam.@7","Assaisonne de sel, d'huile et de sésame."],"");
+
+/* ---------- ITALIE ---------- */
+r("milanaise","Escalope milanaise","italie","Plat","Airfry",4,20,"",
+["4||escalopes de veau ou de porc fines","50|g|farine","2||œufs battus","80|g|chapelure","30|g|parmesan râpé","||huile en spray","1||citron"],
+["Mélange chapelure et parmesan.","Passe les escalopes dans la farine, l'œuf, puis la chapelure.","Vaporise d'huile. Cuis à 200 °C, retourne à mi-cuisson.@9","Sers avec des quartiers de citron et une salade de roquette."],"");
+r("polpette","Polpette al sugo","italie","Plat","Airfry",4,25,"",
+["600|g|viande hachée mélangée","1||œuf","40|g|chapelure","30|g|parmesan râpé","1||oignon finement haché","||persil, sel, poivre","400|g|passata de tomate","||basilic"],
+["Mélange tout sauf la passata. Forme 20 boulettes.","Cuis à 190 °C en secouant à mi-cuisson.@12","Chauffe la passata, ajoute les boulettes, laisse mijoter 5 min.@5","Sers avec des pâtes ou du pain."],"");
+r("gnocchi","Gnocchi croustillants aux tomates cerises","italie","Plat","Airfry",4,20,"",
+["1|kg|gnocchi frais (en paquet)","1.5|c. à soupe|huile d'olive","250|g|tomates cerises","2||gousses d'ail écrasées","||basilic, parmesan, sel"],
+["Mélange les gnocchi avec l'huile, sans les cuire avant.","Cuis à 200 °C en secouant deux fois.@14","Ajoute tomates et ail, mélange, et cuis encore.@5","Parsème de basilic et de parmesan."],
+"Le dîner express par excellence.");
+r("parmigiana","Parmigiana express","italie","Plat","Airfry",4,30,"",
+["2||aubergines en tranches de 1 cm","2|c. à soupe|huile d'olive","400|g|passata de tomate","250|g|mozzarella","40|g|parmesan râpé","||basilic, sel"],
+["Badigeonne les tranches d'huile, sale. Cuis à 200 °C en retournant à mi-cuisson.@12","Dans un plat qui rentre dans le panier, alterne aubergines, passata, mozzarella.","Couvre de parmesan. Cuis à 180 °C jusqu'à ce que ça gratine.@10"],"");
+r("courgettes-farcies","Courgettes farcies","italie","Plat","Steamfry",4,25,"",
+["4||courgettes moyennes","300|g|chair à saucisse","40|g|parmesan râpé","1||gousse d'ail","||herbes, sel, poivre"],
+["Coupe les courgettes en deux, creuse-les. Hache la chair retirée.","Mélange chair à saucisse, chair de courgette, ail et herbes. Remplis.","Parsème de parmesan. Steamfry à 180 °C.@18"],"");
+r("bruschetta","Bruschetta","italie","Entrée","Airfry",4,10,"",
+["8||tranches de pain de campagne","4||tomates en dés","1||gousse d'ail","2|c. à soupe|huile d'olive","||basilic, sel"],
+["Grille le pain à 190 °C.@4","Frotte-le avec l'ail, garnis de tomates assaisonnées, d'huile et de basilic."],"");
+
+/* ---------- ESPAGNE ---------- */
+r("patatas-bravas","Patatas bravas","espagne","Accompagnement","Airfry",4,30,"",
+["1|kg|pommes de terre en cubes de 2 cm","1.5|c. à soupe|huile d'olive","1|c. à café|paprika fumé","||sel","200|g|passata (sauce)","1|c. à café|paprika fumé (sauce)","1||gousse d'ail (sauce)","||piment, aïoli"],
+["Mélange les pommes de terre avec l'huile, le paprika et le sel.","Cuis à 200 °C en secouant deux fois.@22","Pendant ce temps, chauffe passata, paprika, ail et piment 5 min en casserole.","Sers avec la sauce brava et de l'aïoli."],"");
+r("pinchos","Pinchos morunos","espagne","Plat","Airfry",4,20,"+ 30 min de marinade",
+["700|g|échine de porc en cubes","2|c. à soupe|huile d'olive","1|c. à café|cumin","1|c. à café|paprika fumé","2||gousses d'ail","||origan, jus de citron, sel"],
+["Mélange tout et laisse mariner.@30","Enfile sur des pics. Cuis à 200 °C en retournant à mi-cuisson, jusqu'à 63 °C.@12"],"");
+r("padron","Pimientos de Padrón","espagne","Entrée","Airfry",4,10,"",
+["300|g|pimientos de Padrón","1|c. à soupe|huile d'olive","||fleur de sel"],
+["Mélange avec l'huile. Cuis à 200 °C, ils doivent cloquer.@7","Fleur de sel à la sortie."],"Un sur dix pique, c'est le jeu.");
+r("gambas","Gambas al ajillo","espagne","Entrée","Airfry",4,12,"",
+["500|g|crevettes décortiquées","4||gousses d'ail émincées","1||petit piment","4|c. à soupe|huile d'olive","||persil, sel"],
+["Dans un plat qui rentre dans le panier, mets huile, ail et piment. Chauffe à 190 °C.@3","Ajoute les crevettes, mélange, et cuis jusqu'à ce qu'elles soient roses.@6","Persil, sel, et du pain pour saucer."],"");
+r("tortilla","Tortilla express","espagne","Plat","Airfry",4,35,"",
+["500|g|pommes de terre en fines tranches","1||oignon émincé","1|c. à soupe|huile d'olive","6||œufs","||sel"],
+["Mélange pommes de terre, oignon, huile et sel. Cuis à 180 °C en secouant.@15","Bats les œufs, ajoute les pommes de terre. Verse dans un moule huilé de 20 cm.","Cuis à 160 °C jusqu'à ce que le centre soit pris.@15"],"");
+
+/* ---------- GRÈCE & MÉDITERRANÉE ---------- */
+r("souvlaki","Souvlaki de poulet et tzatziki","grece","Plat","Airfry",4,25,"+ 20 min de marinade",
+["800|g|poulet en cubes","3|c. à soupe|huile d'olive","1||citron (jus)","2|c. à café|origan","2||gousses d'ail","500|g|yaourt grec (tzatziki)","1||concombre râpé et égoutté (tzatziki)","4||pains pita"],
+["Marine le poulet avec huile, citron, origan, ail et sel.@20","Mélange yaourt, concombre, une pointe d'ail et de sel pour le tzatziki.","Cuis le poulet à 200 °C, secoue à mi-cuisson, jusqu'à 74 °C.@14","Réchauffe les pitas 2 min et garnis.@2"],"");
+r("feta-four","Feta rôtie aux tomates","grece","Entrée","Airfry",4,15,"",
+["200|g|feta (un bloc)","250|g|tomates cerises","1||poivron en lanières","2|c. à soupe|huile d'olive","||origan, piment"],
+["Dans un petit plat, mets la feta au centre, les légumes autour, l'huile et l'origan.","Cuis à 190 °C.@12","Sers avec du pain, ou mélange avec des pâtes."],"");
+r("legumes-med","Légumes rôtis méditerranéens","grece","Accompagnement","Airfry",4,20,"",
+["2||courgettes","2||poivrons","1||oignon rouge","250|g|tomates cerises","1.5|c. à soupe|huile d'olive","||herbes de Provence, sel, poivre"],
+["Coupe en morceaux de 2–3 cm (tomates entières), mélange avec l'huile et les herbes.","Cuis à 190 °C, secoue à mi-cuisson.@14"],"");
+
+/* ---------- SUISSE ---------- */
+r("rosti","Röstis","suisse","Accompagnement","Airfry",4,25,"",
+["800|g|pommes de terre fermes cuites la veille","30|g|beurre fondu","||sel, poivre"],
+["Pèle et râpe les pommes de terre. Mélange avec le beurre, le sel et le poivre.","Forme 4 galettes de 2 cm sur du papier cuisson.","Cuis à 200 °C, retourne à mi-cuisson.@20"],
+"Raccourci : des röstis du commerce, 12 min à 200 °C.");
+r("cordon-bleu","Cordon-bleu maison","suisse","Plat","Airfry",4,25,"",
+["4||escalopes de porc fines","4||tranches de jambon","4||tranches de gruyère","50|g|farine","2||œufs battus","100|g|chapelure","||huile en spray"],
+["Garnis chaque escalope de jambon et de gruyère, replie, fixe avec un cure-dent.","Farine, œuf, chapelure. Vaporise d'huile.","Cuis à 190 °C, retourne à mi-cuisson.@16"],"");
+r("croute-fromage","Croûtes au fromage","suisse","Plat","Airfry",4,15,"",
+["8||tranches de pain rassis","1|dl|vin blanc (ou bouillon pour les enfants)","4||tranches de jambon","250|g|gruyère râpé","||poivre, paprika"],
+["Imbibe légèrement le pain de vin ou de bouillon.","Couvre de jambon puis de gruyère.","Cuis à 180 °C jusqu'à ce que le fromage bulle.@8"],
+"Avec un œuf au plat dessus, c'est encore meilleur.");
+r("saucisses-oignons","Saucisses à rôtir et oignons","suisse","Plat","Airfry",4,22,"",
+["4||saucisses à rôtir (St-Galler)","2||oignons émincés","1|c. à soupe|huile","||sel"],
+["Mélange les oignons avec l'huile et le sel. Cuis à 180 °C.@8","Ajoute les saucisses sur les oignons. Cuis en retournant à mi-cuisson.@12"],
+"Avec des röstis dans l'autre zone : le repas complet.");
+r("pommes-four","Pommes au four à la cannelle","suisse","Dessert","Airfry",4,20,"",
+["4||pommes (type Boskoop) évidées","30|g|beurre","2|c. à soupe|sucre brun","1|c. à café|cannelle","30|g|noix hachées"],
+["Remplis les pommes du mélange beurre, sucre, cannelle et noix.","Cuis à 170 °C.@16","Sers avec de la crème double de la Gruyère ou de la glace vanille."],"");
+
+/* ---------- FRANCE ---------- */
+r("poulet-roti","Poulet rôti","france","Plat","Steamfry",4,70,"",
+["1||poulet de 1,5 kg","1|c. à soupe|huile","1|c. à café|paprika","||thym, ail en poudre, sel, poivre","1||citron","3||gousses d'ail"],
+["Sèche le poulet, frotte-le d'huile et d'épices. Mets le citron et l'ail à l'intérieur.","Poitrine vers le bas, Steamfry à 180 °C (MegaBasket).@30","Retourne, poitrine vers le haut, cuis jusqu'à 74 °C dans la cuisse.@30","Laisse reposer avant de découper.@10"],"");
+r("cotes-moutarde","Côtes de porc à la moutarde","france","Plat","Steamfry",4,18,"",
+["4||côtes de porc de 2 cm","2|c. à soupe|moutarde","1|c. à soupe|miel","1|c. à café|huile","||sel, poivre"],
+["Badigeonne les côtes du mélange moutarde, miel et huile.","Steamfry à 190 °C, retourne à mi-cuisson, jusqu'à 63 °C.@13","Repos avant de servir.@3"],"");
+r("croque","Croque-monsieur","france","Plat","Airfry",4,12,"",
+["8||tranches de pain de mie","4||tranches de jambon","150|g|gruyère râpé","30|g|beurre mou"],
+["Beurre l'extérieur du pain. Garnis de jambon et de la moitié du fromage.","Ferme, couvre du reste de fromage.","Cuis à 190 °C.@8"],"Les enfants adorent les préparer eux-mêmes.");
+r("quiche","Quiche lorraine","france","Plat","Airfry",4,35,"",
+["1||pâte brisée prête","200|g|lardons","3||œufs","2|dl|crème","||muscade, poivre"],
+["Fais dorer les lardons à 200 °C.@5","Foncer un moule de 20 cm avec la pâte. Ajoute les lardons, puis œufs et crème battus.","Cuis à 170 °C jusqu'à ce que le centre soit pris.@25"],"");
+r("gratin","Gratin dauphinois express","france","Accompagnement","Steam",4,35,"",
+["800|g|pommes de terre en fines tranches","2|dl|crème","1|dl|lait","1||gousse d'ail","60|g|gruyère râpé","||muscade, sel, poivre"],
+["Précuis les tranches en Steam.@10","Mets-les dans un plat frotté d'ail. Verse crème et lait assaisonnés, couvre de gruyère.","Airfry à 180 °C jusqu'à ce que ce soit doré.@15"],"");
+r("gateau-yaourt","Gâteau au yaourt","france","Dessert","Airfry",8,35,"",
+["1||pot de yaourt nature (180 g)","2||pots de sucre","3||pots de farine","0.5||pot d'huile","3||œufs","1||sachet de levure chimique","1||citron (zeste)"],
+["Mélange tout jusqu'à une pâte lisse, verse dans un moule beurré de 18–20 cm.","Cuis à 160 °C. Couvre d'aluminium si le dessus dore trop vite.@28","Vérifie avec une lame : elle doit ressortir sèche."],"");
+
+/* ---------- LES BASES ---------- */
+r("frites","Frites maison","bases","Accompagnement","Airfry",4,35,"",
+["1.2|kg|pommes de terre farineuses (type Bintje)","1.5|c. à soupe|huile","||sel"],
+["Coupe en bâtonnets de 1 cm. Fais tremper dans l'eau froide, puis sèche très bien.@30","Mélange avec l'huile. Cuis à 180 °C en secouant une fois.@15","Monte à 200 °C jusqu'à ce qu'elles soient dorées. Sale à la sortie.@9"],"");
+r("quartiers","Quartiers épicés","bases","Accompagnement","Airfry",4,30,"",
+["1|kg|pommes de terre fermes non pelées","1|c. à soupe|huile","1|c. à café|paprika fumé","0.5|c. à café|ail en poudre","||sel, poivre"],
+["Coupe en 8 quartiers, mélange avec l'huile et les épices.","Cuis à 190 °C, secoue à mi-cuisson.@24"],"");
+r("pdt-romarin","Pommes de terre au romarin","bases","Accompagnement","Steamfry",4,25,"",
+["1|kg|petites pommes de terre coupées en deux","1|c. à soupe|huile","2||branches de romarin","3||gousses d'ail écrasées","||sel"],
+["Mélange tout. Steamfry à 190 °C.@20","Pour plus de croustillant, finis en Airfry à 200 °C.@4"],"");
+r("patate-douce","Patates douces rôties","bases","Accompagnement","Airfry",4,25,"",
+["800|g|patates douces en cubes de 2 cm","1|c. à soupe|huile","||cumin, sel"],
+["Mélange et cuis à 190 °C, secoue deux fois.@19"],"");
+r("brocoli","Brocoli croustillant au parmesan","bases","Accompagnement","Steamfry",4,15,"",
+["600|g|fleurettes de brocoli","1|c. à soupe|huile","1||gousse d'ail râpée","40|g|parmesan râpé","||sel"],
+["Mélange le brocoli avec l'huile, l'ail et le sel. Steamfry à 180 °C.@10","Parsème de parmesan. Airfry à 200 °C.@2"],"");
+r("legumes-vapeur","Légumes vapeur au beurre citronné","bases","Accompagnement","Steam",4,12,"",
+["300|g|haricots verts","300|g|carottes en rondelles","20|g|beurre","0.5||citron","||sel"],
+["Cuis en Steam.@11","Mélange avec le beurre fondu, le jus de citron et le sel."],"");
+r("choux-bruxelles","Choux de Bruxelles au miel","bases","Accompagnement","Airfry",4,18,"",
+["600|g|choux de Bruxelles coupés en deux","1|c. à soupe|huile","1|c. à soupe|miel","1|c. à café|moutarde","||sel"],
+["Mélange avec l'huile et le sel. Cuis à 190 °C.@14","Ajoute miel et moutarde, mélange, et cuis encore.@3"],"");
+r("pilons","Pilons de poulet marinés","bases","Plat","Steamfry",4,30,"+ marinade",
+["10||pilons de poulet","3|c. à soupe|yaourt nature","1|c. à soupe|sauce soja","1|c. à café|paprika","1||gousse d'ail","||sel"],
+["Mélange la marinade, enrobe les pilons et laisse reposer.@30","Steamfry à 190 °C, retourne à mi-cuisson. Vérifie 74 °C à cœur.@26"],"");
+r("blancs-poulet","Blancs de poulet juteux","bases","Plat","Steamfry",4,20,"",
+["4||blancs de poulet (env. 180 g)","1|c. à soupe|huile","||sel, poivre, herbes"],
+["Aplatis légèrement pour une épaisseur régulière, assaisonne.","Steamfry à 180 °C jusqu'à 74 °C.@16","Repos avant de couper.@3"],"");
+r("poisson-vapeur","Poisson blanc vapeur au citron","bases","Plat","Steam",4,12,"",
+["4||filets de cabillaud ou de perche","1||citron en rondelles","||aneth","1|c. à soupe|huile d'olive","||sel"],
+["Pose les filets sur le citron, assaisonne, ajoute l'aneth.","Cuis en Steam.@9","Arrose d'huile d'olive au service."],"");
+r("poisson-pane","Poisson pané croustillant","bases","Plat","Airfry",4,20,"",
+["600|g|poisson blanc en morceaux","50|g|farine","2||œufs battus","100|g|panko","||sel, huile en spray, citron"],
+["Farine, œuf, puis panko.","Vaporise d'huile. Cuis à 200 °C, retourne à mi-cuisson.@11","Sers avec une sauce tartare et du citron."],"");
+r("muffins","Muffins aux myrtilles","bases","Dessert","Airfry",10,20,"",
+["200|g|farine","100|g|sucre","2|c. à café|levure chimique","1||œuf","150|ml|lait","60|ml|huile","125|g|myrtilles"],
+["Mélange les secs, puis les liquides, sans trop travailler. Ajoute les myrtilles.","Remplis des caissettes en silicone aux deux tiers. Cuis à 160 °C.@14"],"");
+r("bananes","Bananes caramélisées","bases","Dessert","Airfry",4,10,"",
+["4||bananes coupées en deux dans la longueur","2|c. à soupe|sucre brun","||cannelle"],
+["Saupoudre la face coupée de sucre et de cannelle.","Cuis à 190 °C, face coupée vers le haut.@8"],"");
+
+/* ---------- CUISSES DE POULET MARINÉES ---------- */
+r("cuisses-citron","Cuisses de poulet citron, ail et origan","grece","Plat","Steamfry",4,35,"+ marinade",
+["4||cuisses de poulet entières avec peau (env. 250 g)","3|c. à soupe|huile d'olive","1||citron (zeste et jus)","4||gousses d'ail râpées","2|c. à café|origan séché","1|c. à café|paprika","||sel, poivre"],
+["Mélange l'huile, le zeste et le jus de citron, l'ail, l'origan, le paprika, le sel et le poivre.","Entaille la viande 2 ou 3 fois jusqu'à l'os pour que la marinade pénètre. Enrobe bien les cuisses.","Couvre et laisse mariner au frigo : 30 min minimum, idéalement une nuit.@30","Égoutte et place peau vers le bas. Steamfry à 190 °C, retourne à mi-cuisson.@30","Vérifie 80 °C près de l'os : la cuisse est meilleure un peu plus cuite que le blanc. Laisse reposer.@5"],
+"Avec des hauts de cuisse désossés, compte 18 min au lieu de 30.");
+r("poulet-tandoori","Poulet tandoori","inde","Plat","Steamfry",4,35,"+ marinade",
+["8||hauts de cuisse sans peau, avec os","200|g|yaourt nature","1||citron (jus)","2|c. à café|garam masala","2|c. à café|paprika","1|c. à café|cumin","0.5|c. à café|curcuma","1|c. à soupe|gingembre râpé","3||gousses d'ail râpées","1|c. à café|sel","||coriandre fraîche, oignon rouge"],
+["Entaille la viande en profondeur. Mélange le yaourt, le citron, les épices, le gingembre, l'ail et le sel.","Enrobe le poulet et laisse mariner au frigo : 1 h minimum, idéalement une nuit.@60","Steamfry à 200 °C, retourne à mi-cuisson.@22","Finis en Airfry à 200 °C pour griller les bords. Vérifie 80 °C près de l'os.@3","Parsème de coriandre et d'oignon rouge émincé, sers avec du citron."],
+"Avec du riz basmati et un raïta : yaourt, concombre râpé et menthe.");
+r("cuisses-miel-moutarde","Cuisses miel-moutarde","bases","Plat","Steamfry",4,35,"+ marinade",
+["4||cuisses de poulet entières avec peau","2|c. à soupe|moutarde à l'ancienne","2|c. à soupe|miel","1|c. à soupe|sauce soja","1|c. à soupe|huile","||thym, sel, poivre"],
+["Mélange moutarde, miel, soja, huile, thym, sel et poivre. Garde-en 2 c. à soupe à part.","Enrobe les cuisses avec le reste et laisse mariner au frigo.@30","Steamfry à 190 °C, peau vers le bas, retourne à mi-cuisson.@28","Badigeonne avec la marinade gardée. Airfry à 200 °C pour laquer, jusqu'à 80 °C près de l'os.@3"],
+"Une valeur sûre avec les enfants, et parfaite avec des quartiers de pommes de terre.");
+r("cuisses-bbq","Cuisses barbecue fumées","usa","Plat","Steamfry",4,40,"+ marinade",
+["4||cuisses de poulet entières avec peau","1|c. à soupe|sucre brun","1|c. à soupe|paprika fumé","1|c. à café|ail en poudre","1|c. à café|oignon en poudre","0.5|c. à café|piment doux","1|c. à café|sel","1|c. à soupe|huile","100|ml|sauce barbecue"],
+["Mélange le sucre, les épices et le sel. Frotte les cuisses d'huile puis de ce mélange.","Laisse reposer au frigo pour que les épices pénètrent.@30","Steamfry à 180 °C, retourne à mi-cuisson.@28","Badigeonne de sauce barbecue. Airfry à 200 °C pour caraméliser, jusqu'à 80 °C près de l'os.@5"],"");
+r("poulet-gochujang","Poulet coréen au gochujang","coree","Plat","Steamfry",4,25,"+ marinade",
+["800|g|hauts de cuisse désossés","2|c. à soupe|gochujang (pâte de piment coréenne)","2|c. à soupe|sauce soja","1|c. à soupe|miel","1|c. à soupe|huile de sésame","2||gousses d'ail râpées","1|c. à café|gingembre râpé","||sésame, oignon nouveau, riz"],
+["Mélange gochujang, soja, miel, huile de sésame, ail et gingembre.","Enrobe le poulet et laisse mariner au frigo.@30","Steamfry à 190 °C, retourne à mi-cuisson.@16","Parsème de sésame et d'oignon nouveau. Sers sur du riz japonais."],
+"Ça pique un peu : pour les enfants, mets moitié moins de gochujang et ajoute 1 c. à soupe de ketchup.");
+r("poulet-piri-piri","Poulet piri-piri","portugal","Plat","Steamfry",4,35,"+ marinade",
+["4||cuisses de poulet entières avec peau","1||poivron rouge grillé (en bocal)","1||petit piment rouge (ou plus)","3||gousses d'ail","1||citron (jus)","2|c. à soupe|huile d'olive","1|c. à café|paprika fumé","1|c. à café|origan","||sel"],
+["Mixe le poivron, le piment, l'ail, le citron, l'huile, le paprika, l'origan et le sel.","Entaille les cuisses, enrobe-les de la sauce et laisse mariner au frigo.@60","Steamfry à 190 °C, peau vers le bas, retourne à mi-cuisson.@30","Vérifie 80 °C près de l'os et laisse reposer.@5"],
+"Garde un peu de sauce à part, sans piment, pour les enfants.");
+
+/* ---------- ENTRÉES ---------- */
+r("chevre-chaud","Salade de chèvre chaud","france","Entrée","Airfry",4,12,"",
+["8||tranches de baguette","8||rondelles de bûche de chèvre","1|c. à soupe|miel","||thym","150|g|mesclun","30|g|cerneaux de noix","3|c. à soupe|huile de noix ou d'olive (vinaigrette)","1|c. à soupe|vinaigre balsamique (vinaigrette)","1|c. à café|moutarde (vinaigrette)"],
+["Pose une rondelle de chèvre sur chaque tranche de pain. Ajoute un filet de miel et un peu de thym.","Airfry à 180 °C, jusqu'à ce que le chèvre soit fondant.@5","Mélange la vinaigrette, assaisonne la salade, parsème de noix et pose les toasts dessus."],"");
+r("oeufs-cocotte","Œufs cocotte jambon-crème","france","Entrée","Airfry",4,12,"",
+["4||œufs","4|c. à soupe|crème","2||tranches de jambon en dés","30|g|gruyère râpé","||ciboulette, sel, poivre","||pain pour les mouillettes"],
+["Beurre 4 ramequins. Mets le jambon, 1 c. à soupe de crème, puis casse un œuf par ramequin. Parsème de fromage.","Airfry à 160 °C : le blanc doit être pris et le jaune encore coulant.@9","Ajoute la ciboulette et sers avec des mouillettes grillées."],
+"En mode Steam, 8 min : l'œuf est encore plus tendre.");
+r("champignons-farcis","Champignons farcis ail et fines herbes","france","Entrée","Airfry",4,15,"",
+["12||gros champignons de Paris","60|g|fromage frais ail et fines herbes","30|g|chapelure","20|g|parmesan râpé","||persil"],
+["Retire les pieds des champignons, hache-les et mélange-les au fromage frais.","Remplis les chapeaux, parsème de chapelure et de parmesan.","Airfry à 180 °C.@9","Parsème de persil."],"");
+r("nems","Nems croustillants","vietnam","Entrée","Airfry",4,15,"",
+["16||nems surgelés (ou maison)","||huile en spray","||feuilles de salade, menthe, coriandre","3|c. à soupe|nuoc-mâm (sauce)","2|c. à soupe|sucre (sauce)","4|c. à soupe|eau (sauce)","1||citron vert (jus, sauce)","1||gousse d'ail hachée (sauce)","1||petite carotte râpée (sauce)"],
+["Vaporise les nems d'huile. Airfry à 200 °C, retourne à mi-cuisson.@12","Mélange les ingrédients de la sauce.","Enroule chaque nem dans une feuille de salade avec de la menthe et de la coriandre, puis trempe dans la sauce."],"");
+r("mozzarella-sticks","Mozzarella sticks","usa","Entrée","Airfry",4,15,"+ 30 min au congélateur",
+["250|g|mozzarella ferme (pour pizza) en bâtonnets","50|g|farine","2||œufs battus","100|g|chapelure","1|c. à café|origan","||huile en spray","||sauce tomate pour tremper"],
+["Passe les bâtonnets dans la farine, l'œuf, puis la chapelure à l'origan. Recommence œuf et chapelure : la double couche empêche le fromage de couler.","Mets-les au congélateur.@30","Vaporise d'huile. Airfry à 200 °C, jusqu'à ce qu'ils soient dorés.@7","Sers tout de suite avec la sauce tomate."],"");
+r("camembert-roti","Camembert rôti au miel","france","Entrée","Airfry",4,15,"",
+["1||camembert dans sa boîte en bois","1||gousse d'ail en lamelles","1|c. à soupe|miel","||romarin","30|g|noix","||pain grillé, légumes crus pour tremper"],
+["Retire le papier, remets le fromage dans le fond de la boîte, sans couvercle. Quadrille la croûte et glisse l'ail et le romarin dans les entailles.","Airfry à 180 °C, jusqu'à ce que le cœur soit coulant.@12","Arrose de miel, parsème de noix et sers à tremper."],
+"Une entrée de fête à partager au milieu de la table.");
+r("feuilletes-chevre","Feuilletés chèvre, miel et noix","france","Entrée","Airfry",4,20,"",
+["1||pâte feuilletée","150|g|bûche de chèvre","1|c. à soupe|miel","30|g|noix hachées","1||jaune d'œuf","||thym"],
+["Découpe la pâte en 16 carrés. Garnis chacun de chèvre, d'un peu de miel, de noix et de thym.","Replie en triangles, soude les bords et dore au jaune d'œuf.","Airfry à 180 °C, sur papier cuisson, en deux fournées si besoin.@10"],
+"Se préparent à l'avance et se cuisent au dernier moment.");
+r("saint-jacques","Saint-Jacques gratinées au beurre persillé","france","Entrée","Airfry",4,15,"",
+["12||noix de Saint-Jacques","40|g|beurre mou","1||gousse d'ail râpée","||persil haché","1||citron (zeste)","20|g|chapelure","4||coquilles ou petits ramequins"],
+["Mélange le beurre, l'ail, le persil et le zeste de citron.","Mets 3 noix par coquille, ajoute le beurre persillé et la chapelure.","Airfry à 200 °C : les noix doivent rester juste nacrées.@6"],
+"L'entrée de fête par excellence.");
+
+/* ---------- POISSONS ---------- */
+r("perche-meuniere","Filets de perche meunière","suisse","Plat","Airfry",4,15,"",
+["600|g|filets de perche","40|g|farine","||sel, poivre","||huile en spray","40|g|beurre","1||citron","||persil haché"],
+["Sèche les filets, sale, poivre et farine-les légèrement. Vaporise d'huile des deux côtés.","Pose-les en une seule couche sur du papier cuisson troué. Airfry à 200 °C.@7","Pendant ce temps, fais fondre le beurre avec le jus du citron et le persil.","Arrose les filets de beurre citronné à la sortie."],
+"Le classique du Léman, avec des frites ou des pommes de terre vapeur.");
+r("cabillaud-herbes","Cabillaud en croûte d'herbes","france","Plat","Airfry",4,18,"",
+["4||dos de cabillaud (env. 150 g)","40|g|chapelure ou panko","30|g|parmesan râpé","2|c. à soupe|huile d'olive","1||gousse d'ail râpée","||persil, ciboulette, zeste de citron","1|c. à café|moutarde","||sel, poivre"],
+["Mélange chapelure, parmesan, huile, ail, herbes hachées et zeste.","Sale et poivre le poisson, badigeonne le dessus de moutarde et presse la croûte dessus.","Airfry à 180 °C, jusqu'à ce que la croûte soit dorée et le poisson s'effeuille.@11"],"");
+r("saumon-papillote","Saumon en papillote citron-aneth","bases","Plat","Steam",4,18,"",
+["4||pavés de saumon","2||courgettes en fines rondelles","1||citron en rondelles","||aneth","4|c. à café|huile d'olive","||sel, poivre"],
+["Sur 4 feuilles de papier cuisson, pose les courgettes, le saumon, le citron et l'aneth. Arrose d'huile, sale et poivre.","Ferme les papillotes en pliant bien les bords.","Cuis en Steam : le saumon doit rester rosé au cœur.@14"],
+"Chacun ouvre sa papillote à table : pratique et sans vaisselle.");
+r("fish-tacos","Tacos de poisson croustillant","mexique","Plat","Airfry",4,25,"",
+["600|g|poisson blanc ferme en lanières (cabillaud, colin)","50|g|farine","2||œufs battus","100|g|panko","1|c. à café|paprika","0.5|c. à café|cumin","||sel, huile en spray","8||petites tortillas de maïs ou blé","200|g|chou rouge émincé","1||avocat","||coriandre, citron vert","3|c. à soupe|crème acidulée (sauce)","1|c. à soupe|mayonnaise (sauce)"],
+["Mélange panko, paprika, cumin et sel. Passe le poisson dans la farine, l'œuf puis le panko. Vaporise d'huile.","Airfry à 200 °C, retourne à mi-cuisson.@10","Mélange crème, mayonnaise et un peu de jus de citron vert.","Réchauffe les tortillas, garnis de chou, poisson, avocat, sauce et coriandre."],
+"Chacun compose son taco : succès garanti avec les enfants.");
+r("dorade-grecque","Dorade entière à la grecque","grece","Plat","Steamfry",4,25,"",
+["2||dorades vidées et écaillées (env. 500 g chacune)","2||citrons","3||gousses d'ail","2|c. à soupe|huile d'olive","2|c. à café|origan","||sel, poivre, persil"],
+["Fais 3 entailles de chaque côté. Garnis le ventre de rondelles de citron, d'ail et de persil.","Frotte d'huile, d'origan, de sel et de poivre.","Steamfry à 190 °C (MegaBasket), retourne à mi-cuisson : la chair doit se détacher de l'arête.@20","Sers avec le jus de l'autre citron et un filet d'huile."],
+"Ou 4 petites dorades : même temps.");
+r("poisson-gingembre","Poisson vapeur gingembre-soja","chine","Plat","Steam",4,15,"",
+["4||filets de poisson blanc (cabillaud, merlu)","1|morceau de 4 cm|gingembre en fins bâtonnets","3||oignons nouveaux en fines lanières","3|c. à soupe|sauce soja","1|c. à café|sucre","2|c. à soupe|huile neutre","||coriandre"],
+["Pose les filets dans un plat creux, parsème la moitié du gingembre.","Cuis en Steam.@9","Mélange soja et sucre, verse sur le poisson. Ajoute le reste du gingembre et l'oignon nouveau.","Chauffe l'huile très chaude dans une petite casserole et verse-la d'un coup dessus : ça grésille. Coriandre et riz."],"");
+r("maquereau-shioyaki","Maquereau grillé au sel (shioyaki)","japon","Plat","Airfry",4,20,"+ 15 min de repos",
+["4||filets de maquereau avec peau","1|c. à café|sel","||citron, radis daikon râpé (facultatif)","||riz japonais, soupe miso"],
+["Sale les filets des deux côtés et laisse-les reposer : le sel raffermit la chair.@15","Sèche-les bien. Airfry à 200 °C, peau vers le haut, jusqu'à ce qu'elle soit croustillante.@9","Sers avec du citron, le daikon râpé et du riz."],
+"Le petit-déjeuner japonais classique, très bon aussi au dîner.");
+r("lotte-chorizo","Brochettes de lotte au chorizo","espagne","Plat","Airfry",4,20,"",
+["600|g|lotte en cubes de 3 cm","100|g|chorizo en rondelles","1||poivron rouge en carrés","2|c. à soupe|huile d'olive","1|c. à café|paprika fumé","1||citron","||sel, persil"],
+["Mélange la lotte avec l'huile, le paprika, le jus de citron et le sel.","Enfile lotte, chorizo et poivron en alternance sur des pics.","Airfry à 200 °C, retourne à mi-cuisson.@10","Parsème de persil."],"");
+r("crevettes-coco","Crevettes panées à la noix de coco","usa","Entrée","Airfry",4,20,"",
+["500|g|grosses crevettes décortiquées, queue gardée","40|g|farine","2||œufs battus","60|g|noix de coco râpée","40|g|panko","||sel, huile en spray","||sauce aigre-douce ou chili doux"],
+["Mélange noix de coco, panko et sel. Passe les crevettes dans la farine, l'œuf puis la panure.","Vaporise d'huile. Airfry à 190 °C, retourne à mi-cuisson.@8","Sers avec la sauce pour tremper."],"");
+
+/* ---------- SPÉCIALITÉS ESPAGNOLES ---------- */
+r("croquetas","Croquetas de jamón","espagne","Entrée","Airfry",4,30,"+ 2 h au frais",
+["60|g|beurre","70|g|farine","5|dl|lait","100|g|jambon serrano finement haché","||muscade, sel","2||œufs battus (panure)","100|g|chapelure (panure)","||huile en spray"],
+["Fais fondre le beurre, ajoute la farine, puis le lait petit à petit en remuant : la béchamel doit être très épaisse. Ajoute jambon, muscade et sel.","Étale dans un plat, couvre au contact et laisse refroidir au frigo au moins 2 heures.","Forme 20 croquettes, passe-les dans l'œuf puis la chapelure. Vaporise d'huile.","Airfry à 200 °C, retourne à mi-cuisson.@10"],
+"Elles se congèlent crues : 14 min directement depuis le congélateur.");
+r("pollo-ajillo","Pollo al ajillo (poulet à l'ail)","espagne","Plat","Steamfry",4,25,"+ marinade",
+["800|g|hauts de cuisse désossés en morceaux","8||gousses d'ail en chemise, écrasées","3|c. à soupe|huile d'olive","1|dl|vin blanc (ou bouillon)","1|c. à café|paprika","||thym, laurier, sel, poivre","||persil"],
+["Mélange le poulet avec l'ail, l'huile, le vin, le paprika, le thym, le laurier, le sel et le poivre.","Laisse mariner au frigo.@30","Mets le tout dans un plat qui rentre dans le panier. Steamfry à 190 °C, retourne à mi-cuisson.@18","Parsème de persil. Sers avec du pain pour saucer."],"");
+r("berenjenas-miel","Aubergines frites au miel (berenjenas con miel)","espagne","Entrée","Airfry",4,20,"+ 30 min de trempage",
+["2||aubergines en bâtonnets","5|dl|lait ou eau salée (trempage)","60|g|farine","||sel, huile en spray","3|c. à soupe|miel de canne ou miel liquide"],
+["Fais tremper les bâtonnets dans le lait ou l'eau salée : ils seront moins amers et plus tendres.@30","Égoutte, sèche, roule dans la farine salée. Vaporise d'huile.","Airfry à 200 °C, secoue à mi-cuisson.@14","Arrose de miel juste avant de servir."],
+"Une tapa andalouse, sucrée-salée.");
+r("calamares","Calamars à la romaine","espagne","Entrée","Airfry",4,15,"",
+["500|g|anneaux de calamar","60|g|farine","1||œuf battu","80|g|panko","1|c. à café|paprika","||sel, huile en spray","||citron, aïoli"],
+["Sèche bien les anneaux. Farine, œuf, puis panko au paprika et au sel.","Vaporise d'huile. Airfry à 200 °C, retourne à mi-cuisson.@8","Sers tout de suite avec du citron et de l'aïoli."],
+"Pas plus : le calamar trop cuit devient caoutchouteux.");
+r("champinones-ajillo","Champignons à l'ail (champiñones al ajillo)","espagne","Entrée","Airfry",4,15,"",
+["500|g|champignons de Paris coupés en deux","4||gousses d'ail émincées","3|c. à soupe|huile d'olive","1||petit piment (facultatif)","2|c. à soupe|vin blanc","||persil, sel"],
+["Mélange tout sauf le persil dans un plat qui rentre dans le panier.","Airfry à 190 °C, secoue à mi-cuisson.@10","Parsème de persil."],"");
+r("churros","Churros","espagne","Dessert","Airfry",4,25,"+ 20 min au congélateur",
+["250|ml|eau","1|c. à soupe|sucre","||pincée de sel","30|g|beurre","150|g|farine","1||œuf","||huile en spray","50|g|sucre + 1 c. à café de cannelle (enrobage)","||chocolat chaud pour tremper"],
+["Porte l'eau, le sucre, le sel et le beurre à ébullition. Ajoute la farine d'un coup et mélange jusqu'à former une boule. Laisse tiédir, puis ajoute l'œuf.","Avec une poche à douille cannelée, forme des bâtons de 10 cm sur du papier cuisson. Mets-les au congélateur.@20","Vaporise d'huile. Airfry à 200 °C, jusqu'à ce qu'ils soient dorés.@10","Roule-les dans le sucre à la cannelle et trempe dans le chocolat chaud."],"");
+
+/* ---------- SPÉCIALITÉS ITALIENNES ---------- */
+r("arancini","Arancini","italie","Entrée","Airfry",4,25,"",
+["400|g|riz à risotto cuit et refroidi (ou reste de risotto)","50|g|parmesan râpé","1||œuf","100|g|mozzarella en dés","50|g|farine (panure)","2||œufs battus (panure)","120|g|chapelure (panure)","||huile en spray","||sauce tomate"],
+["Mélange le riz, le parmesan et l'œuf.","Forme 12 boules en glissant un dé de mozzarella au cœur de chacune.","Farine, œuf, puis chapelure. Vaporise d'huile.","Airfry à 200 °C, retourne à mi-cuisson.@12","Sers avec la sauce tomate."],
+"La meilleure façon d'utiliser un reste de risotto.");
+r("saltimbocca","Saltimbocca alla romana","italie","Plat","Airfry",4,15,"",
+["8||escalopes de veau fines","8||tranches de jambon cru","8||feuilles de sauge","1|c. à soupe|huile d'olive","30|g|beurre (sauce)","1|dl|vin blanc (sauce)","||poivre, cure-dents"],
+["Sur chaque escalope, pose une feuille de sauge et une tranche de jambon. Fixe avec un cure-dent. Badigeonne d'huile et poivre.","Airfry à 200 °C, jambon vers le haut.@6","Pendant ce temps, fais réduire le beurre et le vin blanc 2 min dans une petite casserole. Nappe les saltimbocca."],
+"Pas de sel : le jambon cru suffit.");
+r("calzone","Calzone jambon-mozzarella","italie","Plat","Airfry",4,25,"",
+["1||pâte à pizza prête (ou 2 petites)","150|g|passata de tomate","125|g|mozzarella","4||tranches de jambon","100|g|champignons émincés","||origan, huile d'olive"],
+["Coupe la pâte en deux disques. Sur une moitié de chaque, étale la passata, puis jambon, champignons, mozzarella et origan.","Replie, soude bien les bords en les pinçant, badigeonne d'huile et fais une petite entaille sur le dessus.","Airfry à 180 °C, un calzone à la fois ou côte à côte, jusqu'à ce qu'il soit bien doré.@14"],
+"Chacun choisit sa garniture : les enfants adorent les faire eux-mêmes.");
+r("polenta-croustillante","Frites de polenta","italie","Accompagnement","Airfry",4,20,"",
+["500|g|polenta ferme (en bloc, ou faite la veille)","2|c. à soupe|huile d'olive","30|g|parmesan râpé","||romarin, sel"],
+["Coupe la polenta en bâtonnets de 1,5 cm. Mélange délicatement avec l'huile, le parmesan, le romarin et le sel.","Airfry à 200 °C, sur une seule couche, retourne à mi-cuisson.@16"],"");
+r("poivrons-farcis","Poivrons farcis à l'italienne","italie","Plat","Steamfry",4,30,"",
+["4||poivrons coupés en deux et épépinés","300|g|viande hachée","100|g|riz cuit","1||œuf","40|g|parmesan râpé","100|g|passata de tomate","||basilic, sel, poivre"],
+["Mélange la viande, le riz, l'œuf, la moitié du parmesan, la passata, le basilic, le sel et le poivre.","Remplis les demi-poivrons et parsème du reste de parmesan.","Steamfry à 180 °C, jusqu'à ce que la farce soit cuite à cœur.@22"],"");
+r("peches-amaretti","Pêches rôties aux amaretti","italie","Dessert","Airfry",4,20,"",
+["4||pêches coupées en deux et dénoyautées (ou au sirop, hors saison)","8||amaretti écrasés","20|g|beurre mou","1|c. à soupe|sucre","1|c. à café|cacao"],
+["Mélange les amaretti, le beurre, le sucre et le cacao.","Garnis le creux de chaque demi-pêche.","Airfry à 170 °C.@14","Sers tiède, avec de la glace vanille ou du mascarpone."],"");
+
+
+/* ---------- MOYEN-ORIENT & MAGHREB ---------- */
+r("falafels","Falafels","liban","Plat","Airfry",4,25,"+ trempage la veille",
+["250|g|pois chiches secs, trempés 12 h (pas en boîte)","1||oignon","3||gousses d'ail","||1 bouquet de persil et 1 de coriandre","2|c. à café|cumin","1|c. à café|coriandre moulue","1|c. à café|sel","1|c. à café|levure chimique","2|c. à soupe|farine","||huile en spray","||pains pita, sauce tahini, crudités"],
+["Égoutte bien les pois chiches. Mixe-les grossièrement avec l'oignon, l'ail, les herbes et les épices : la pâte doit rester granuleuse.","Ajoute la levure et la farine, forme 20 boulettes légèrement aplaties.","Vaporise d'huile. Airfry à 190 °C, retourne à mi-cuisson.@14","Sers dans des pitas avec tahini et crudités."],
+"Avec des pois chiches en boîte, ils se défont : il faut des pois chiches secs trempés.");
+r("kefta","Brochettes de kefta","maroc","Plat","Airfry",4,20,"",
+["600|g|bœuf ou agneau haché","1||oignon râpé et pressé","||persil et coriandre hachés","1|c. à café|cumin","1|c. à café|paprika","0.5|c. à café|cannelle","||sel, poivre","8||pics à brochette"],
+["Mélange la viande, l'oignon, les herbes et les épices. Pétris 2 min.","Forme 8 boudins autour des pics.","Airfry à 200 °C, retourne à mi-cuisson.@10","Sers avec du yaourt, des tomates et de la semoule."],"");
+r("shawarma","Shawarma de poulet","liban","Plat","Steamfry",4,25,"+ marinade",
+["800|g|hauts de cuisse désossés","150|g|yaourt nature","2||citrons (jus)","3||gousses d'ail","2|c. à café|cumin","2|c. à café|paprika","1|c. à café|curcuma","0.5|c. à café|cannelle","||sel, poivre","4||pains pita ou galettes","||tomates, oignon rouge, cornichons, sauce à l'ail"],
+["Mélange yaourt, citron, ail et épices. Enrobe le poulet et laisse mariner au frigo.@60","Steamfry à 200 °C, retourne à mi-cuisson.@18","Laisse reposer, puis émince finement.@3","Garnis les pitas de poulet, crudités et sauce à l'ail."],"");
+r("halloumi","Halloumi grillé au miel et thym","chypre","Entrée","Airfry",4,10,"",
+["250|g|halloumi en tranches de 1 cm","1|c. à soupe|huile d'olive","1|c. à soupe|miel","||thym, piment en flocons","||grenade ou tomates cerises"],
+["Badigeonne les tranches d'huile.","Airfry à 200 °C, retourne à mi-cuisson.@8","Arrose de miel, parsème de thym et de piment."],"");
+r("chou-fleur-roti","Chou-fleur rôti entier, sauce tahini","liban","Plat","Steamfry",4,35,"",
+["1||chou-fleur entier (env. 800 g)","3|c. à soupe|huile d'olive","2|c. à café|cumin","1|c. à café|paprika fumé","||sel","3|c. à soupe|tahini (sauce)","1||citron (jus, sauce)","3|c. à soupe|eau (sauce)","||grenade, persil"],
+["Retire les feuilles, coupe le pied à ras. Frotte d'huile, d'épices et de sel.","Steamfry à 180 °C : la vapeur cuit le cœur.@25","Airfry à 200 °C pour dorer.@8","Mélange tahini, citron et eau. Nappe le chou-fleur, parsème de grenade et de persil."],
+"Un vrai plat principal végétarien, impressionnant à table.");
+r("merguez-legumes","Merguez et légumes rôtis","maroc","Plat","Airfry",4,20,"",
+["8||merguez","2||courgettes en rondelles","2||poivrons en lanières","1||oignon rouge","1|c. à soupe|huile d'olive","1|c. à café|ras el hanout","||sel"],
+["Mélange les légumes avec l'huile, le ras el hanout et le sel. Cuis à 200 °C.@6","Ajoute les merguez sur les légumes. Cuis en retournant à mi-cuisson.@12"],"Avec de la semoule ou du pain.");
+r("shakshuka","Shakshuka","tunisie","Petit-déjeuner","Airfry",4,25,"",
+["2|c. à soupe|huile d'olive","1||oignon émincé","1||poivron rouge en dés","2||gousses d'ail","1|c. à café|cumin","1|c. à café|paprika","400|g|tomates concassées","4||œufs","||feta, coriandre, pain"],
+["Dans un plat qui rentre dans le panier, mélange huile, oignon, poivron et ail. Airfry à 190 °C.@6","Ajoute épices et tomates, mélange et cuis encore.@8","Creuse 4 puits, casse un œuf dans chacun. Cuis à 170 °C jusqu'à ce que les blancs soient pris.@8","Parsème de feta et de coriandre, sers avec du pain."],"");
+
+/* ---------- ASIE (suite) ---------- */
+r("satay","Brochettes satay, sauce cacahuète","thailande","Plat","Airfry",4,20,"+ marinade",
+["700|g|blancs ou hauts de cuisse de poulet en lanières","3|c. à soupe|lait de coco","1|c. à soupe|sauce soja","1|c. à café|curcuma","1|c. à café|curry","1|c. à soupe|sucre","3|c. à soupe|beurre de cacahuète (sauce)","5|c. à soupe|lait de coco (sauce)","1||citron vert (sauce)","||pics à brochette"],
+["Mélange lait de coco, soja, curcuma, curry et sucre. Marine le poulet.@30","Enfile sur les pics. Airfry à 200 °C, retourne à mi-cuisson.@10","Mélange beurre de cacahuète, lait de coco, jus de citron vert et un peu d'eau chaude pour la sauce."],"");
+r("char-siu","Porc laqué char siu","chine","Plat","Steamfry",4,35,"+ marinade",
+["800|g|échine de porc en 2 longs morceaux","3|c. à soupe|sauce hoisin","2|c. à soupe|sauce soja","2|c. à soupe|miel","1|c. à soupe|saké ou vin de riz","1|c. à café|cinq-épices","2||gousses d'ail râpées"],
+["Mélange tout sauf le porc. Garde 3 c. à soupe de sauce à part.","Enrobe le porc et laisse mariner au frigo : 2 h, idéalement une nuit.@60","Steamfry à 180 °C, retourne à mi-cuisson.@25","Badigeonne de la sauce gardée. Airfry à 200 °C pour laquer, jusqu'à 63 °C à cœur.@6","Laisse reposer et tranche finement."],
+"Sur du riz, dans des bao, ou en nouilles sautées le lendemain.");
+r("pakoras","Pakoras de légumes","inde","Entrée","Airfry",4,20,"",
+["1||oignon émincé","1||petite pomme de terre râpée","150|g|épinards hachés","120|g|farine de pois chiche","1|c. à café|curry","1|c. à café|cumin","||sel, un peu d'eau","||huile en spray","||sauce yaourt-menthe"],
+["Mélange légumes, farine de pois chiche, épices et sel. Ajoute juste assez d'eau pour une pâte épaisse.","Forme des petits tas sur du papier cuisson. Vaporise d'huile.","Airfry à 200 °C, retourne à mi-cuisson.@12"],"");
+r("samoussas","Samoussas pommes de terre et petits pois","inde","Entrée","Airfry",4,30,"",
+["8||feuilles de brick","400|g|pommes de terre cuites, en dés","100|g|petits pois","1||oignon haché","2|c. à café|curry","1|c. à café|cumin","||coriandre, sel","||huile en spray"],
+["Mélange pommes de terre, petits pois, oignon, épices et coriandre.","Coupe les feuilles en deux, garnis et plie en triangles.","Vaporise d'huile. Airfry à 190 °C, retourne à mi-cuisson.@10"],"");
+r("bao","Bao vapeur garnis","chine","Plat","Steam",4,15,"",
+["8||pains bao surgelés ou frais","||char siu, karaage ou tofu croustillant","||concombre en bâtonnets, carotte râpée","||sauce hoisin, coriandre, cacahuètes"],
+["Cuis les bao en Steam, sans qu'ils se touchent.@8","Ouvre-les et garnis-les de viande ou de tofu, de légumes, de sauce et de coriandre."],
+"Le meilleur usage des restes de char siu ou de karaage.");
+r("dim-sum","Dim sum vapeur","chine","Entrée","Steam",4,12,"",
+["24||dim sum surgelés (siu mai, har gow)","||papier cuisson troué ou feuilles de chou","3|c. à soupe|sauce soja (sauce)","1|c. à soupe|vinaigre noir ou de riz (sauce)","||gingembre en fins bâtonnets"],
+["Pose les dim sum sur du papier cuisson troué, sans qu'ils se touchent.","Cuis en Steam, directement surgelés.@10","Sers avec la sauce soja-vinaigre et le gingembre."],"");
+
+/* ---------- AMÉRIQUE LATINE ---------- */
+r("quesadillas","Quesadillas","mexique","Plat","Airfry",4,15,"",
+["8||tortillas de blé","200|g|cheddar ou emmental râpé","200|g|poulet cuit effiloché (facultatif)","1||boîte de haricots noirs égouttés","||maïs, poivron, coriandre","||crème acidulée, salsa"],
+["Garnis une moitié de chaque tortilla de fromage, poulet, haricots et légumes. Replie.","Airfry à 190 °C, 2 à la fois, retourne à mi-cuisson.@6","Coupe en triangles, sers avec crème et salsa."],"");
+r("nachos","Nachos gratinés","mexique","Entrée","Airfry",4,10,"",
+["200|g|tortilla chips","150|g|cheddar râpé","1||boîte de haricots noirs égouttés","||jalapeños, tomates en dés, oignon nouveau","||guacamole, crème acidulée"],
+["Dans un plat qui rentre dans le panier, alterne chips, haricots et fromage.","Airfry à 180 °C, jusqu'à ce que le fromage fonde.@6","Garnis de tomates, oignon, jalapeños, guacamole et crème."],"");
+r("empanadas","Empanadas de bœuf","argentine","Plat","Airfry",4,35,"",
+["2||pâtes brisées ou feuilletées","400|g|bœuf haché","1||oignon haché","1|c. à café|cumin","1|c. à café|paprika","2||œufs durs hachés","50|g|olives vertes hachées","1||jaune d'œuf","||sel, poivre"],
+["Fais revenir le bœuf et l'oignon avec les épices. Laisse refroidir, ajoute œufs et olives.","Découpe 12 disques, garnis, ferme en demi-lune et pince les bords. Dore au jaune d'œuf.","Airfry à 180 °C, en deux fournées.@14"],"");
+r("fajitas","Fajitas de poulet","mexique","Plat","Airfry",4,20,"",
+["600|g|blancs de poulet en lanières","3||poivrons de couleurs en lanières","1||oignon émincé","2|c. à soupe|huile","2|c. à café|paprika","1|c. à café|cumin","1|c. à café|ail en poudre","1||citron vert","||sel","8||tortillas","||guacamole, crème, fromage râpé"],
+["Mélange poulet, légumes, huile, épices et sel.","Airfry à 200 °C, secoue à mi-cuisson.@14","Arrose de citron vert, sers avec les tortillas chaudes et les garnitures."],"");
+r("elote","Épis de maïs grillés à la mexicaine (elote)","mexique","Accompagnement","Steamfry",4,18,"",
+["4||épis de maïs","20|g|beurre fondu","3|c. à soupe|mayonnaise","50|g|feta émiettée","1|c. à café|paprika ou piment","1||citron vert, coriandre"],
+["Badigeonne les épis de beurre. Steamfry à 200 °C, retourne à mi-cuisson.@14","Tartine de mayonnaise, roule dans la feta, saupoudre de paprika. Citron vert et coriandre."],"");
+
+/* ---------- VÉGÉTARIEN ---------- */
+r("galettes-courgette","Galettes courgette-feta","grece","Plat","Airfry",4,25,"",
+["3||courgettes râpées et pressées","150|g|feta émiettée","2||œufs","60|g|farine","||menthe, aneth, sel, poivre","||huile en spray","||yaourt grec"],
+["Presse bien les courgettes dans un torchon. Mélange avec feta, œufs, farine et herbes.","Forme 12 galettes sur du papier cuisson. Vaporise d'huile.","Airfry à 200 °C, retourne à mi-cuisson.@12","Sers avec du yaourt grec."],"");
+r("gratin-chou-fleur","Gratin de chou-fleur","france","Plat","Steam",4,30,"",
+["1||chou-fleur en fleurettes","30|g|beurre","30|g|farine","4|dl|lait","100|g|gruyère râpé","||muscade, sel, poivre"],
+["Précuis les fleurettes en Steam.@10","Fais une béchamel : beurre, farine, puis lait en remuant. Ajoute la moitié du fromage, muscade, sel et poivre.","Mets le chou-fleur dans un plat, nappe de béchamel, couvre du reste de fromage. Airfry à 180 °C.@12"],"");
+r("burger-vege","Burgers végétariens aux haricots noirs","usa","Plat","Airfry",4,25,"",
+["2||boîtes de haricots noirs égouttés et séchés","60|g|chapelure","1||œuf","1||oignon râpé","1|c. à café|cumin","1|c. à café|paprika fumé","||sel","4||pains à burger","||salade, tomate, avocat, sauce"],
+["Écrase les haricots à la fourchette, mélange avec chapelure, œuf, oignon et épices.","Forme 4 steaks. Mets-les au frigo pour qu'ils se tiennent.@15","Vaporise d'huile. Airfry à 190 °C, retourne à mi-cuisson.@12","Monte les burgers."],"");
+r("gemista","Tomates farcies au riz (gemista)","grece","Plat","Steamfry",4,40,"",
+["8||grosses tomates","150|g|riz rond cru","1||oignon haché","2|c. à soupe|huile d'olive","||menthe, persil, sel, poivre"],
+["Coupe le chapeau des tomates, évide-les. Mixe la pulpe.","Mélange le riz cru, la moitié de la pulpe, l'oignon, l'huile et les herbes. Remplis les tomates aux trois quarts et remets les chapeaux.","Verse le reste de pulpe au fond d'un plat. Steamfry à 180 °C, jusqu'à ce que le riz soit tendre.@35"],"");
+r("bowl-pois-chiches","Bowl de légumes rôtis et pois chiches","bases","Plat","Airfry",4,25,"",
+["1||boîte de pois chiches égouttés et séchés","1||patate douce en cubes","1||brocoli en fleurettes","1||oignon rouge","2|c. à soupe|huile d'olive","1|c. à café|cumin","1|c. à café|paprika","||sel","150|g|yaourt grec (sauce)","1||citron (sauce)","||quinoa ou riz cuit"],
+["Mélange les pois chiches et les légumes avec l'huile, les épices et le sel.","Airfry à 200 °C, secoue deux fois.@20","Mélange yaourt et citron. Sers sur le quinoa ou le riz, avec la sauce."],"");
+
+/* ---------- PAINS & SNACKS ---------- */
+r("naan","Naan à l'ail (sans levure)","inde","Pain & snacks","Airfry",4,20,"+ 15 min de repos",
+["250|g|farine","150|g|yaourt nature","1|c. à café|levure chimique","0.5|c. à café|sel","1|c. à soupe|huile","30|g|beurre fondu","2||gousses d'ail râpées","||coriandre"],
+["Mélange farine, yaourt, levure, sel et huile. Pétris 2 min et laisse reposer.@15","Divise en 6 et étale en ovales fins.","Airfry à 200 °C, 2 à la fois, retourne à mi-cuisson.@6","Badigeonne de beurre à l'ail et de coriandre."],"");
+r("focaccia","Focaccia","italie","Pain & snacks","Airfry",6,25,"+ 1 h 30 de levée",
+["300|g|farine","210|ml|eau tiède","5|g|levure sèche","1|c. à café|sel","4|c. à soupe|huile d'olive","||romarin, fleur de sel, tomates cerises"],
+["Mélange farine, eau, levure, sel et 1 c. à soupe d'huile. Couvre et laisse lever.@60","Étale dans un moule huilé de 20 cm, laisse lever encore.@30","Creuse des trous avec les doigts, arrose d'huile, ajoute romarin, tomates et fleur de sel.","Airfry à 180 °C, jusqu'à ce qu'elle soit dorée.@18"],"");
+r("petits-pains","Petits pains maison","bases","Pain & snacks","Airfry",8,20,"+ 1 h 30 de levée",
+["400|g|farine","250|ml|eau tiède","7|g|levure sèche","1|c. à café|sel","1|c. à soupe|huile"],
+["Mélange tout et pétris 8 min. Couvre et laisse lever.@60","Forme 8 boules, pose-les sur du papier cuisson et laisse lever encore.@30","Entaille le dessus, vaporise un peu d'eau. Airfry à 170 °C.@15"],
+"Le mode Steamfry les 3 premières minutes donne une croûte encore plus belle.");
+r("croissants","Croissants et pains au chocolat surgelés","france","Petit-déjeuner","Airfry",4,15,"",
+["8||croissants ou pains au chocolat surgelés « prêts à cuire »"],
+["Pose-les sans qu'ils se touchent, directement surgelés.","Airfry à 160 °C, jusqu'à ce qu'ils soient bien dorés.@14"],
+"S'ils sont « à pousser », laisse-les lever 2 h à température ambiante avant.");
+r("pain-perdu","Pain perdu","france","Petit-déjeuner","Airfry",4,12,"",
+["8||tranches de pain rassis ou de brioche","2||œufs","2|dl|lait","2|c. à soupe|sucre","||cannelle, vanille","20|g|beurre fondu"],
+["Bats les œufs, le lait, le sucre, la cannelle et la vanille. Trempe le pain des deux côtés.","Pose sur du papier cuisson, badigeonne de beurre.","Airfry à 180 °C, retourne à mi-cuisson.@8"],"");
+r("batonnets-fromage","Bâtonnets feuilletés au fromage","suisse","Pain & snacks","Airfry",4,15,"",
+["1||pâte feuilletée","80|g|gruyère râpé","1||jaune d'œuf","||paprika ou graines de cumin"],
+["Dore la pâte au jaune d'œuf, parsème de fromage sur une moitié, replie et appuie.","Coupe en bandes de 1,5 cm et torsade-les.","Airfry à 190 °C, sur papier cuisson.@10"],"Parfaits pour l'apéro, ou à grignoter le dimanche.");
+r("chips-pomme","Chips de pomme","bases","Pain & snacks","Airfry",4,30,"",
+["3||pommes en tranches très fines (mandoline)","||cannelle"],
+["Pose les tranches en une seule couche, saupoudre de cannelle.","Airfry à 120 °C, retourne à mi-cuisson : elles sèchent plus qu'elles ne cuisent.@25","Laisse refroidir : elles deviennent croustillantes en refroidissant."],"En plusieurs fournées. Se gardent une semaine dans une boîte hermétique.");
+r("chips-kale","Chips de kale","bases","Pain & snacks","Airfry",4,10,"",
+["200|g|kale sans les tiges, en morceaux","1|c. à soupe|huile d'olive","||sel, paprika"],
+["Lave et sèche très bien les feuilles. Masse-les avec l'huile, le sel et le paprika.","Airfry à 150 °C, secoue à mi-cuisson.@7"],"Surveille : elles brûlent vite.");
+r("chips-patate-douce","Chips de patate douce","bases","Pain & snacks","Airfry",4,20,"",
+["2||patates douces en tranches très fines","1|c. à soupe|huile","||sel, paprika fumé"],
+["Mélange les tranches avec l'huile, le sel et le paprika.","Airfry à 160 °C, secoue deux fois.@16"],"");
+r("pois-chiches-grilles","Pois chiches croustillants","bases","Pain & snacks","Airfry",4,20,"",
+["2||boîtes de pois chiches égouttés et bien séchés","1|c. à soupe|huile d'olive","1|c. à café|paprika fumé","0.5|c. à café|cumin","||sel"],
+["Sèche les pois chiches dans un torchon, retire les peaux qui se détachent.","Mélange avec l'huile et les épices.","Airfry à 190 °C, secoue deux fois.@16"],"À grignoter à l'apéro ou sur une salade.");
+
+/* ---------- PETIT-DÉJEUNER & BRUNCH ---------- */
+r("oeufs-vapeur","Œufs mollets ou durs à la vapeur","bases","Petit-déjeuner","Steam",4,12,"",
+["8||œufs sortis du frigo"],
+["Pose les œufs dans le panier.","Cuis en Steam : 6 min pour des œufs mollets, 8 min pour des œufs mi-durs, 11 min pour des œufs durs.@6","Plonge-les dans l'eau froide : ils s'écalent tout seuls."],"");
+r("granola","Granola maison","bases","Petit-déjeuner","Airfry",8,20,"",
+["200|g|flocons d'avoine","80|g|noix et amandes concassées","40|g|graines de courge ou de tournesol","3|c. à soupe|miel ou sirop d'érable","2|c. à soupe|huile","||cannelle, pincée de sel","60|g|fruits secs"],
+["Mélange tout sauf les fruits secs. Étale dans le panier sur du papier cuisson.","Airfry à 150 °C, mélange deux fois.@12","Ajoute les fruits secs et laisse refroidir : il devient croustillant."],"Se garde 2 semaines dans un bocal.");
+r("bacon","Bacon croustillant","usa","Petit-déjeuner","Airfry",4,10,"",
+["12||tranches de bacon"],
+["Pose les tranches sans qu'elles se chevauchent.","Airfry à 180 °C, retourne à mi-cuisson.@8"],"Le gras tombe dans le bac : vide-le après.");
+r("home-fries","Pommes de terre du brunch","usa","Petit-déjeuner","Steamfry",4,25,"",
+["800|g|pommes de terre en cubes de 2 cm","1||oignon","1||poivron","1|c. à soupe|huile","1|c. à café|paprika","||sel, poivre, persil"],
+["Mélange tout sauf le persil.","Steamfry à 190 °C, secoue deux fois.@20","Parsème de persil. Avec des œufs et du bacon."],"");
+
+/* ---------- DESSERTS (suite) ---------- */
+r("cookies","Cookies aux pépites de chocolat","usa","Dessert","Airfry",4,25,"",
+["115|g|beurre mou","100|g|sucre brun","50|g|sucre","1||œuf","200|g|farine","0.5|c. à café|bicarbonate ou levure","||pincée de sel","150|g|pépites de chocolat"],
+["Mélange beurre et sucres, puis l'œuf, la farine, le bicarbonate et le sel. Ajoute les pépites.","Forme 16 boules, pose-en 4 à 6 par fournée sur du papier cuisson, bien espacées.","Airfry à 160 °C : le centre doit rester mou.@8","Laisse-les durcir 5 min avant de les toucher."],"La pâte se congèle en boules : 10 min directement depuis le congélateur.");
+r("crumble","Crumble aux pommes","france","Dessert","Airfry",6,30,"",
+["4||pommes en dés","1|c. à café|cannelle","100|g|farine","70|g|sucre brun","70|g|beurre froid en dés","40|g|flocons d'avoine ou amandes"],
+["Mets les pommes et la cannelle dans un plat qui rentre dans le panier.","Sable du bout des doigts farine, sucre, beurre et flocons. Répartis sur les pommes.","Airfry à 170 °C, jusqu'à ce que le dessus soit doré.@22"],"Avec des fruits rouges ou des poires, c'est pareil.");
+r("moelleux-chocolat","Moelleux au chocolat cœur coulant","france","Dessert","Airfry",4,20,"",
+["100|g|chocolat noir","80|g|beurre","2||œufs","60|g|sucre","30|g|farine"],
+["Fais fondre chocolat et beurre. Bats œufs et sucre, ajoute le chocolat puis la farine.","Verse dans 4 ramequins beurrés et farinés.","Airfry à 180 °C : les bords sont cuits, le cœur tremble.@9","Démoule tout de suite."],"");
+r("cheesecake","Cheesecake","usa","Dessert","Airfry",8,45,"+ 4 h au frigo",
+["150|g|biscuits secs écrasés","60|g|beurre fondu","500|g|fromage frais (type Philadelphia)","120|g|sucre","2||œufs","1|dl|crème","1||citron (zeste)","||vanille"],
+["Mélange biscuits et beurre, tasse au fond d'un moule de 18 cm chemisé.","Bats fromage, sucre, œufs, crème, zeste et vanille, sans trop mélanger. Verse sur la base.","Airfry à 150 °C : le centre doit encore trembler.@35","Laisse refroidir, puis au frigo au moins 4 heures."],"");
+r("creme-caramel","Crème caramel vapeur","espagne","Dessert","Steam",4,25,"+ 2 h au frigo",
+["80|g|sucre (caramel)","3||œufs","4|dl|lait","50|g|sucre","||vanille"],
+["Fais un caramel avec 80 g de sucre et 2 c. à soupe d'eau, verse-le au fond de 4 ramequins.","Bats œufs, lait, sucre et vanille, verse sur le caramel. Couvre chaque ramequin d'aluminium.","Cuis en Steam : la crème doit être prise mais tremblotante.@18","Laisse refroidir, puis au frigo. Démoule au moment de servir."],"Le flan de la grand-mère, en Espagne comme en France.");
+r("poires-vapeur","Poires vapeur, sauce chocolat","france","Dessert","Steam",4,18,"",
+["4||poires pelées, entières","100|g|chocolat noir","1|dl|crème","||amandes effilées"],
+["Cuis les poires debout en Steam, jusqu'à ce qu'une lame entre facilement.@15","Fais fondre le chocolat dans la crème chaude.","Nappe les poires de chocolat, parsème d'amandes."],"Un dessert léger, version Belle-Hélène.");
+
+/* ---------- VAPEUR & SUISSE ---------- */
+r("legumes-semaine","Grande fournée de légumes vapeur","bases","Accompagnement","Steam",6,15,"",
+["1|kg|légumes mélangés : carottes, brocoli, haricots, courgettes","||sel, huile d'olive ou beurre au service"],
+["Coupe les légumes en morceaux de même taille. Les plus durs (carottes) en plus petits morceaux.","Cuis en Steam, MegaBasket, sans tasser.@12","Garde-les 3 jours au frigo, réchauffe-les en Steam 3 min."],"Pratique pour préparer la semaine.");
+r("pdt-vapeur","Pommes de terre vapeur","bases","Accompagnement","Steam",4,25,"",
+["1|kg|petites pommes de terre","||sel, beurre, persil"],
+["Coupe les plus grosses en deux.","Cuis en Steam, jusqu'à ce qu'une lame entre facilement.@25","Beurre, sel et persil."],"Avec la perche, la raclette ou le saucisson vaudois.");
+r("moules-vapeur","Moules marinière vapeur","france","Plat","Steam",4,15,"",
+["2|kg|moules nettoyées","2||échalotes hachées","1|dl|vin blanc","30|g|beurre","||persil"],
+["Mets les moules dans un grand plat qui rentre dans le panier, avec échalotes, vin et beurre.","Cuis en Steam, mélange à mi-cuisson : toutes les moules doivent être ouvertes.@10","Jette celles qui restent fermées. Persil, et frites dans l'autre zone."],"");
+r("malakoffs","Malakoffs vaudois","suisse","Entrée","Airfry",4,25,"",
+["8||tranches de pain de 1 cm","300|g|gruyère râpé","2||œufs","2|c. à soupe|farine","3|c. à soupe|vin blanc ou lait","1||gousse d'ail","||poivre, muscade","||huile en spray"],
+["Mélange le fromage, les œufs, la farine, le vin, l'ail râpé, le poivre et la muscade : une pâte épaisse.","Forme un dôme de pâte au fromage bien serré sur chaque tranche de pain.","Vaporise d'huile. Airfry à 190 °C, jusqu'à ce qu'ils soient bien dorés.@10"],
+"La spécialité d'Eysins et Vinzel, version sans friture. Avec une salade et des cornichons.");
+r("ramequins-fromage","Ramequins au fromage","suisse","Entrée","Airfry",4,25,"",
+["1||pâte brisée","200|g|gruyère râpé","2||œufs","2|dl|lait","||muscade, poivre"],
+["Fonce 8 petits moules à tartelette avec la pâte. Répartis le fromage.","Bats œufs, lait, muscade et poivre, verse sur le fromage.","Airfry à 170 °C, en deux fournées si besoin, jusqu'à ce qu'ils soient gonflés et dorés.@15"],"");
+
+/* ---------- ÉTATS-UNIS ---------- */
+r("wings","Chicken wings buffalo","usa","Plat","Airfry",4,30,"",
+["1.2|kg|ailes de poulet coupées aux articulations","1|c. à soupe|levure chimique (pour le croustillant)","1|c. à café|paprika","1|c. à café|sel","60|g|beurre fondu (sauce)","4|c. à soupe|sauce piquante type Frank's (sauce)","||bâtonnets de céleri, sauce au bleu"],
+["Sèche bien les ailes. Mélange avec la levure, le paprika et le sel.","Cuis à 200 °C, secoue à mi-cuisson, jusqu'à ce qu'elles soient bien dorées (74 °C).@24","Mélange beurre fondu et sauce piquante, enrobe les ailes à la sortie."],
+"Pour les enfants, remplace la sauce piquante par de la sauce barbecue.");
+r("burgers","Cheeseburgers","usa","Plat","Airfry",4,20,"",
+["600|g|bœuf haché (15–20 % de gras)","4||tranches de cheddar","4||pains à burger","||salade, tomate, oignon rouge, cornichons","||ketchup, moutarde, sel, poivre"],
+["Forme 4 steaks de 2 cm, fais un léger creux au centre avec le pouce. Sale et poivre.","Cuis à 200 °C, retourne à mi-cuisson.@10","Pose le cheddar et laisse fondre.@1","Toaste les pains ouverts.@2","Monte les burgers avec la garniture."],"");
+r("tenders","Chicken tenders","usa","Plat","Airfry",4,20,"",
+["700|g|aiguillettes de poulet","2||œufs battus","100|g|corn flakes écrasés","50|g|panko","1|c. à café|paprika","||sel, huile en spray","||sauce miel-moutarde"],
+["Mélange corn flakes, panko, paprika et sel.","Trempe les aiguillettes dans l'œuf, puis dans la chapelure. Vaporise d'huile.","Cuis à 200 °C, retourne à mi-cuisson, jusqu'à 74 °C.@11"],"");
+r("ribs","Travers de porc barbecue","usa","Plat","Steamfry",4,45,"",
+["1.2|kg|travers de porc coupés en portions","2|c. à soupe|sucre brun","1|c. à soupe|paprika fumé","1|c. à café|ail en poudre","1|c. à café|sel","150|ml|sauce barbecue"],
+["Frotte les travers avec le sucre, le paprika, l'ail et le sel.","Steamfry à 160 °C : la vapeur les rend tendres.@30","Badigeonne de sauce barbecue. Airfry à 200 °C pour caraméliser.@8"],"");
+r("onion-rings","Onion rings","usa","Accompagnement","Airfry",4,20,"",
+["2||gros oignons en rondelles de 1 cm","60|g|farine","2||œufs battus","100|g|panko","1|c. à café|paprika","||sel, huile en spray"],
+["Sépare les anneaux. Farine, œuf, puis panko avec paprika et sel.","Vaporise d'huile. Cuis à 200 °C, retourne à mi-cuisson.@10"],"");
+r("brownies","Brownies","usa","Dessert","Airfry",8,30,"",
+["150|g|chocolat noir","120|g|beurre","150|g|sucre","3||œufs","60|g|farine","||pincée de sel"],
+["Fais fondre chocolat et beurre. Ajoute sucre, œufs, puis farine et sel.","Verse dans un moule de 20 cm chemisé. Cuis à 160 °C : le centre doit rester fondant.@22","Laisse refroidir avant de couper."],"");
+
+/* ---------- FÊTE ---------- */
+r("magret","Magret de canard au miel","france","Plat","Airfry",4,30,"",
+["2||magrets de canard (env. 400 g chacun)","1|c. à soupe|miel","1|c. à soupe|sauce soja","||sel, poivre"],
+["Quadrille la peau au couteau sans entailler la chair. Sale et poivre.","Cuis à 180 °C, peau vers le haut, jusqu'à 54 °C à cœur pour un magret rosé.@13","Badigeonne la peau de miel et de soja. Cuis à 200 °C pour caraméliser.@2","Laisse reposer sous une feuille d'aluminium, puis tranche finement.@5"],
+"Garde la graisse du bac : des pommes de terre rissolées dedans, c'est un régal.");
+r("roti-boeuf","Rôti de bœuf","france","Plat","Airfry",4,45,"+ repos",
+["1|kg|rôti de bœuf ficelé","1|c. à soupe|huile","1|c. à soupe|moutarde","||thym, sel, poivre"],
+["Sors la viande du frigo 30 min avant. Frotte-la d'huile, de moutarde et d'épices.","Saisis à 200 °C (MegaBasket).@10","Baisse à 170 °C et cuis jusqu'à 52–55 °C à cœur pour un rôti saignant.@20","Laisse reposer sous aluminium avant de trancher.@10"],
+"Avec le gratin dauphinois, c'est le repas de fête idéal.");
+r("ebi-fry","Ebi fry (crevettes panées)","japon","Plat","Airfry",4,20,"",
+["20||grosses crevettes décortiquées, queue gardée","50|g|farine","2||œufs battus","120|g|panko","||sel, huile en spray","||sauce tartare ou sauce tonkatsu"],
+["Fais 3 ou 4 petites entailles sous le ventre des crevettes pour qu'elles restent droites. Sale.","Farine, œuf, puis panko bien pressé. Vaporise d'huile.","Cuis à 200 °C, retourne à mi-cuisson.@8","Sers avec la sauce, du chou émincé et du citron."],"");
+
+const MENUS = [
+  {nom:"Cuisses et quartiers",region:"bases",g:["cuisses-miel-moutarde","Steamfry 190 °C · 31 min"],d:["quartiers","Airfry 190 °C · 24 min"]},
+  {nom:"Poisson du lac",region:"suisse",g:["perche-meuniere","Airfry 200 °C · 7 min"],d:["frites","Airfry 200 °C · 20 min (surgelées)"]},
+  {nom:"Trattoria",region:"italie",g:["saltimbocca","Airfry 200 °C · 6 min"],d:["polenta-croustillante","Airfry 200 °C · 16 min"]},
+  {nom:"Tapas maison",region:"espagne",g:["calamares","Airfry 200 °C · 8 min"],d:["champinones-ajillo","Airfry 190 °C · 10 min"]},
+  {nom:"Soirée libanaise",region:"liban",g:["shawarma","Steamfry 200 °C · 18 min"],d:["falafels","Airfry 190 °C · 14 min"]},
+  {nom:"Moules-frites",region:"france",g:["moules-vapeur","Steam · 10 min"],d:["frites","Airfry 200 °C · 20 min (surgelées)"]},
+  {nom:"Mexicain",region:"mexique",g:["fajitas","Airfry 200 °C · 14 min"],d:["elote","Steamfry 200 °C · 14 min"]},
+  {nom:"Soirée burgers",region:"usa",g:["burgers","Airfry 200 °C · 10 min"],d:["onion-rings","Airfry 200 °C · 10 min"]},
+  {nom:"Menu de fête",region:"france",g:["roti-boeuf","Airfry 200 puis 170 °C · 30 min"],d:["pdt-romarin","Steamfry 190 °C · 24 min"]},
+  {nom:"Soirée japonaise",region:"japon",g:["tonkatsu","Airfry 200 °C · 13 min"],d:["gyoza","Steamfry 190 °C · 11 min"]},
+  {nom:"Teriyaki du mardi",region:"japon",g:["poulet-teriyaki","Steamfry 190 °C · 18 min"],d:["legumes-japon","Steam · 7 min"]},
+  {nom:"Saumon et brocoli",region:"japon",g:["saumon-teriyaki","Steamfry 180 °C · 10 min"],d:["brocoli","Steamfry 180 °C · 12 min"]},
+  {nom:"Italie express",region:"italie",g:["milanaise","Airfry 200 °C · 9 min"],d:["gnocchi","Airfry 200 °C · 19 min"]},
+  {nom:"Soirée tapas",region:"espagne",g:["pinchos","Airfry 200 °C · 12 min"],d:["patatas-bravas","Airfry 200 °C · 22 min"]},
+  {nom:"Grec du vendredi",region:"grece",g:["souvlaki","Airfry 200 °C · 14 min"],d:["legumes-med","Airfry 190 °C · 14 min"]},
+  {nom:"Classique suisse",region:"suisse",g:["saucisses-oignons","Airfry 180 °C · 20 min"],d:["rosti","Airfry 200 °C · 20 min"]},
+  {nom:"Côtes et pommes de terre",region:"france",g:["cotes-moutarde","Steamfry 190 °C · 13 min"],d:["pdt-romarin","Steamfry 190 °C · 20 min"]},
+  {nom:"Poulet-frites",region:"bases",g:["pilons","Steamfry 190 °C · 26 min"],d:["frites","Airfry 200 °C · 20 min (surgelées)"]}
+];
+
+const MEMO = [
+ ["Frites surgelées","800 g","Airfry","200","18–22"],["Frites fraîches","800 g","Airfry","180 puis 200","15 + 8"],
+ ["Quartiers de pommes de terre","1 kg","Airfry","190","22–25"],["Röstis du commerce","4 pièces","Airfry","200","12"],
+ ["Légumes rôtis","800 g","Airfry","190","12–15"],["Brocoli, haricots verts","600 g","Steam","100","8–12"],
+ ["Pilons de poulet","8–10 pièces","Steamfry","190","25–28"],["Blancs de poulet","4 pièces","Steamfry","180","15–18"],
+ ["Poulet entier","1,5 kg","Steamfry","180","55–65"],["Saucisses","8 pièces","Airfry","180","10–12"],
+ ["Côtes de porc (2 cm)","4 pièces","Steamfry","190","12–14"],["Pavés de saumon","4 pièces","Steamfry","180","9–11"],
+ ["Poisson blanc","4 filets","Steam","100","8–10"],["Nuggets, cordons-bleus surgelés","4–8 pièces","Airfry","190","14–18"],
+ ["Gyoza surgelés","20 pièces","Steamfry","190","10–12"],["Réchauffer un plat","1 portion","Steamfry","160","6–8"]
+];
+
+/* ---------- CATÉGORIES ---------- */
+const INGS = {volaille:"Volaille",porc:"Porc",boeuf:"Bœuf & veau",poisson:"Poisson & fruits de mer",vege:"Végétarien",sucre:"Sucré"};
+const ENVIES = {rapide:"Rapide (≤ 20 min)",leger:"Léger",enfants:"Les enfants adorent",fete:"Fête",apero:"Apéro",reconfort:"Réconfort"};
+/* id : [ingrédient principal, [envies]] — "rapide" est ajouté tout seul si 20 min ou moins */
+const TAGS = {
+  "tonkatsu":["porc",["enfants","fete"]], "karaage":["volaille",["enfants","apero"]], "poulet-teriyaki":["volaille",["enfants"]],
+  "yakitori":["volaille",["leger","apero","fete"]], "saumon-teriyaki":["poisson",["leger"]], "saumon-miso":["poisson",["leger"]],
+  "gyoza":["porc",["apero","enfants"]], "nasu-dengaku":["vege",["leger"]], "yaki-onigiri":["vege",["enfants"]],
+  "tofu-croustillant":["vege",["leger"]], "legumes-japon":["vege",["leger"]], "ebi-fry":["poisson",["fete","enfants"]],
+  "milanaise":["boeuf",["enfants"]], "polpette":["boeuf",["enfants","reconfort"]], "gnocchi":["vege",["enfants","reconfort"]],
+  "parmigiana":["vege",["reconfort","fete"]], "courgettes-farcies":["porc",["leger"]], "bruschetta":["vege",["apero"]],
+  "patatas-bravas":["vege",["apero"]], "pinchos":["porc",["apero","fete"]], "padron":["vege",["apero","leger"]],
+  "gambas":["poisson",["apero","fete"]], "tortilla":["vege",["reconfort","apero"]],
+  "souvlaki":["volaille",["leger","fete"]], "feta-four":["vege",["apero"]], "legumes-med":["vege",["leger"]],
+  "rosti":["vege",["reconfort"]], "cordon-bleu":["porc",["enfants","reconfort"]], "croute-fromage":["porc",["reconfort"]],
+  "saucisses-oignons":["porc",["reconfort"]], "pommes-four":["sucre",["reconfort"]],
+  "poulet-roti":["volaille",["fete","enfants"]], "cotes-moutarde":["porc",[]], "croque":["porc",["enfants","reconfort"]],
+  "quiche":["porc",["reconfort","apero"]], "gratin":["vege",["reconfort","fete"]], "gateau-yaourt":["sucre",["enfants"]],
+  "magret":["volaille",["fete"]], "roti-boeuf":["boeuf",["fete"]],
+  "frites":["vege",["enfants"]], "quartiers":["vege",["enfants"]], "pdt-romarin":["vege",[]], "patate-douce":["vege",["leger"]],
+  "brocoli":["vege",["leger"]], "legumes-vapeur":["vege",["leger"]], "choux-bruxelles":["vege",["leger"]],
+  "pilons":["volaille",["enfants"]], "blancs-poulet":["volaille",["leger"]], "poisson-vapeur":["poisson",["leger"]],
+  "poisson-pane":["poisson",["enfants"]], "muffins":["sucre",["enfants"]], "bananes":["sucre",["enfants","leger"]],
+  "wings":["volaille",["apero","fete"]], "burgers":["boeuf",["enfants","fete"]], "tenders":["volaille",["enfants"]],
+  "ribs":["porc",["fete","reconfort"]],
+  "cuisses-citron":["volaille",["enfants"]], "poulet-tandoori":["volaille",["fete"]], "cuisses-miel-moutarde":["volaille",["enfants"]],
+  "cuisses-bbq":["volaille",["enfants","reconfort"]], "poulet-gochujang":["volaille",[]], "poulet-piri-piri":["volaille",["fete"]],
+  "chevre-chaud":["vege",[]], "oeufs-cocotte":["porc",[]], "champignons-farcis":["vege",["apero","leger"]], "nems":["porc",["apero","enfants"]],
+  "mozzarella-sticks":["vege",["apero","enfants"]], "camembert-roti":["vege",["fete","apero"]], "feuilletes-chevre":["vege",["fete","apero"]], "saint-jacques":["poisson",["fete"]],
+  "perche-meuniere":["poisson",["enfants","fete"]], "cabillaud-herbes":["poisson",["leger"]], "saumon-papillote":["poisson",["leger"]],
+  "fish-tacos":["poisson",["enfants","fete"]], "dorade-grecque":["poisson",["fete","leger"]], "poisson-gingembre":["poisson",["leger"]],
+  "maquereau-shioyaki":["poisson",["leger"]], "lotte-chorizo":["poisson",["fete","apero"]], "crevettes-coco":["poisson",["apero","enfants"]],
+  "falafels":["vege",["apero","leger"]], "kefta":["boeuf",["fete"]], "shawarma":["volaille",["fete","enfants"]], "halloumi":["vege",["apero"]],
+  "chou-fleur-roti":["vege",["fete","leger"]], "merguez-legumes":["boeuf",[]], "shakshuka":["vege",["reconfort"]],
+  "satay":["volaille",["apero","enfants"]], "char-siu":["porc",["fete"]], "pakoras":["vege",["apero"]], "samoussas":["vege",["apero"]],
+  "bao":["porc",["fete","enfants"]], "dim-sum":["porc",["apero","fete"]],
+  "quesadillas":["vege",["enfants"]], "nachos":["vege",["apero","enfants"]], "empanadas":["boeuf",["apero","fete"]], "fajitas":["volaille",["enfants","fete"]], "elote":["vege",["enfants"]],
+  "galettes-courgette":["vege",["leger"]], "gratin-chou-fleur":["vege",["reconfort"]], "burger-vege":["vege",["enfants"]], "gemista":["vege",["leger"]], "bowl-pois-chiches":["vege",["leger"]],
+  "naan":["vege",[]], "focaccia":["vege",["apero"]], "petits-pains":["vege",[]], "croissants":["sucre",["enfants"]], "pain-perdu":["sucre",["enfants","reconfort"]],
+  "batonnets-fromage":["vege",["apero","enfants"]], "chips-pomme":["sucre",["leger","enfants"]], "chips-kale":["vege",["leger","apero"]], "chips-patate-douce":["vege",["apero"]], "pois-chiches-grilles":["vege",["apero","leger"]],
+  "oeufs-vapeur":["vege",["leger"]], "granola":["sucre",[]], "bacon":["porc",["enfants"]], "home-fries":["vege",["reconfort"]],
+  "cookies":["sucre",["enfants","fete"]], "crumble":["sucre",["reconfort","enfants"]], "moelleux-chocolat":["sucre",["fete"]], "cheesecake":["sucre",["fete"]], "creme-caramel":["sucre",["fete","enfants"]], "poires-vapeur":["sucre",["leger"]],
+  "legumes-semaine":["vege",["leger"]], "pdt-vapeur":["vege",["leger"]], "moules-vapeur":["poisson",["fete","leger"]], "malakoffs":["vege",["fete","apero"]], "ramequins-fromage":["vege",["apero","reconfort"]],
+  "croquetas":["porc",["apero","fete"]], "pollo-ajillo":["volaille",["reconfort"]], "berenjenas-miel":["vege",["apero"]],
+  "calamares":["poisson",["apero","fete"]], "champinones-ajillo":["vege",["apero","leger"]], "churros":["sucre",["enfants","fete"]],
+  "arancini":["vege",["apero","enfants"]], "saltimbocca":["boeuf",["fete"]], "calzone":["porc",["enfants"]],
+  "polenta-croustillante":["vege",["enfants"]], "poivrons-farcis":["boeuf",["reconfort"]], "peches-amaretti":["sucre",["fete","leger"]], "onion-rings":["vege",["apero","enfants"]], "brownies":["sucre",["fete","enfants"]]
+};
+R.forEach(x=>{const p=PAYS[x.region];x.pays=p[1];x.region=p[0]});
+MENUS.forEach(m=>{const p=PAYS[m.region];m.pays=p[1];m.region=p[0]});
+const lieu=x=>REGIONS[x.region].nom+(x.pays?" · "+x.pays:"");
+R.forEach(x=>{const t=TAGS[x.id]||["vege",[]];x.cat=t[0];x.envies=[...t[1]];if(x.temps<=20&&!x.tempsNote)x.envies.unshift("rapide")});
+
+/* ---------- ILLUSTRATIONS (dessins originaux, en SVG) ---------- */
+const K={gold:"#e3a64a",crust:"#c9822f",brown:"#8f5320",meat:"#a9573c",pink:"#ec9f94",green:"#62a344",dgreen:"#3f7a2c",red:"#d4442f",cream:"#f6e7bd",white:"#fffdf8",salmon:"#f2875a",yellow:"#f4c84f",purple:"#6d3f7a",orange:"#ee8a2e",choco:"#5b3521",lemon:"#f5d547",sesame:"#fff8e6",rice:"#fbf8ef",nori:"#2f3b2c"};
+const O='stroke="rgba(60,40,20,.25)" stroke-width="1.5"';
+const ci=(x,y,r,f,e="")=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${O} ${e}/>`;
+const el=(x,y,rx,ry,f,e="")=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f}" ${O} ${e}/>`;
+const rr=(x,y,w,h,r,f,e="")=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${O} ${e}/>`;
+const pa=(d,f,e="")=>`<path d="${d}" fill="${f}" ${O} ${e}/>`;
+function rnd(seed){let s=7;for(const c of seed)s=(s*31+c.charCodeAt(0))>>>0;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}}
+const dots=(R,n,x0,y0,w,h,c,r=1.6)=>Array.from({length:n},()=>`<circle cx="${(x0+R()*w).toFixed(1)}" cy="${(y0+R()*h).toFixed(1)}" r="${r}" fill="${c}"/>`).join("");
+const leaf=(x,y,rot=0,c=K.green)=>`<ellipse cx="${x}" cy="${y}" rx="7" ry="3.5" fill="${c}" transform="rotate(${rot} ${x} ${y})"/>`;
+const lemonW=(x,y)=>pa(`M${x-14} ${y} A14 14 0 0 1 ${x+14} ${y} Z`,K.lemon)+pa(`M${x-9} ${y} A9 9 0 0 1 ${x+9} ${y} Z`,"#fbe98f","stroke-width='0'");
+const sauce=(x,y,c)=>el(x,y,13,9,c)+el(x,y-2,9,5,c,'opacity=".6"');
+const M={
+ cutlet:(R,o={})=>{let s="";for(let i=0;i<5;i++)s+=rr(62+i*19,50,17,38,6,o.c||K.gold)+rr(64+i*19,53,13,5,3,"#f3cf8a",'stroke-width="0"');
+   s+=dots(R,26,62,52,94,34,K.crust,1.3);
+   s+=(o.side==="cabbage"?[0,1,2,3].map(i=>el(178+i*3,58+i*7,15,6,i%2?"#d7eebd":"#bfe39d")).join(""):lemonW(178,80)+leaf(170,62,-20)+leaf(182,58,20));return s},
+ drum:(R,o={})=>{let s="";[[80,60,-25],[118,72,-5],[156,60,20]].forEach(([x,y,a])=>{s+=`<g transform="rotate(${a} ${x} ${y})">`+rr(x-3,y+12,6,20,3,"#f4efe4")+ci(x-4,y+33,4,"#f4efe4")+ci(x+4,y+33,4,"#f4efe4")+el(x,y,16,20,o.c||K.gold)+"</g>"});
+   return s+dots(R,18,66,46,104,40,o.d||K.crust,1.4)+(o.extra||"")},
+ bites:(R,o={})=>{let s="";const n=o.n||9;for(let i=0;i<n;i++){const x=72+R()*96,y=56+R()*32;
+   s+=o.cube?rr(x-10,y-10,20,20,5,o.c,`transform="rotate(${(R()*40-20).toFixed(0)} ${x} ${y})"`):o.long?el(x,y,17,8,o.c,`transform="rotate(${(R()*60-30).toFixed(0)} ${x} ${y})"`):ci(x,y,o.r||12,o.c)}
+   if(o.sauce) s=el(120,74,62,26,o.sauce,'opacity=".9"')+s;
+   return s+(o.d?dots(R,24,66,48,108,44,o.d,1.3):"")+(o.top||"")},
+ skewer:(R,o={})=>{let s="";[58,80].forEach((y,j)=>{s+=`<line x1="54" y1="${y+j*6}" x2="188" y2="${y-8+j*6}" stroke="#c8a77a" stroke-width="3" stroke-linecap="round"/>`;
+   for(let i=0;i<5;i++){const x=70+i*24,yy=y+j*6-i*1.6;s+=i%2&&o.alt?rr(x-7,yy-9,14,18,4,o.alt):rr(x-10,yy-10,20,20,6,o.c||K.crust)}});
+   return s+dots(R,14,64,48,120,44,o.d||K.brown,1.3)},
+ fish:(R,o={})=>{let s="";[[92,74],[148,70]].forEach(([x,y])=>{s+=rr(x-24,y-16,48,32,12,o.c||K.salmon);for(let i=-1;i<=1;i++)s+=`<path d="M${x+i*12-4} ${y-14} q6 14 0 28" stroke="${o.line||"#fbd0b5"}" stroke-width="2.5" fill="none"/>`});
+   if(o.glaze) s+=dots(R,22,70,56,100,30,K.sesame,1.5)+leaf(110,58,10,K.dgreen)+leaf(140,86,-15,K.dgreen);
+   return s+(o.lemon?lemonW(176,92)+leaf(70,94,30):"")},
+ shrimp:(R,o={})=>{let s="";[[88,72,-10],[120,62,10],[150,76,25],[110,86,-30]].forEach(([x,y,a])=>{s+=`<g transform="rotate(${a} ${x} ${y})">`+pa(`M${x-16} ${y} a16 14 0 1 1 22 12 l-6 -6 a8 7 0 1 0 -8 -6 z`,o.c||"#f59c6b")+pa(`M${x+6} ${y+12} l8 6 l-2 -10 z`,"#e2623a")+"</g>"});
+   return s+(o.oil?el(120,74,64,28,"rgba(240,190,60,.35)",'stroke-width="0"')+dots(R,16,70,52,100,40,K.green,1.8):"")},
+ dumpling:(R,o={})=>{let s="";[[78,66],[104,80],[130,64],[156,80]].forEach(([x,y])=>{s+=pa(`M${x-18} ${y+6} Q${x} ${y-22} ${x+18} ${y+6} Z`,"#f6ead0")+pa(`M${x-18} ${y+6} L${x+18} ${y+6} L${x+14} ${y+10} L${x-14} ${y+10} Z`,K.gold);for(let i=-2;i<=2;i++)s+=`<path d="M${x+i*6} ${y-6+Math.abs(i)*2} l2 -5" stroke="#d8c39a" stroke-width="1.5"/>`});
+   return s+sauce(182,92,"#6b3a1f")},
+ onigiri:(R)=>{let s="";[[86,70],[124,66],[160,72]].forEach(([x,y])=>{s+=pa(`M${x} ${y-24} Q${x+4} ${y-26} ${x+24} ${y+14} Q${x+24} ${y+20} ${x+18} ${y+20} L${x-18} ${y+20} Q${x-24} ${y+20} ${x-24} ${y+14} Z`,K.gold)+rr(x-10,y+6,20,14,2,K.nori,'stroke-width="0"')});
+   return s+dots(R,20,64,48,120,40,"#3b2a1e",1.2)},
+ fries:(R,o={})=>{let s="";const n=o.n||16;for(let i=0;i<n;i++){const x=70+R()*100,y=54+R()*36,a=(R()*140-70).toFixed(0);
+   s+=o.wedge?pa(`M${x-16} ${y+4} Q${x} ${y-12} ${x+16} ${y+4} Z`,o.c||K.gold,`transform="rotate(${a} ${x} ${y})"`)
+     :o.cube?rr(x-9,y-9,18,18,4,o.c||K.gold,`transform="rotate(${a} ${x} ${y})"`)
+     :rr(x-20,y-4,40,8,3,o.c||K.yellow,`transform="rotate(${a} ${x} ${y})"`)}
+   if(o.sauce) s+=dots(R,12,76,56,88,30,o.sauce,4);
+   return s+(o.dip?sauce(184,90,o.dip):"")+(o.herb?leaf(96,60,30,K.dgreen)+leaf(140,84,-20,K.dgreen):"")},
+ rings:(R)=>{let s="";[[86,72],[118,62],[150,76],[120,86]].forEach(([x,y])=>{s+=`<circle cx="${x}" cy="${y}" r="17" fill="none" stroke="${K.gold}" stroke-width="10"/><circle cx="${x}" cy="${y}" r="17" fill="none" stroke="rgba(60,40,20,.2)" stroke-width="1"/>`});return s+dots(R,30,64,46,110,56,K.crust,1.2)+sauce(184,92,K.red)},
+ veg:(R,o={})=>{let s="";const cs=o.cs||[K.green,K.red,K.yellow,K.orange,K.purple];for(let i=0;i<(o.n||14);i++){const x=70+R()*100,y=54+R()*36,c=cs[i%cs.length];
+   s+=o.shape==="pepper"?el(x,y,16,6,c,`transform="rotate(${(R()*180).toFixed(0)} ${x} ${y})"`):o.shape==="broc"?ci(x,y,9,c)+ci(x+6,y-4,7,c)+ci(x-6,y-3,7,c)
+     :o.shape==="sprout"?ci(x,y,10,c)+`<path d="M${x-8} ${y} h16" stroke="${K.dgreen}" stroke-width="1.5"/>`:ci(x,y,7+R()*5,c)}
+   return s+(o.top||"")},
+ boats:(R,o={})=>{let s="";[[90,64],[146,70],[112,88]].forEach(([x,y],i)=>{s+=el(x,y,30,13,o.c||K.purple)+el(x,y-2,24,8,o.in||"#d9a95b")});return s+dots(R,22,62,52,116,44,o.d||K.sesame,1.5)},
+ chicken:(R)=>el(120,72,44,30,K.gold)+el(86,62,14,10,K.gold)+el(154,62,14,10,K.gold)+rr(68,58,8,16,4,"#f4efe4",'transform="rotate(-40 72 66)"')+rr(164,58,8,16,4,"#f4efe4",'transform="rotate(40 168 66)"')+el(120,66,30,16,"#f0be6b",'stroke-width="0"')+dots(R,20,84,50,72,40,K.crust,1.4)+lemonW(176,94)+leaf(66,92,20)+leaf(78,96,-10),
+ slices:(R,o={})=>{let s="";for(let i=0;i<6;i++){const x=72+i*17;s+=rr(x,52,15,40,5,o.out||K.brown)+rr(x+3,56,9,32,4,o.c||K.pink,'stroke-width="0"')}
+   return s+(o.glaze?dots(R,16,72,52,100,40,o.glaze,1.6):"")+(o.side||leaf(176,60,10)+leaf(186,70,-20)+leaf(172,80,30))},
+ ribs:(R)=>{let s="";[[78,60],[78,82]].forEach(([x,y])=>{s+=rr(x,y-10,92,20,8,"#8e3b22");for(let i=0;i<6;i++)s+=rr(x+8+i*14,y-12,5,24,2,"#f1e6d4")});return s+dots(R,26,74,46,100,48,"#b5512c",2)},
+ sausage:(R)=>{let s="";for(let i=0;i<14;i++){const x=72+R()*96,y=56+R()*34;s+=`<path d="M${x-8} ${y} q8 -8 16 0" stroke="#e8c07c" stroke-width="3" fill="none"/>`}
+   [[60],[78]].forEach(([y],j)=>{s+=rr(70,y,100,16,8,"#c98a62",`transform="rotate(${j?6:-4} 120 ${y})"`)});return s},
+ dish:(R,o={})=>(o.round?el(120,74,64,30,"#f1ece2")+el(120,72,56,25,o.c||K.gold):rr(60,48,120,52,10,"#f1ece2")+rr(66,53,108,42,8,o.c||K.gold))+dots(R,o.n||18,72,56,96,32,o.d||K.crust,o.r||3)+(o.top||""),
+ toast:(R,o={})=>{let s="";[[74,56],[124,60]].forEach(([x,y],i)=>{s+=rr(x,y,42,34,8,"#d8a35d")+rr(x+3,y+3,36,28,6,o.c||K.yellow,'stroke-width="0"')});return s+(o.d?dots(R,22,78,62,86,28,o.d,o.r||3.5):"")+(o.top||"")},
+ burger:(R)=>pa("M80 66 Q120 28 160 66 Z",K.gold)+dots(R,10,92,44,56,16,K.sesame,1.6)+rr(78,64,84,7,3,K.green)+rr(80,70,80,6,2,K.red)+pa("M80 76 L160 76 L150 84 L140 77 L128 85 L116 77 L104 85 L92 77 Z",K.yellow)+rr(82,76,76,12,6,"#7a3f22")+rr(80,88,80,10,5,"#e2a656"),
+ galette:(R,o={})=>{let s="";[[92,68],[146,74]].forEach(([x,y])=>{s+=el(x,y,26,18,o.c||K.gold);for(let i=0;i<14;i++){const a=R()*6.28,r=R()*20;s+=`<path d="M${(x+Math.cos(a)*r).toFixed(1)} ${(y+Math.sin(a)*r*0.6).toFixed(1)} l6 1" stroke="${o.d||K.crust}" stroke-width="1.6"/>`}});return s+(o.top||"")},
+ cake:(R,o={})=>rr(78,54,84,34,8,o.c||K.yellow)+rr(78,50,84,10,5,o.top||K.crust)+dots(R,10,84,62,72,22,"rgba(255,255,255,.5)",2)+(o.extra||""),
+ muffin:(R)=>[[86,74],[126,66],[160,78]].map(([x,y])=>pa(`M${x-16} ${y} L${x-12} ${y+18} L${x+12} ${y+18} L${x+16} ${y} Z`,"#e7d6f3")+el(x,y-2,19,13,K.gold)+dots(R,5,x-12,y-10,24,12,"#4b4fb3",2.4)).join(""),
+ apple:(R)=>[[94,70],[148,72]].map(([x,y])=>ci(x,y,22,"#d6563d")+el(x,y-6,10,5,"#7a4a22")+`<path d="M${x} ${y-22} l2 -8" stroke="#5c3a1a" stroke-width="2.5"/>`+leaf(x+7,y-27,-30)).join("")+dots(R,10,72,86,100,10,K.cream,3),
+ banana:(R)=>[[80,64],[80,84]].map(([x,y])=>pa(`M${x} ${y} Q${x+40} ${y+24} ${x+82} ${y-6} Q${x+42} ${y+4} ${x} ${y-12} Z`,"#f3d27a")).join("")+dots(R,18,84,58,76,30,"#b2671f",1.8),
+ wholefish:(R,o={})=>[[120,64],[120,90]].map(([x,y])=>pa(`M${x-50} ${y} Q${x-10} ${y-20} ${x+34} ${y} Q${x-10} ${y+20} ${x-50} ${y} Z`,o.c||"#c9c3b5")+pa(`M${x+30} ${y} L${x+52} ${y-12} L${x+48} ${y} L${x+52} ${y+12} Z`,o.c||"#c9c3b5")+ci(x-38,y-3,2.5,"#333")+[0,1,2].map(i=>`<path d="M${x-18+i*14} ${y-9} q4 9 0 18" stroke="#8d8676" stroke-width="1.5" fill="none"/>`).join("")).join("")+lemonW(186,104)+leaf(62,104,20),
+ tacos:(R)=>[[86,74],[124,68],[162,76]].map(([x,y])=>pa(`M${x-22} ${y+10} A22 22 0 0 1 ${x+22} ${y+10} Z`,"#f1d58f")+el(x,y+2,15,6,"#c9345a",'stroke-width="0"')+el(x-4,y-1,10,4,K.gold,'stroke-width="0"')+leaf(x+6,y-3,20,K.green)).join("")+lemonW(186,100),
+ brownie:(R)=>{let s="";for(let i=0;i<3;i++)for(let j=0;j<2;j++)s+=rr(72+i*32,50+j*28,28,24,4,K.choco);return s+dots(R,16,76,54,88,48,"#8a5a3c",1.4)}
+};
+const ILL={
+ "tonkatsu":["cutlet",{side:"cabbage"}],"karaage":["bites",{c:K.gold,d:K.crust,top:lemonW(176,94)}],"poulet-teriyaki":["slices",{out:"#7a3a1a",c:"#efc9a0",glaze:K.sesame}],
+ "yakitori":["skewer",{alt:K.green}],"saumon-teriyaki":["fish",{glaze:1,c:"#d9693e"}],"saumon-miso":["fish",{c:"#e8955a"}],"gyoza":["dumpling"],
+ "nasu-dengaku":["boats",{c:K.purple,in:"#c98a3a"}],"yaki-onigiri":["onigiri"],"tofu-croustillant":["bites",{cube:1,c:"#f2d28a",d:K.crust,top:leaf(170,60,20,K.dgreen)}],
+ "legumes-japon":["veg",{cs:[K.green,"#8cc56c",K.dgreen],shape:"pepper"}],"ebi-fry":["cutlet",{side:"cabbage",c:"#e8b062"}],
+ "milanaise":["cutlet",{}],"polpette":["bites",{c:"#9a4a2e",sauce:"#d9533b",r:13,n:8,top:leaf(110,62,10)+leaf(140,84,-30)}],
+ "gnocchi":["bites",{c:"#f2d58f",d:K.crust,r:9,n:16,top:ci(84,86,6,K.red)+ci(156,60,6,K.red)+ci(150,88,6,K.red)+leaf(120,60,0)}],
+ "parmigiana":["dish",{c:"#d9533b",d:"#fff3c4",n:14,r:5}],"courgettes-farcies":["boats",{c:K.green,in:"#a65a38",d:K.yellow}],
+ "bruschetta":["toast",{c:"#e05a3f",d:"#b83220",top:leaf(96,66,20)+leaf(146,72,-20)}],"patatas-bravas":["fries",{cube:1,n:14,sauce:K.red,dip:K.cream}],
+ "pinchos":["skewer",{c:"#b8562c"}],"padron":["veg",{cs:[K.green,"#4f8d33","#7bb85a"],shape:"pepper",n:12}],"gambas":["shrimp",{oil:1}],
+ "tortilla":["galette",{c:"#f2c55a",d:"#e0a040"}],"souvlaki":["skewer",{c:K.crust,alt:"#f5f0e6"}],
+ "feta-four":["dish",{round:1,c:"#e0703f",d:K.red,n:8,r:6,top:rr(102,62,36,22,4,"#fbfaf3")}],"legumes-med":["veg",{}],
+ "rosti":["galette",{}],"cordon-bleu":["cutlet",{c:"#e7a24a"}],"croute-fromage":["toast",{c:"#f3cf6b",d:"#e2a640",r:2.5}],
+ "saucisses-oignons":["sausage"],"pommes-four":["apple"],"poulet-roti":["chicken"],
+ "cotes-moutarde":["slices",{out:"#9a5a33",c:"#f2d3b6",glaze:"#e6b23a"}],"croque":["toast",{c:"#f4d27a",d:"#d9973b",r:2.5}],
+ "quiche":["dish",{round:1,c:"#f2cf6a",d:"#c46a3a",n:14,r:3}],"gratin":["dish",{c:"#eec36a",d:"#c9822f",n:22}],
+ "gateau-yaourt":["cake",{}],"magret":["slices",{out:"#7b3a1c",c:"#e3828a",glaze:"#e9b33c"}],"roti-boeuf":["slices",{out:"#6e3a22",c:"#d9727a"}],
+ "frites":["fries",{dip:K.red}],"quartiers":["fries",{wedge:1,n:12,dip:K.cream}],"pdt-romarin":["bites",{c:"#e9b357",d:K.crust,n:11,top:leaf(100,60,40,K.dgreen)+leaf(150,84,-20,K.dgreen)+leaf(132,58,10,K.dgreen)}],
+ "patate-douce":["fries",{cube:1,c:K.orange,n:14,herb:1}],"brocoli":["veg",{cs:[K.green,K.dgreen],shape:"broc",n:9,top:dots(rnd("p"),18,74,52,92,38,"#fff3c4",1.6)}],
+ "legumes-vapeur":["veg",{cs:[K.green,K.orange],shape:"pepper",n:16}],"choux-bruxelles":["veg",{cs:["#7bb85a",K.green],shape:"sprout",n:12}],
+ "pilons":["drum",{}],"blancs-poulet":["slices",{out:"#d9a45a",c:"#f6ead6"}],"poisson-vapeur":["fish",{c:"#f6f1e7",line:"#e5dccb",lemon:1}],
+ "poisson-pane":["cutlet",{}],"muffins":["muffin"],"bananes":["banana"],
+ "wings":["drum",{c:"#d9622f",d:"#9c3214",extra:sauce(184,94,"#eef0e0")}],"burgers":["burger"],"tenders":["bites",{long:1,c:K.gold,d:K.crust,n:7,top:sauce(184,92,"#e2b33c")}],
+ "ribs":["ribs"],"onion-rings":["rings"],"brownies":["brownie"],
+ "cuisses-citron":["drum",{c:"#e2a548",extra:lemonW(184,94)}],"poulet-tandoori":["drum",{c:"#cc4a2c",d:"#8f2a14",extra:leaf(184,88,20)+leaf(176,96,-20)}],
+ "cuisses-miel-moutarde":["drum",{c:"#d99a3a",d:"#b06a1a"}],"cuisses-bbq":["drum",{c:"#8a3a1e",d:"#5a2010"}],
+ "poulet-gochujang":["bites",{c:"#b8341f",d:K.sesame,top:leaf(110,60,10,K.dgreen)+leaf(150,84,-20,K.dgreen)}],"poulet-piri-piri":["drum",{c:"#d4542c",d:"#9c2a10",extra:sauce(184,94,K.red)}],
+ "chevre-chaud":["toast",{c:"#fbf6ea",d:"#e6c26a",r:2,top:leaf(70,92,20)+leaf(172,94,-30)+leaf(178,60,40)}],
+ "oeufs-cocotte":["dish",{round:1,c:"#f8f1dc",n:6,d:K.green,r:1.5,top:el(120,72,16,11,K.yellow)}],
+ "champignons-farcis":["bites",{c:"#b48a66",r:13,n:8,d:K.green}],"nems":["bites",{long:1,c:K.gold,d:K.crust,n:7,top:sauce(186,94,"#e9a06a")}],
+ "mozzarella-sticks":["fries",{c:K.gold,n:9,dip:K.red}],"camembert-roti":["dish",{round:1,c:"#f6edd2",d:"#c9a26b",n:10,r:2.5,top:dots(rnd("cam"),8,98,62,44,20,K.brown,3)}],
+ "feuilletes-chevre":["bites",{cube:1,c:"#e9b558",d:"#fff3c4",n:9}],"saint-jacques":["bites",{c:"#f8efe0",r:13,n:6,sauce:"#efd9a8",d:K.green,top:lemonW(182,94)}],
+ "perche-meuniere":["fish",{c:"#f1d49a",line:"#e3b668",lemon:1}],"cabillaud-herbes":["fish",{c:"#e9d9a8",line:"#7fae5a",lemon:1}],
+ "saumon-papillote":["fish",{c:K.salmon,lemon:1}],"fish-tacos":["tacos"],"dorade-grecque":["wholefish",{}],
+ "poisson-gingembre":["fish",{c:"#f6f1e7",line:"#9cc77a"}],"maquereau-shioyaki":["fish",{c:"#9fb3c2",line:"#e8eef2",lemon:1}],
+ "lotte-chorizo":["skewer",{c:"#f3ece0",alt:"#c0392b",d:"#d9a35a"}],"crevettes-coco":["shrimp",{c:"#f2d6a0"}],
+ "falafels":["bites",{c:"#8a6a2e",r:11,n:11,d:"#6a9a3c",top:sauce(184,94,"#efe6cf")}],"kefta":["skewer",{c:"#8f4a2a"}],"shawarma":["slices",{out:"#a5582c",c:"#e9b980"}],
+ "halloumi":["cutlet",{c:"#f3e6c2"}],"chou-fleur-roti":["veg",{cs:["#f3ead2","#e9dcb6"],shape:"broc",n:8,top:dots(rnd("cf"),14,80,54,80,36,"#c0392b",2)}],
+ "merguez-legumes":["sausage"],"shakshuka":["dish",{round:1,c:"#d9533b",n:6,d:K.green,r:2,top:el(104,70,10,7,K.white)+ci(104,70,4,K.yellow)+el(138,78,10,7,K.white)+ci(138,78,4,K.yellow)}],
+ "satay":["skewer",{c:"#c9862f",d:"#8a5a2e"}],"char-siu":["slices",{out:"#8e2a1e",c:"#e0655a"}],"pakoras":["bites",{c:"#d9a040",d:K.green,n:9}],
+ "samoussas":["dumpling"],"bao":["dumpling"],"dim-sum":["dumpling"],
+ "quesadillas":["galette",{c:"#f2d58f",d:"#c98a3a"}],"nachos":["fries",{wedge:1,c:"#f2c55a",n:16,sauce:K.red}],"empanadas":["dumpling"],
+ "fajitas":["veg",{shape:"pepper",cs:[K.red,K.yellow,K.green,"#c9862f"],n:16}],"elote":["veg",{cs:[K.yellow,"#f2d050"],n:22}],
+ "galettes-courgette":["galette",{c:"#c9c56a",d:"#5f8a2c"}],"gratin-chou-fleur":["dish",{c:"#f0dca0",d:"#c9822f"}],"burger-vege":["burger"],
+ "gemista":["bites",{c:K.red,r:14,n:6,d:K.green}],"bowl-pois-chiches":["veg",{cs:["#d9a040",K.orange,K.green,K.purple],n:18}],
+ "naan":["galette",{c:"#f2d59a",d:"#b07a3a"}],"focaccia":["dish",{c:"#e9c070",d:K.green,n:12,r:2.5,top:ci(96,66,5,K.red)+ci(140,80,5,K.red)+ci(150,62,5,K.red)}],
+ "petits-pains":["bites",{c:"#d9963a",r:16,n:5,d:"#f6e7bd"}],"croissants":["bites",{long:1,c:K.gold,d:K.crust,n:5}],"pain-perdu":["toast",{c:"#e8b45a",d:"#a5582c",r:1.5}],
+ "batonnets-fromage":["fries",{c:K.gold,n:9}],"chips-pomme":["veg",{cs:["#f3e1b0","#e8c98a"],n:16}],"chips-kale":["veg",{cs:[K.dgreen,K.green],shape:"pepper",n:14}],
+ "chips-patate-douce":["veg",{cs:[K.orange,"#f2a65a"],n:16}],"pois-chiches-grilles":["bites",{c:"#d9a040",r:6,n:34}],
+ "oeufs-vapeur":["bites",{c:"#fbf8ef",r:14,n:6}],"granola":["veg",{cs:["#c98a3a","#e0b060","#8a5a2e"],n:34}],"bacon":["slices",{out:"#a5402a",c:"#f0b4a0"}],"home-fries":["fries",{cube:1,n:14,herb:1}],
+ "cookies":["bites",{c:"#d9a050",r:16,n:6,d:K.choco}],"crumble":["dish",{c:"#e0b060",d:"#a5582c",n:26}],"moelleux-chocolat":["bites",{c:K.choco,r:17,n:4}],
+ "cheesecake":["cake",{c:"#fbf2d8",top:"#d9a050"}],"creme-caramel":["cake",{c:"#f4d58a",top:"#a5582c"}],"poires-vapeur":["apple"],
+ "legumes-semaine":["veg",{cs:[K.orange,K.green,K.dgreen,K.yellow],n:20}],"pdt-vapeur":["bites",{c:"#f2d58f",r:13,n:8,top:leaf(110,60,20,K.dgreen)}],
+ "moules-vapeur":["veg",{cs:["#2c2c3a","#3a3a4a"],shape:"pepper",n:14,top:dots(rnd("m"),12,74,54,92,34,"#f2a65a",3)}],
+ "malakoffs":["bites",{c:K.gold,r:15,n:6,d:K.crust}],"ramequins-fromage":["dish",{round:1,c:"#f2cf6a",d:"#c9822f",n:12}],
+ "croquetas":["bites",{long:1,c:"#d9963a",d:K.crust,n:8}],"pollo-ajillo":["bites",{c:K.gold,d:"#fff3c4",n:10,top:leaf(100,60,30)+leaf(150,86,-20)}],
+ "berenjenas-miel":["fries",{c:"#d9a85a",n:12,dip:"#8a4a1a"}],"calamares":["rings"],"champinones-ajillo":["bites",{c:"#b48a66",r:11,n:12,d:K.green,sauce:"#f0d58a"}],
+ "churros":["fries",{c:"#d9963a",n:10,dip:K.choco}],"arancini":["bites",{c:"#d9963a",r:15,n:6,d:K.crust,top:sauce(184,94,K.red)}],
+ "saltimbocca":["cutlet",{c:"#d9a07a"}],"calzone":["galette",{c:K.gold,d:"#b06a1a"}],"polenta-croustillante":["fries",{c:"#f2cc55",n:12,herb:1}],
+ "poivrons-farcis":["boats",{c:K.red,in:"#8a4a2e",d:"#fff3c4"}],"peches-amaretti":["boats",{c:"#f2a65a",in:"#8a5a3c",d:"#f6e7bd"}]
+};
+function illus(x){
+  const [m,o]=ILL[x.id]||["veg",{}], R=rnd(x.id);
+  return `<svg class="ill" viewBox="0 0 240 130" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration : ${esc(x.nom)}">
+   <rect width="240" height="130" fill="var(${REGIONS[x.region].c})" opacity=".13"/>
+   ${el(120,76,96,46,"#ffffff",'opacity=".95"')}${el(120,74,80,37,"#f4efe6",'stroke-width="0"')}
+   ${M[m](R,o||{})}</svg>`;
+}
+
+/* ---------- PHOTOS LIBRES DE DROITS (Wikipédia / Wikimedia Commons) ----------
+   Pour chaque recette : l'article Wikipédia dont on prend la photo principale ("fr:" = Wikipédia en français).
+   Seules les images sous licence libre sont prises ; auteur et licence sont affichés.
+   Sans photo trouvée, le dessin reste. Pour changer une photo : changer l'article ici. */
+const PHOTO_ARTICLE = {
+ "tonkatsu":"Tonkatsu","karaage":"Karaage","poulet-teriyaki":"Teriyaki","yakitori":"Yakitori","saumon-teriyaki":"Teriyaki",
+ "gyoza":"fr:Gyōza","nasu-dengaku":"Dengaku","yaki-onigiri":"Onigiri","tofu-croustillant":"Agedashi tofu","legumes-japon":"Edamame",
+ "ebi-fry":"Ebi furai","milanaise":"Cotoletta","polpette":"Meatball","gnocchi":"Gnocchi","parmigiana":"Parmigiana",
+ "courgettes-farcies":"fr:Petits farcis","bruschetta":"Bruschetta","patatas-bravas":"Patatas bravas","pinchos":"Pincho moruno",
+ "padron":"Padrón peppers","gambas":"Gambas al ajillo","tortilla":"Spanish omelette","souvlaki":"Souvlaki","feta-four":"Bouyiourdi",
+ "legumes-med":"Briam","rosti":"Rösti","cordon-bleu":"Cordon bleu (dish)","croute-fromage":"fr:Croûte au fromage",
+ "saucisses-oignons":"Olma bratwurst","pommes-four":"Baked apple","poulet-roti":"Roast chicken","cotes-moutarde":"Pork chop",
+ "croque":"Croque monsieur","quiche":"Quiche","gratin":"Gratin dauphinois","gateau-yaourt":"fr:Gâteau au yaourt","magret":"Magret",
+ "roti-boeuf":"Roast beef","frites":"French fries","quartiers":"Potato wedges","pdt-romarin":"Roast potato","patate-douce":"Sweet potato fries",
+ "brocoli":"Broccoli","choux-bruxelles":"Brussels sprout","poisson-pane":"Fish finger","muffins":"Muffin","bananes":"Bananas Foster",
+ "wings":"Buffalo wing","burgers":"Cheeseburger","tenders":"Chicken fingers","ribs":"Pork ribs","onion-rings":"Onion ring","poulet-tandoori":"Tandoori chicken","falafels":"Falafel","kefta":"Kofta","shawarma":"Shawarma","halloumi":"Halloumi","merguez-legumes":"Merguez","shakshuka":"Shakshouka","satay":"Satay","char-siu":"Char siu","pakoras":"Pakora","samoussas":"Samosa","bao":"Baozi","dim-sum":"Shumai","quesadillas":"Quesadilla","nachos":"Nachos","empanadas":"Empanada","fajitas":"Fajita","elote":"Elote","burger-vege":"Veggie burger","gemista":"Gemista","naan":"Naan","focaccia":"Focaccia","petits-pains":"Bread roll","croissants":"Croissant","pain-perdu":"French toast","granola":"Granola","bacon":"Bacon","home-fries":"Home fries","cookies":"Chocolate chip cookie","crumble":"Crumble","moelleux-chocolat":"Molten chocolate cake","cheesecake":"Cheesecake","creme-caramel":"Crème caramel","poires-vapeur":"Poire belle Hélène","chips-kale":"Kale chips","moules-vapeur":"Moules-frites","gratin-chou-fleur":"Cauliflower cheese","churros":"Churro","arancini":"Arancini","saltimbocca":"Saltimbocca","calzone":"Calzone","poivrons-farcis":"Stuffed peppers","pollo-ajillo":"Pollo al ajillo","croquetas":"Croquette","perche-meuniere":"fr:Filets de perche","saumon-papillote":"En papillote","fish-tacos":"Fish taco","maquereau-shioyaki":"Shioyaki","crevettes-coco":"Coconut shrimp","cuisses-bbq":"Barbecue chicken","poulet-gochujang":"Yangnyeom chicken",
+ "chevre-chaud":"fr:Salade de chèvre chaud","oeufs-cocotte":"fr:Œufs cocotte","champignons-farcis":"Stuffed mushrooms","nems":"Chả giò",
+ "mozzarella-sticks":"Mozzarella sticks","camembert-roti":"Camembert","saint-jacques":"Coquilles Saint-Jacques","brownies":"Chocolate brownie"
+};
+let PHOTOS = {};   /* id -> {src, author, license, page} */
+const strip = h => { const d=document.createElement("div"); d.innerHTML=h||""; return (d.textContent||"").replace(/\s+/g," ").trim() };
+async function loadPhotos(){
+  const KEY="photos-v1";
+  try{ const c=JSON.parse(localStorage.getItem(KEY)||"null"); if(c&&Date.now()-c.t<7*864e5&&c.v===Object.keys(PHOTO_ARTICLE).length){PHOTOS=c.p;return true} }catch(e){}
+  const byLang={en:{},fr:{}};
+  for(const [id,a] of Object.entries(PHOTO_ARTICLE)){const fr=a.startsWith("fr:");const t=fr?a.slice(3):a;(byLang[fr?"fr":"en"][t]=byLang[fr?"fr":"en"][t]||[]).push(id)}
+  const fileOf={};   /* id -> File name */
+  for(const lang of ["en","fr"]){
+    const titles=Object.keys(byLang[lang]); if(!titles.length) continue;
+    for(let i=0;i<titles.length;i+=40){
+      const u=`https://${lang}.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&prop=pageimages&piprop=name&pilicense=free&pilimit=50&titles=`+encodeURIComponent(titles.slice(i,i+40).join("|"));
+      const j=await (await fetch(u)).json(); const q=j.query||{};
+      const back={}; (q.normalized||[]).forEach(n=>back[n.to]=n.from); (q.redirects||[]).forEach(r=>back[r.to]=back[r.from]||r.from);
+      Object.values(q.pages||{}).forEach(p=>{ if(!p.pageimage) return; const orig=byLang[lang][p.title]?p.title:back[p.title];
+        (byLang[lang][orig]||[]).forEach(id=>fileOf[id]=p.pageimage) });
+    }
+  }
+  const files=[...new Set(Object.values(fileOf))], info={};
+  for(let i=0;i<files.length;i+=40){
+    const u="https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&prop=imageinfo&iiprop=url|extmetadata|mime&iiurlwidth=800&titles="+encodeURIComponent(files.slice(i,i+40).map(f=>"File:"+f).join("|"));
+    const j=await (await fetch(u)).json(); const q=j.query||{}; const norm={}; (q.normalized||[]).forEach(n=>norm[n.to]=n.from);
+    Object.values(q.pages||{}).forEach(p=>{ const ii=(p.imageinfo||[])[0]; if(!ii||!/jpeg|png|webp/.test(ii.mime||"")) return; const m=ii.extmetadata||{};
+      const lic=(m.LicenseShortName||{}).value||""; if(!lic||/fair use|non-free/i.test(lic)) return;
+      info[(norm[p.title]||p.title).replace(/^File:/,"")]={src:ii.thumburl||ii.url,author:strip((m.Artist||{}).value)||"Auteur inconnu",license:lic,page:ii.descriptionurl} });
+  }
+  const out={}; for(const [id,f] of Object.entries(fileOf)){ const k=f.replace(/_/g," "); const v=info[k]||info[f]; if(v) out[id]=v }
+  PHOTOS=out;
+  try{ localStorage.setItem(KEY,JSON.stringify({t:Date.now(),v:Object.keys(PHOTO_ARTICLE).length,p:out})) }catch(e){}
+  return true;
+}
+function visual(x){
+  const ph=PHOTOS[x.id];
+  return ph?`<img class="ph" src="${esc(ph.src)}" alt="${esc(x.nom)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(document.createRange().createContextualFragment(illus(byId['${x.id}'])))">`:illus(x);
+}
+function credit(x){
+  const ph=PHOTOS[x.id]; if(!ph) return "";
+  return `<p class="credit">Photo : ${esc(ph.author)} · ${esc(ph.license)} · <a href="${esc(ph.page)}" target="_blank" rel="noopener">Wikimedia Commons</a></p>`;
+}
+
+/* ===================== APPLICATION ===================== */
+const $ = s => document.querySelector(s);
+const app = $("#app");
+const byId = Object.fromEntries(R.map(x=>[x.id,x]));
+const state = {q:"",region:"all",type:"all",cat:"all",envie:"all",mode:"all",favOnly:false,portions:{}};
+let favs = new Set();
+try{ favs = new Set(JSON.parse(localStorage.getItem("favs")||"[]")) }catch(e){}
+function saveFavs(){ try{ localStorage.setItem("favs",JSON.stringify([...favs])) }catch(e){} }
+const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const norm = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const rc = id => `var(${REGIONS[id].c})`;
+
+function parseIng(s){const [q,u,n]=s.split("|");return {q:q===""?null:parseFloat(q),u,n}}
+function fmtQ(v,u){
+  if(v==null) return "";
+  let s;
+  if(u==="kg"||u==="l"){ s=(Math.round(v*10)/10).toString().replace(".",",") }
+  else if(v>=100){ s=String(Math.round(v/10)*10) }
+  else if(v>=10){ s=String(Math.round(v)) }
+  else{
+    const r4=Math.round(v*4)/4, w=Math.floor(r4), f=r4-w;
+    const fr={0:"",0.25:"¼",0.5:"½",0.75:"¾"}[f];
+    s=(w?w:"")+fr; if(!s) s="¼";
+  }
+  return u? s+" "+u : s;
+}
+function modeBadge(m){return `<span class="badge b-${m}">${m}</span>`}
+
+function card(x){
+  const fav=favs.has(x.id);
+  return `<a class="card" href="#/r/${x.id}" style="text-decoration:none;color:inherit">
+    <div class="ill-wrap">${visual(x)}</div>
+    <button class="fav" data-fav="${x.id}" aria-label="Favori">${fav?"★":"☆"}</button>
+    <span class="region" style="color:${rc(x.region)}">${lieu(x)}</span>
+    <h3>${esc(x.nom)}</h3>
+    <div class="meta">${modeBadge(x.mode)}<span>${x.temps} min${x.tempsNote?" "+esc(x.tempsNote):""}</span><span>· ${INGS[x.cat]}</span></div>
+    ${x.envies.length?`<div class="tags">${x.envies.map(e=>`<span>${ENVIES[e]}</span>`).join("")}</div>`:""}
+  </a>`;
+}
+const GROUPS = () => [
+  ["region","Région",[["all","Toutes",null],...Object.entries(REGIONS).map(([k,v])=>[k,v.nom,v.c])]],
+  ["type","Type de plat",[["all","Tous"],["Entrée","Entrées"],["Plat","Plats"],["Accompagnement","Accompagnements"],["Dessert","Desserts"],["Petit-déjeuner","Petit-déj & brunch"],["Pain & snacks","Pains & snacks"]]],
+  ["cat","Ingrédient",[["all","Tous"],...Object.entries(INGS)]],
+  ["envie","Envie",[["all","Toutes"],...Object.entries(ENVIES)]],
+  ["mode","Mode",[["all","Tous"],["Airfry","Airfry"],["Steamfry","Steamfry"],["Steam","Steam"]]]
+];
+const activeCount = () => ["region","type","cat","envie","mode"].filter(k=>state[k]!=="all").length+(state.favOnly?1:0);
+
+function home(){
+  const rows = GROUPS().map(([key,label,opts])=>`<div class="frow"><span class="flabel">${label}</span><div class="chips">${
+    opts.map(([k,n,c])=>`<button class="chip ${state[key]===k?"on":""}" data-g="${key}" data-v="${k}">${c?`<span class="dot" style="background:var(${c})"></span>`:""}${n}</button>`).join("")
+    }${key==="mode"?`<button class="chip ${state.favOnly?"on":""}" data-favonly>★ Favoris</button>`:""}</div></div>`).join("");
+  const n = activeCount();
+  app.innerHTML = `<div class="wrap">
+    <header class="top"><h1>Cuisine à l'airfryer</h1><p>Recettes familiales pour le Philips NA565, pour 4 bons mangeurs.</p></header>
+    <div class="search"><input id="q" type="search" placeholder="Chercher une recette ou un ingrédient…" value="${esc(state.q)}" autocomplete="off"></div>
+    <div class="filters">${rows}${n?`<button class="clear" id="clear">Effacer les filtres (${n})</button>`:""}</div>
+    <div id="list"></div></div>`;
+  $("#q").addEventListener("input",e=>{state.q=e.target.value;renderList()});
+  app.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{const g=b.dataset.g,v=b.dataset.v;state[g]=(state[g]===v&&v!=="all")?"all":v;keepScroll(home)});
+  app.querySelector("[data-favonly]").onclick=()=>{state.favOnly=!state.favOnly;keepScroll(home)};
+  const c=$("#clear"); if(c) c.onclick=()=>{Object.assign(state,{region:"all",type:"all",cat:"all",envie:"all",mode:"all",favOnly:false});keepScroll(home)};
+  renderList();
+}
+function renderList(){
+  const q=norm(state.q.trim());
+  const res=R.filter(x=>(state.region==="all"||x.region===state.region)&&(state.mode==="all"||x.mode===state.mode)
+    &&(state.type==="all"||x.type===state.type)&&(state.cat==="all"||x.cat===state.cat)&&(state.envie==="all"||x.envies.includes(state.envie))&&(!state.favOnly||favs.has(x.id))
+    &&(!q||norm(x.nom+" "+x.ing.join(" ")+" "+lieu(x)+" "+x.type+" "+INGS[x.cat]+" "+x.envies.map(e=>ENVIES[e]).join(" ")).includes(q)));
+  const list=$("#list");
+  if(!res.length){list.innerHTML=`<p class="empty">Aucune recette ne correspond.</p>`;return}
+  let html=`<p class="count">${res.length} recette${res.length>1?"s":""}</p>`;
+  for(const k of Object.keys(REGIONS)){
+    const items=res.filter(x=>x.region===k); if(!items.length) continue;
+    html+=`<h2 class="section-title"><span class="bar" style="background:${rc(k)}"></span>${REGIONS[k].nom}</h2><div class="grid">${items.map(card).join("")}</div>`;
+  }
+  list.innerHTML=html;
+  list.querySelectorAll("[data-fav]").forEach(b=>b.onclick=e=>{e.preventDefault();e.stopPropagation();const id=b.dataset.fav;favs.has(id)?favs.delete(id):favs.add(id);saveFavs();renderList()});
+}
+
+function keepScroll(fn){const y=window.scrollY;fn();window.scrollTo(0,y)}
+function recipe(id){
+  const x=byId[id]; if(!x){location.hash="#/";return}
+  const p=state.portions[id]||x.portions, f=p/x.portions;
+  const ing=x.ing.map(parseIng).map((g,i)=>`<li data-i="${i}"><span class="q">${fmtQ(g.q==null?null:g.q*f,g.u)}</span><span>${esc(g.n)}</span></li>`).join("");
+  const steps=x.steps.map((s,i)=>{const m=s.match(/@(\d+)$/);const t=s.replace(/@\d+$/,"");
+    const sp=stepParts(t), lbl=sp.n>1?`⏱ ${m?m[1]:""} min · ${sp.action.toLowerCase()} ${sp.n===2?"à la moitié":"2 fois"}`:`⏱ ${m?m[1]:""} min`;
+    return `<li><div>${esc(t)}${m?`<br><button class="tbtn" data-t="${m[1]}" data-n="${sp.n}" data-a="${sp.action}" data-l="${esc(x.nom)} · étape ${i+1}">${lbl}</button>`:""}</div></li>`}).join("");
+  app.innerHTML=`<div class="wrap">
+    <button class="back" onclick="history.length>1?history.back():location.hash='#/'">← Recettes</button>
+    <div class="rhead" style="--rc:${rc(x.region)}">
+      <div class="ill-big">${visual(x)}</div>
+      <span class="region" style="color:${rc(x.region)};font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em">${lieu(x)} · ${x.type}</span>
+      <h2>${esc(x.nom)}</h2>
+      <div class="meta">${modeBadge(x.mode)}<span>${x.temps} min${x.tempsNote?" "+esc(x.tempsNote):""}</span>
+      <button class="chip" id="fav" style="margin-left:auto">${favs.has(id)?"★ Favori":"☆ Ajouter aux favoris"}</button></div>
+      <div class="tags" style="margin-top:10px"><span>${INGS[x.cat]}</span>${x.envies.map(e=>`<span>${ENVIES[e]}</span>`).join("")}</div>
+      ${x.note?`<p class="note">${esc(x.note)}</p>`:""}
+      ${credit(x)}
+    </div>
+    <div class="cols">
+      <div class="panel"><h3>Ingrédients</h3>
+        <div class="servings"><button id="minus" aria-label="Moins">−</button><b>${p} ${x.type==="Dessert"&&x.portions>4?"parts":"personnes"}</b><button id="plus" aria-label="Plus">+</button></div>
+        <ul class="ing">${ing}</ul>
+        <button class="tbtn cart-btn" id="addcart">${inCart(id)?"✓ Dans la liste de courses ("+inCart(id).portions+" pers.)":"🛒 Ajouter à la liste de courses"}</button>
+        ${inCart(id)?`<button class="chip" id="rmcart" style="margin-top:8px">Retirer de la liste</button>`:""}</div>
+      <div class="panel"><h3>Préparation</h3><ol class="steps">${steps}</ol></div>
+    </div></div>`;
+  $("#minus").onclick=()=>{state.portions[id]=Math.max(1,p-1);recipe(id)};
+  $("#plus").onclick=()=>{state.portions[id]=Math.min(16,p+1);recipe(id)};
+  $("#fav").onclick=()=>{favs.has(id)?favs.delete(id):favs.add(id);saveFavs();recipe(id)};
+  $("#addcart").onclick=()=>{addToCart(id,p);keepScroll(()=>recipe(id))};
+  const rm=$("#rmcart"); if(rm) rm.onclick=()=>{removeFromCart(id);keepScroll(()=>recipe(id))};
+  app.querySelectorAll("ul.ing li").forEach(li=>li.onclick=()=>li.classList.toggle("done"));
+  app.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>startTimer(+b.dataset.t,b.dataset.l,+b.dataset.n||1,b.dataset.a));
+  window.scrollTo(0,0);
+}
+
+/* ---------- LISTE DE COURSES (gardée sur l'appareil) ---------- */
+let cart={items:[],checked:{}};   /* items: [{id, portions}] */
+try{ const c=JSON.parse(localStorage.getItem("courses")||"null"); if(c&&Array.isArray(c.items)) cart=c }catch(e){}
+function saveCart(){ try{ localStorage.setItem("courses",JSON.stringify(cart)) }catch(e){} updateBadge() }
+function inCart(id){ return cart.items.find(i=>i.id===id) }
+function addToCart(id,portions){ const it=inCart(id); if(it) it.portions=portions; else cart.items.push({id,portions}); saveCart() }
+function removeFromCart(id){ cart.items=cart.items.filter(i=>i.id!==id); saveCart() }
+function updateBadge(){ const b=document.getElementById("cartBadge"); if(b){ b.textContent=cart.items.length||""; b.style.display=cart.items.length?"grid":"none" } }
+const RAYONS=[
+ ["Fruits et légumes",/(pomme|patate|courgette|poivron|oignon|tomate|ail|citron|brocoli|haricot|carotte|chou|aubergine|champignon|banane|myrtille|avocat|concombre|salade|mesclun|roquette|pak|edamame|daikon|persil|basilic|coriandre|menthe|aneth|ciboulette|romarin|thym|sauge|gingembre|piment|peche|pêche|courge|herbe|laurier|feuille)/],
+ ["Viandes",/(poulet|porc|boeuf|bœuf|veau|canard|magret|jambon|lardon|saucisse|chorizo|viande|travers|escalope|cote|côte|cuisse|pilon|aile|aiguillette|chair a saucisse|chair à saucisse)/],
+ ["Poissons et fruits de mer",/(saumon|poisson|cabillaud|perche|dorade|maquereau|lotte|merlu|colin|crevette|gambas|calamar|saint-jacques|thon)/],
+ ["Crèmerie, œufs et fromages",/(oeuf|œuf|beurre|creme|crème|lait|yaourt|fromage|gruyere|gruyère|parmesan|mozzarella|feta|chevre|chèvre|camembert|cheddar|mascarpone)/],
+ ["Boulangerie et pâtes",/(pain|baguette|pate |pâte|tortilla|pita|gnocchi|polenta|riz|nems|gyoza)/],
+ ["Épicerie",/./]
+];
+const EPICERIE=/(fecule|farine|sucre|levure|chapelure|panko|sauce|huile|vinaigre|miel|moutarde|epice|paprika|cumin|curcuma|garam|origan|cannelle|cacao|chocolat|noix|amaretti|corn flakes|bouillon|vin blanc|passata|mirin|sake|nuoc|gochujang|miso|furikake|sesame|herbes de provence|muscade|ail en poudre|oignon en poudre|piment doux|ketchup|mayonnaise|cornichon|capre|olive)/;
+function rayonOf(name){ const n=norm(name); if(EPICERIE.test(n)&&!/^(\d|gousse|citron|oignon nouveau|huile d.olive)/.test(n)&&!/^(pomme|tomate|aubergine|courgette|poivron)/.test(n)) return "Épicerie"; for(const [r,re] of RAYONS) if(re.test(n)) return r; return "Épicerie" }
+function cleanName(n){ return n.replace(/\s*\((sauce|panure|vinaigrette|enrobage|trempage|tzatziki|sauce\)|jus, sauce)\)/gi,"").replace(/\s*\(([^)]*sauce)\)/gi,"").trim() }
+function buildList(){
+  const map=new Map(), pantry=new Map();
+  cart.items.forEach(({id,portions})=>{ const x=byId[id]; if(!x) return; const f=portions/x.portions;
+    x.ing.map(parseIng).forEach(g=>{ const name=cleanName(g.n), key=norm(name)+"|"+(g.u||"");
+      if(g.q==null&&rayonOf(name)!=="Épicerie"){ const k2=norm(name)+"|";
+        if(!map.has(k2)) map.set(k2,{key:k2,name,u:"",q:null,from:new Set()}); map.get(k2).from.add(x.nom); return }
+      if(g.q==null){ if(!pantry.has(norm(name))) pantry.set(norm(name),{key:"p|"+norm(name),name,from:new Set()}); pantry.get(norm(name)).from.add(x.nom); return }
+      if(!map.has(key)) map.set(key,{key,name,u:g.u,q:0,from:new Set()}); const e=map.get(key); e.q=(e.q||0)+g.q*f; e.from.add(x.nom) }) });
+  const groups={}; map.forEach(e=>{ (groups[rayonOf(e.name)]=groups[rayonOf(e.name)]||[]).push(e) });
+  return {groups, pantry:[...pantry.values()]};
+}
+function listText(){
+  const {groups,pantry}=buildList(); let t="Liste de courses\n";
+  RAYONS.forEach(([r])=>{ const g=groups[r]; if(!g) return; t+=`\n${r}\n`+g.filter(e=>!cart.checked[e.key]).map(e=>`- ${(fmtQ(e.q,e.u)+" "+e.name).trim()}`).join("\n")+"\n" });
+  const p=pantry.filter(e=>!cart.checked[e.key]); if(p.length) t+=`\nÀ vérifier au placard\n`+p.map(e=>`- ${e.name}`).join("\n")+"\n";
+  t+=`\nPour : ${cart.items.map(i=>byId[i.id]?byId[i.id].nom+" ("+i.portions+")":"").filter(Boolean).join(", ")}`;
+  return t;
+}
+function courses(){
+  if(!cart.items.length){
+    app.innerHTML=`<div class="wrap"><div class="pagehead"><h2>Liste de courses</h2><p>Ta liste est vide. Sur une recette, touche « Ajouter à la liste de courses » : ses ingrédients arrivent ici, pour le nombre de portions choisi.</p></div></div>`; return }
+  const {groups,pantry}=buildList();
+  const row=(e,qty)=>`<li class="${cart.checked[e.key]?"done":""}" data-k="${esc(e.key)}"><span class="box">${cart.checked[e.key]?"✓":""}</span><span class="q">${qty}</span><span class="n">${esc(e.name)}${e.from.size>1?`<small>${e.from.size} recettes</small>`:""}</span></li>`;
+  app.innerHTML=`<div class="wrap"><div class="pagehead"><h2>Liste de courses</h2><p>Touche un article pour le cocher. Les quantités de plusieurs recettes sont additionnées.</p></div>
+   <div class="cart-actions"><button class="tbtn" id="share">Envoyer la liste</button><button class="chip" id="uncheck">Tout décocher</button><button class="chip" id="empty">Vider la liste</button></div>
+   <div class="panel" style="margin-bottom:14px"><h3>Recettes</h3><ul class="cart-recipes">${cart.items.map(i=>{const x=byId[i.id];return x?`<li><a href="#/r/${x.id}">${esc(x.nom)}</a><span>${i.portions} pers.</span><button data-rm="${x.id}" aria-label="Retirer">✕</button></li>`:""}).join("")}</ul></div>
+   ${RAYONS.map(([r])=>groups[r]?`<div class="panel shop"><h3>${r}</h3><ul class="ing shop-list">${groups[r].sort((a,b)=>a.name.localeCompare(b.name,"fr")).map(e=>row(e,fmtQ(e.q,e.u))).join("")}</ul></div>`:"").join("")}
+   ${pantry.length?`<div class="panel shop"><h3>À vérifier au placard</h3><ul class="ing shop-list">${pantry.map(e=>row(e,"")).join("")}</ul></div>`:""}
+   <p class="count" id="copied" style="min-height:20px"></p></div>`;
+  app.querySelectorAll(".shop-list li").forEach(li=>li.onclick=()=>{const k=li.dataset.k;cart.checked[k]=!cart.checked[k];saveCart();keepScroll(courses)});
+  app.querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{removeFromCart(b.dataset.rm);keepScroll(courses)});
+  $("#uncheck").onclick=()=>{cart.checked={};saveCart();keepScroll(courses)};
+  $("#empty").onclick=()=>{cart={items:[],checked:{}};saveCart();courses()};
+  $("#share").onclick=async()=>{const t=listText();
+    try{ if(navigator.share){ await navigator.share({title:"Liste de courses",text:t}); return } }catch(e){ if(e&&e.name==="AbortError") return }
+    try{ await navigator.clipboard.writeText(t); $("#copied").textContent="Liste copiée : colle-la dans un message ou dans tes notes." }catch(e){ $("#copied").textContent="Impossible de copier sur cet appareil." } };
+}
+
+function menus(){
+  app.innerHTML=`<div class="wrap"><div class="pagehead"><h2>Repas en double panier</h2>
+    <p>Mets le séparateur, règle chaque zone, puis active la synchronisation : tout finit en même temps.</p></div>
+    <div class="grid">${MENUS.map(m=>`<div class="menu-card" style="border-top:5px solid ${rc(m.region)}">
+      <span class="region" style="color:${rc(m.region)};font-size:12px;font-weight:600;text-transform:uppercase">${lieu(m)}</span>
+      <h3>${m.nom}</h3><div class="zones">
+      ${[["Zone gauche",m.g],["Zone droite",m.d]].map(([z,[id,set]])=>`<a class="zone" href="#/r/${id}" style="text-decoration:none;color:inherit"><small>${z}</small><b>${esc(byId[id].nom)}</b><span style="font-size:13px;color:var(--muted)">${set}</span></a>`).join("")}
+      </div><button class="chip" data-menu="${m.g[0]},${m.d[0]}" style="margin-top:10px">${inCart(m.g[0])&&inCart(m.d[0])?"✓ Dans la liste de courses":"🛒 Ajouter le menu aux courses"}</button></div>`).join("")}</div>
+    <p class="count" style="margin-top:16px">Le riz japonais se fait au rice cooker, ce qui laisse les deux zones libres.</p></div>`;
+  app.querySelectorAll("[data-menu]").forEach(b=>b.onclick=()=>{b.dataset.menu.split(",").forEach(id=>addToCart(id,byId[id].portions));keepScroll(menus)});
+}
+const FROZEN = [
+ ["Frites allumettes surgelées","600 g","Airfry","200","14–18"],["Croquettes de pommes de terre","500 g","Airfry","200","14–16"],
+ ["Bâtonnets de poisson panés","10 pièces","Airfry","200","9–11"],["Pizza surgelée (20–24 cm)","1 pièce","Airfry","180","10–12"],
+ ["Croissants prêts à cuire","6–8 pièces","Airfry","160","12–15"],["Pains précuits à finir","4 pièces","Airfry","180","4–6"],
+ ["Nems, samoussas surgelés","12–16 pièces","Airfry","200","10–12"],["Falafels surgelés","15 pièces","Airfry","190","8–10"],
+ ["Dim sum, bao surgelés","12–16 pièces","Steam","100","8–10"],["Légumes surgelés","600 g","Steam","100","8–10"],
+ ["Filets de poisson nature surgelés","4 pièces","Steamfry","180","12–14"],["Pommes noisettes","500 g","Airfry","200","12–15"]
+];
+const REHEAT = [
+ ["Pizza de la veille","2–4 parts","Airfry","180","3–4"],["Frites de la veille","1 portion","Airfry","200","3–4"],
+ ["Riz, pâtes","1 portion","Steam","100","4–6"],["Gratin, lasagnes","1 portion","Steamfry","160","8–10"],
+ ["Poulet rôti, viande","1 portion","Steamfry","160","6–8"],["Légumes cuits","1 portion","Steam","100","3–4"],
+ ["Pain rassis (le rafraîchir)","1 baguette","Steamfry","180","3–4"],["Viennoiseries de la veille","4 pièces","Airfry","160","3"]
+];
+function memoTable(rows){ return `<table class="tbl" style="margin-bottom:22px"><thead><tr><th>Aliment</th><th>Quantité</th><th>Mode</th><th>Temp. (°C)</th><th>Temps (min)</th></tr></thead><tbody>
+  ${rows.map(r=>`<tr><td data-l="Aliment"><b>${r[0]}</b></td><td data-l="Quantité">${r[1]}</td><td data-l="Mode">${modeBadge(r[2])}</td><td data-l="Temp. (°C)">${r[3]}</td><td data-l="Temps (min)">${r[4]}</td></tr>`).join("")}</tbody></table>` }
+function memo(){
+  app.innerHTML=`<div class="wrap"><div class="pagehead"><h2>Mémo des temps</h2><p>Points de départ pour une couche bien remplie. Secoue ou retourne à mi-cuisson. Pour les surgelés, l'emballage reste la référence.</p></div>
+  <h2 class="section-title"><span class="bar" style="background:var(--accent)"></span>Produits frais</h2>
+  <table class="tbl" style="margin-bottom:22px"><thead><tr><th>Aliment</th><th>Quantité</th><th>Mode</th><th>Temp. (°C)</th><th>Temps (min)</th></tr></thead><tbody>
+  ${MEMO.map(r=>`<tr><td data-l="Aliment"><b>${r[0]}</b></td><td data-l="Quantité">${r[1]}</td><td data-l="Mode">${modeBadge(r[2])}</td><td data-l="Temp. (°C)">${r[3]}</td><td data-l="Temps (min)">${r[4]}</td></tr>`).join("")}
+  </tbody></table>
+  <h2 class="section-title"><span class="bar" style="background:var(--steam)"></span>Surgelés</h2>${memoTable(FROZEN)}
+  <h2 class="section-title"><span class="bar" style="background:var(--steamfry)"></span>Réchauffer les restes</h2>${memoTable(REHEAT)}
+  <p class="count">Le mode Steamfry réchauffe sans dessécher : c'est l'atout de ton modèle face au micro-ondes.</p></div>`;
+}
+function guide(){
+  app.innerHTML=`<div class="wrap prose"><div class="pagehead"><h2>Bien démarrer</h2><p>Les temps sont des points de départ : vérifie la cuisson les premières fois.</p></div>
+  <h3>Les trois modes</h3><ul>
+  <li>${modeBadge("Airfry")} Air chaud seul (40–200 °C) : croustillant, frites, gratinés, pâtisserie.</li>
+  <li>${modeBadge("Steamfry")} Air chaud et vapeur : viandes et poissons juteux dedans, dorés dehors.</li>
+  <li>${modeBadge("Steam")} Vapeur seule : légumes, dumplings, poisson délicat, réchauffer sans dessécher.</li></ul>
+  <h3>Panier double ou MegaBasket</h3><ul>
+  <li>Avec le séparateur : deux zones indépendantes, chacune avec son mode, sa température et son temps.</li>
+  <li>Sans séparateur (MegaBasket, 9,5 L) : un grand espace pour un poulet entier ou une grosse fournée.</li></ul>
+  <h3>Règles d'or</h3><ul>
+  <li>Pas besoin de préchauffer.</li>
+  <li>Remplis le réservoir d'eau avant Steamfry ou Steam.</li>
+  <li>Une seule couche, ou secoue à mi-cuisson.</li>
+  <li>1 c. à soupe d'huile pour 1 kg suffit ; un vaporisateur est idéal.</li>
+  <li>Thermomètre à sonde : volaille 74 °C à cœur, porc 63 °C puis 3 min de repos, bœuf saignant 52–55 °C.</li>
+  <li>Après la cuisson, lance le nettoyage vapeur et vide le bac.</li></ul>
+  <h3>Utiliser le site</h3><ul>
+  <li>Touche un ingrédient pour le barrer quand il est prêt.</li>
+  <li>Les boutons ⏱ lancent un minuteur qui sonne à la fin ; garde la page ouverte.</li>
+  <li>Quand il faut retourner ou secouer, le minuteur est coupé en deux (ou trois) : il sonne au milieu, tu retournes, puis tu touches « Reprendre » pour la suite. Le temps panier ouvert ne compte pas.</li>
+  <li>Les étoiles gardent tes favoris sur cet appareil.</li></ul>
+  <h3>Crédits photos</h3><p style="color:var(--muted)">Photos libres de droits tirées de Wikipédia et Wikimedia Commons. Les recettes sans photo gardent un dessin.</p><ul>${R.filter(x=>PHOTOS[x.id]).map(x=>`<li><b>${esc(x.nom)}</b> : ${esc(PHOTOS[x.id].author)}, ${esc(PHOTOS[x.id].license)}, <a href="${esc(PHOTOS[x.id].page)}" target="_blank" rel="noopener">source</a></li>`).join("")}</ul></div>`;
+}
+
+/* ---------- minuteurs ---------- */
+const timers=[]; let actx=null, wake=null;
+function beep(){
+  try{ if(!actx) return; for(let i=0;i<3;i++){const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=880;o.connect(g);g.connect(actx.destination);
+    const t=actx.currentTime+i*0.35;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.3,t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+0.25);o.start(t);o.stop(t+0.3)} }catch(e){}
+  try{ navigator.vibrate&&navigator.vibrate([300,150,300,150,300]) }catch(e){}
+}
+/* Une étape qui dit "à mi-cuisson" a 2 temps ; "deux fois" en a 3.
+   Entre deux temps, le minuteur sonne et attend « Reprendre » : le temps panier ouvert ne compte pas. */
+function stepParts(text){
+  const t=norm(text);
+  const n=/deux fois/.test(t)&&/(secou|retourn)/.test(t)?3:/mi-cuisson/.test(t)?2:1;
+  return {n,action:/retourn/.test(t)?"Retourne":"Secoue"};
+}
+const fmt=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+async function startTimer(min,label,n=1,action="Retourne"){
+  try{ actx=actx||new (window.AudioContext||window.webkitAudioContext)(); actx.resume() }catch(e){}
+  try{ if("wakeLock" in navigator && !wake) wake=await navigator.wakeLock.request("screen") }catch(e){}
+  const total=Math.round(min*60), base=Math.floor(total/n), parts=Array.from({length:n},(_,i)=>i<n-1?base:total-base*(n-1));
+  timers.push({id:String(Date.now()+Math.random()),label,parts,idx:0,action,state:"run",end:Date.now()+parts[0]*1000});
+  renderTimers();
+}
+function renderTimers(){
+  const el=$("#timers"), now=Date.now();
+  const html=timers.map(t=>{
+    const multi=t.parts.length>1, phase=multi?` · ${t.idx+1}/${t.parts.length}`:"";
+    if(t.state==="pause") return `<div class="timer ring"><span class="t">${t.action} !</span><span class="l">${esc(t.label)} · ensuite ${fmt(t.parts[t.idx+1])}</span><button data-next="${t.id}">Reprendre</button></div>`;
+    if(t.state==="done") return `<div class="timer ring"><span class="t">Prêt</span><span class="l">${esc(t.label)}</span><button data-stop="${t.id}">OK</button></div>`;
+    const left=Math.max(0,Math.ceil((t.end-now)/1000));
+    return `<div class="timer"><span class="t">${fmt(left)}</span><span class="l">${esc(t.label)}${phase}</span><button data-stop="${t.id}">Annuler</button></div>`}).join("");
+  if(el._h!==html){el._h=html;el.innerHTML=html}
+}
+$("#timers").addEventListener("click",e=>{
+  const s=e.target.closest("[data-stop]"), n=e.target.closest("[data-next]");
+  if(s){const i=timers.findIndex(t=>t.id===s.dataset.stop);if(i>-1)timers.splice(i,1);
+    if(!timers.length&&wake){try{wake.release()}catch(e){}wake=null}renderTimers()}
+  if(n){const t=timers.find(t=>t.id===n.dataset.next);if(!t)return;t.idx++;t.state="run";t.end=Date.now()+t.parts[t.idx]*1000;renderTimers()}
+});
+setInterval(()=>{const now=Date.now();
+  timers.forEach(t=>{if(t.state==="run"&&t.end<=now){t.state=t.idx<t.parts.length-1?"pause":"done";beep();setTimeout(beep,1500)}});
+  if(timers.length) renderTimers()},500);
+
+/* ---------- navigation ---------- */
+function route(){
+  const h=location.hash.replace(/^#\/?/,"");
+  const [a,b]=h.split("/");
+  let tab="home";
+  if(a==="r"&&b){recipe(b)}
+  else if(a==="menus"){menus();tab="menus"}
+  else if(a==="memo"){memo();tab="memo"}
+  else if(a==="courses"){courses();tab="courses"}
+  else if(a==="guide"){guide();tab="guide"}
+  else home();
+  document.querySelectorAll("#nav a").forEach(x=>x.classList.toggle("on",x.dataset.r===tab));
+  if(a!=="r") window.scrollTo(0,0);
+}
+updateBadge();
+window.addEventListener("hashchange",route);
+route();
+loadPhotos().then(()=>{const y=window.scrollY;route();window.scrollTo(0,y)}).catch(()=>{});
+</script>
+</body>
+</html>
