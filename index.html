@@ -3,9 +3,9 @@
 <head>
 <meta charset='UTF-8'>
 <meta name='viewport' content='width=device-width, initial-scale=1'>
-<title>English Adventure</title>
+<title>Level Up English</title>
 <style>
-:root{--bg:#fff0f6;--ink:#5b4064;--card:#ffffff;--mut:#9c86a8;--bd:#fff;
+body.t-kawaii{--bg:#fff0f6;--ink:#5b4064;--card:#ffffff;--mut:#9c86a8;--bd:#fff;
 --main:#ff8fc0;--main-d:#e56aa3;--main-ink:#fff;--lav:#c9b6ff;--lav-d:#a48ae6;--lav-ink:#fff;
 --edge:#ffd3e6;--edge-d:#ffc2dc;--mint:#b8f0d8;--mint-d:#8fdcb8;--mint-ink:#2a7a55;--ok:#7be0b0;--ok-bg:#e2fbef;--try-bg:#fff3dc;--try-bd:#ffc978;
 --soft:#fff3a8;--soft-d:#f2dd7a;--soft-ink:#a86a00;--nav-bg:#ffe6f1;--chip-bg:#f1eaff;--chip-ink:#7a62a8;--chip-d:#ddd0f7;
@@ -21,7 +21,7 @@ body.t-neon{--bg:#0d0f1e;--ink:#f4f4ff;--card:#171a31;--mut:#9aa0c8;--bd:#05060f
 --title:#ffffff;--title-sh:#ff2e88;--title-sub:#00e5ff;--big:#f4f4ff;--card-sh:#ff2e88;
 --bgimg:radial-gradient(rgba(255,255,255,.07) 1.2px,transparent 1.4px),linear-gradient(135deg,rgba(255,46,136,.18),transparent 35%,transparent 65%,rgba(0,229,255,.16));--bgsize:14px 14px,100% 100%;--bgpos:0 0,0 0;
 --r:4px;--r2:4px;--r3:4px;}
-body.t-ocean{--bg:#e8f6ff;--ink:#16465e;--card:#ffffff;--mut:#6b92a8;--bd:#fff;
+:root{--r:999px;--r2:22px;--r3:30px;--bg:#e8f6ff;--ink:#16465e;--card:#ffffff;--mut:#6b92a8;--bd:#fff;
 --main:#2fb5e8;--main-d:#1b8fbe;--main-ink:#fff;--lav:#5ed3c6;--lav-d:#32aa9d;--lav-ink:#fff;
 --edge:#c6e8f7;--edge-d:#a9d9ef;--mint:#c9f3e4;--mint-d:#93dcc0;--mint-ink:#1d7a5c;--ok:#5fd6a8;--ok-bg:#dcf8ec;--try-bg:#fff3dc;--try-bd:#ffc978;
 --soft:#ffe7a3;--soft-d:#f1cf6a;--soft-ink:#8a5a00;--nav-bg:#dff1fb;--chip-bg:#e3f6f3;--chip-ink:#2a8a80;--chip-d:#bfe8e2;
@@ -70,6 +70,35 @@ select{background:var(--panel);color:var(--ink);border:2px solid var(--edge);bor
 .item{background:var(--field);border:2px solid var(--edge);border-radius:18px;padding:8px 12px;margin:6px 0;display:flex;justify-content:space-between;gap:8px;align-items:center;text-align:left}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--main);color:var(--main-ink);font-weight:900;padding:10px 20px;border-radius:var(--r);border:3px solid var(--bd);box-shadow:0 4px 0 var(--main-d);opacity:0;transition:.3s;pointer-events:none;z-index:5}
 #toast.show{opacity:1}
+/* kawaii manga : traits d'encre, trame, bulles de BD */
+body.t-kawaii{--ink-line:#4a3560}
+body.t-kawaii h1{color:#fff;-webkit-text-stroke:6px #ff6fae;paint-order:stroke fill;text-shadow:3px 3px 0 #4a3560;letter-spacing:.03em}
+body.t-kawaii h1 small{-webkit-text-stroke:0;color:#7a62a8}
+body.t-kawaii #stars{border-color:var(--ink-line);box-shadow:3px 3px 0 var(--ink-line)}
+body.t-kawaii nav button{border:3px solid var(--ink-line);box-shadow:3px 3px 0 var(--ink-line)}
+body.t-kawaii nav button.on{box-shadow:3px 3px 0 var(--ink-line)}
+body.t-kawaii nav button .e svg{width:1.7em;height:1.7em;margin:-2px auto -1px;display:block}
+body.t-kawaii .chip{border-color:var(--ink-line);box-shadow:2px 2px 0 var(--ink-line)}
+body.t-kawaii .btn{border:3px solid var(--ink-line);box-shadow:4px 4px 0 var(--ink-line)}
+body.t-kawaii .btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink-line)}
+body.t-kawaii .btn.soft{border-color:var(--ink-line);box-shadow:4px 4px 0 var(--edge-d)}
+body.t-kawaii .opt{border:3px solid var(--ink-line);box-shadow:3px 3px 0 var(--edge-d)}
+body.t-kawaii .opt.good{box-shadow:3px 3px 0 var(--ok)}
+body.t-kawaii .box{border:3px solid var(--ink-line);box-shadow:7px 7px 0 var(--edge-d);border-radius:26px;
+background-image:repeating-conic-gradient(from 0deg at 50% 70px,#fff 0 7deg,#ffe9f3 7deg 14deg)}
+body.t-kawaii .box:before{content:'✦';color:#ffb300;font-size:1.5rem;top:6px;left:12px;text-shadow:1px 1px 0 var(--ink-line)}
+body.t-kawaii .box:after{content:'♡';color:#ff6fae;font-size:1.5rem;top:6px;right:12px;text-shadow:1px 1px 0 var(--ink-line)}
+body.t-kawaii #mascot{font-size:4.6rem;line-height:1;filter:drop-shadow(0 3px 0 rgba(74,53,96,.25))}
+body.t-kawaii #mascot svg{width:1.15em;height:1.15em;display:block;margin:0 auto}
+body.t-kawaii #bubble{border:3px solid var(--ink-line);position:relative;box-shadow:3px 3px 0 var(--edge-d);margin-bottom:14px}
+body.t-kawaii #bubble:after{content:'';position:absolute;left:24px;bottom:-14px;border:8px solid transparent;border-top:12px solid var(--ink-line)}
+body.t-kawaii #bubble:before{content:'';position:absolute;left:27px;bottom:-9px;border:5px solid transparent;border-top:8px solid var(--bubble-bg);z-index:1}
+body.t-kawaii .big{text-shadow:2px 2px 0 var(--edge)}
+#deco{display:none}
+body.t-kawaii #deco{display:block;position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+#deco span{position:absolute;animation:tw 3s ease-in-out infinite;opacity:.8}
+@keyframes tw{50%{transform:scale(1.4) rotate(20deg);opacity:.35}}
+#app{position:relative;z-index:1}
 /* néon : coins francs, boutons inclinés */
 body.t-neon h1{font-style:italic;text-transform:uppercase;letter-spacing:.06em}
 body.t-neon .btn,body.t-neon .chip,body.t-neon #stars{transform:skewX(-7deg);text-transform:uppercase;letter-spacing:.04em}
@@ -106,9 +135,10 @@ canvas{position:fixed;left:0;top:0;pointer-events:none;z-index:4}
 </style>
 </head>
 <body>
+<div id='deco'><span style='top:12%;left:6%;font-size:1.6rem;color:#ffb300'>✦</span><span style='top:30%;right:5%;font-size:1.2rem;color:#ff6fae;animation-delay:.6s'>♡</span><span style='top:55%;left:3%;font-size:1.1rem;color:#9d83e6;animation-delay:1.2s'>✦</span><span style='top:72%;right:7%;font-size:1.7rem;color:#ffb300;animation-delay:1.8s'>★</span><span style='top:88%;left:10%;font-size:1.3rem;color:#ff6fae;animation-delay:.9s'>♡</span><span style='top:8%;right:22%;font-size:1rem;color:#7be0b0;animation-delay:2.2s'>✦</span></div>
 <canvas id='fx'></canvas>
 <div id='app'>
-<header><h1>Cute English ♡<small>ANGLAIS ・ FRANÇAIS</small></h1><div id='stars'>⭐ 0</div></header>
+<header><h1>Level Up<small>ENGLISH VOCAB ・ NIVEAU +1</small></h1><div id='stars'>⭐ 0</div></header>
 <div id='themes'></div>
 <nav id='nav'></nav>
 <div id='filters'></div>
@@ -3364,8 +3394,8 @@ const INTRO = {
   parler: 'Écoute, puis dis le mot à voix haute !',
   jeux: 'À quoi on joue ?'
 };
-const GOOD = ['Bravo ! ♡', 'Super ! ✨', 'Génial ! ♡', 'Parfait ! ✨', 'Tu es une star ! ⭐', 'Magnifique ! ♡', 'Trop fort ! ♡']; 
-const TRY = ['Presque ! On retient ça.', `Pas grave, c'est comme ça qu'on apprend ! ♡`, `Tu l'auras la prochaine fois !`, 'Bien essayé !'];
+const GOOD = ['Nickel ! ✨', 'Bien joué !', 'Propre ! ⭐', 'Trop fort !', 'Exactement !', 'Parfait ! ✨', 'Level up ! ⭐', 'Bravo !']; 
+const TRY = ['Presque ! On retient ça.', `Pas grave, c'est comme ça qu'on apprend !`, `La prochaine fois, c'est la bonne !`, 'Bien tenté !'];
 
 const $ = id => document.getElementById(id);
 const pick = a => a[Math.floor(Math.random() * a.length)];
@@ -3411,12 +3441,12 @@ let mode = 'cards', cur = null, stars = 0, streak = 0, withPhrases = false, flip
 const sel = {};
 ITEMS.forEach(x => { sel[x.b + '-' + x.u] = true; });
 function save() {
-  try { localStorage.setItem('vocab-state', JSON.stringify({ sel: sel, stars: stars, withPhrases: withPhrases, cardMode: cardMode })); } catch (e) {}
+  try { localStorage.setItem('vocab-state', JSON.stringify({ sel: sel, stars: stars, withPhrases: withPhrases, cardMode: cardMode, quizKind: quizKind })); } catch (e) {}
 }
 function load() {
   try {
     const s = JSON.parse(localStorage.getItem('vocab-state') || 'null');
-    if (s) { Object.assign(sel, s.sel || {}); stars = s.stars || 0; withPhrases = !!s.withPhrases; cardMode = s.cardMode || 'fr'; }
+    if (s) { Object.assign(sel, s.sel || {}); stars = s.stars || 0; withPhrases = !!s.withPhrases; cardMode = s.cardMode || 'fr'; quizKind = s.quizKind === 'phr' ? 'phr' : 'mots'; }
   } catch (e) {}
 }
 const pool = () => ITEMS.filter(x => sel[x.b + '-' + x.u] && (withPhrases || !isPhrase(x.en)));
@@ -3462,7 +3492,7 @@ function confetti() {
 function sfx(t) {
   const m = $('mascot'), mm = MODES.find(x => x.id === mode);
   m.textContent = t;
-  setTimeout(() => { m.innerHTML = mm ? mm.e : ''; }, 1000);
+  setTimeout(() => { m.innerHTML = mm ? iconFor(mm) : ''; }, 1000);
 }
 function win() {
   stars++; streak++;
@@ -3470,23 +3500,41 @@ function win() {
   save();
   say(pick(GOOD), true);
   sfx(pick(['🥰', '🤩', '😻', '🥳', '💖']));
-  if (streak % 5 === 0) { confetti(); toast(`🔥 Série de ${streak} ! ♡`); }
-  if ([10, 25, 50, 100, 200, 500].indexOf(stars) >= 0) { confetti(); toast(`🏅 Badge : ${stars} étoiles ! ✨`); }
+  if (streak % 5 === 0) { confetti(); toast(`🔥 Série de ${streak} !`); }
+  if ([10, 25, 50, 100, 200, 500].indexOf(stars) >= 0) { confetti(); toast(`🏅 Niveau supérieur : ${stars} étoiles !`); }
 }
 function oops() {
   streak = 0;
   say(pick(TRY), true);
 }
 
-const THEMES = [{ id: 'kawaii', n: '🌸 Kawaii' }, { id: 'neon', n: '⚡ Néon' }, { id: 'ocean', n: '🌊 Océan' }];
+const THEMES = [{ id: 'ocean', n: '🌊 Océan' }, { id: 'neon', n: '⚡ Néon' }, { id: 'kawaii', n: '🌸 Kawaii' }];
+let curTheme = 'ocean';
+const CHIBI = {
+  cards: { h: '#ff8fc0', i: '#e0457f', a: 'bow' }, quiz: { h: '#b79bff', i: '#6a4fd1', a: 'ears' }, dictee: { h: '#7fd8b0', i: '#1f9a6b', a: 'star' },
+  parler: { h: '#6cc3f2', i: '#1b7fb5', a: 'band' }, jeux: { h: '#ffb36b', i: '#c76a12', a: 'bow2' }, lexique: { h: '#ff9fb0', i: '#b3445c', a: 'glasses' }
+};
+function chibi(kind) {
+  const c = CHIBI[kind] || CHIBI.cards, k = '#4a3560';
+  const eye = x => `<ellipse cx='${x}' cy='60' rx='7.5' ry='9.5' fill='${k}'/><ellipse cx='${x}' cy='62' rx='5.6' ry='6.8' fill='${c.i}'/><circle cx='${x - 2.5}' cy='56.5' r='2.8' fill='#fff'/><circle cx='${x + 2}' cy='65' r='1.4' fill='#fff'/>`;
+  const bow = x => `<path d='M${x} 25 L${x - 13} 17 L${x - 13} 33Z M${x} 25 L${x + 13} 17 L${x + 13} 33Z' fill='#fff' stroke='${k}' stroke-width='2.5' stroke-linejoin='round'/><circle cx='${x}' cy='25' r='4' fill='#ff6fae' stroke='${k}' stroke-width='2'/>`;
+  const ears = c.a === 'ears' ? `<path d='M22 38 L20 6 L46 22Z M78 38 L80 6 L54 22Z' fill='${c.h}' stroke='${k}' stroke-width='2.5' stroke-linejoin='round'/><path d='M26 30 L25 15 L37 23Z M74 30 L75 15 L63 23Z' fill='#ffd3e6'/>` : '';
+  const acc = { bow: bow(76), bow2: bow(24), star: `<polygon points='74,14 77,23 86,23 79,29 82,38 74,32 66,38 69,29 62,23 71,23' fill='#ffd84d' stroke='${k}' stroke-width='2' stroke-linejoin='round'/>`, band: `<path d='M22 40 Q50 6 78 40' fill='none' stroke='#fff' stroke-width='6' stroke-linecap='round'/><path d='M22 40 Q50 6 78 40' fill='none' stroke='${k}' stroke-width='1.5' stroke-dasharray='1 7' stroke-linecap='round'/>`, glasses: `<circle cx='38' cy='61' r='12' fill='rgba(255,255,255,.35)' stroke='${k}' stroke-width='2.5'/><circle cx='62' cy='61' r='12' fill='rgba(255,255,255,.35)' stroke='${k}' stroke-width='2.5'/><path d='M50 60 L50 60' stroke='${k}' stroke-width='2.5'/>`, ears: '' }[c.a] || '';
+  return `<svg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'>${ears}<path d='M15 60 Q12 16 50 13 Q88 16 85 60 Q88 84 76 92 L24 92 Q12 84 15 60Z' fill='${c.h}' stroke='${k}' stroke-width='2.5'/><ellipse cx='50' cy='60' rx='30' ry='28' fill='#ffe9dc' stroke='${k}' stroke-width='2.5'/><path d='M19 56 Q18 22 50 20 Q82 22 81 56 Q72 38 60 42 Q52 30 44 42 Q30 36 19 56Z' fill='${c.h}' stroke='${k}' stroke-width='2.5' stroke-linejoin='round'/>${eye(38)}${eye(62)}<ellipse cx='26' cy='72' rx='5.5' ry='3.2' fill='#ff9fb8' opacity='.7'/><ellipse cx='74' cy='72' rx='5.5' ry='3.2' fill='#ff9fb8' opacity='.7'/><path d='M44 74 Q50 80 56 74' fill='none' stroke='${k}' stroke-width='2.5' stroke-linecap='round'/>${acc}</svg>`;
+}
+const iconFor = m => curTheme === 'kawaii' ? chibi(m.id) : m.e;
 function applyTheme(t) {
-  document.body.className = t === 'kawaii' ? '' : 't-' + t;
-  try { localStorage.setItem('vocab-theme', t); } catch (e) {}
+  curTheme = t;
+  document.body.className = t === 'ocean' ? '' : 't-' + t;
+  try { localStorage.setItem('vocab-theme2', t); } catch (e) {}
+  const mm = MODES.find(x => x.id === mode);
+  if (mm && $('mascot')) $('mascot').innerHTML = iconFor(mm);
+  if ($('nav')) renderNav();
   $('themes').innerHTML = `<span>Style :</span>` + THEMES.map(x => `<span class='chip ${x.id === t ? 'on' : ''}' data-t='${x.id}'>${x.n}</span>`).join('');
   $('themes').querySelectorAll('.chip').forEach(c => { c.onclick = () => applyTheme(c.dataset.t); });
 }
 function renderNav() {
-  $('nav').innerHTML = MODES.map(m => `<button class='${m.id === mode ? 'on' : ''}' data-m='${m.id}'><span class='e'>${m.e}</span>${m.name}</button>`).join('');
+  $('nav').innerHTML = MODES.map(m => `<button class='${m.id === mode ? 'on' : ''}' data-m='${m.id}'><span class='e'>${iconFor(m)}</span>${m.name}</button>`).join('');
   $('nav').querySelectorAll('button').forEach(b => {
     b.onclick = () => { mode = b.dataset.m; streak = 0; renderNav(); renderFilters(); next(); };
   });
@@ -3522,7 +3570,7 @@ function renderFilters() {
 
 function next(keep) {
   const m = MODES.find(x => x.id === mode);
-  $('mascot').innerHTML = m.e;
+  $('mascot').innerHTML = iconFor(m);
   flipped = false;
   if (mode === 'lexique') {
     if (!keep) say('Cherche un mot, en anglais ou en français !');
@@ -3530,6 +3578,14 @@ function next(keep) {
     return;
   }
   if (mode === 'jeux') { cur = null; if (!keep) say(INTRO.jeux); jeux(); return; }
+  if (mode === 'quiz' && quizKind === 'phr') {
+    const pp = phrPool();
+    if (pp.length < 4) { cur = null; $('main').innerHTML = quizSwitch() + `<div class='sub'>Pas assez de phrases dans les unités cochées. Coche-en d'autres 😊</div>`; bindQuizSwitch(); say('Choisis plus d\'unités pour les phrases'); return; }
+    cur = pick(pp);
+    if (!keep) say('Quelle est la bonne traduction ?');
+    quizPhr();
+    return;
+  }
   const p = pool();
   if (!p.length) { cur = null; $('main').innerHTML = ''; say('Choisis au moins une unité 😊'); return; }
   cur = pick(p);
@@ -3720,14 +3776,15 @@ function cards() {
 
 const NOVELTY = ['Albert', 'Bad News', 'Bahh', 'Bells', 'Boing', 'Bubbles', 'Cellos', 'Good News', 'Jester', 'Organ', 'Superstar', 'Trinoids', 'Whisper', 'Wobble', 'Zarvox', 'Fred', 'Junior', 'Ralph', 'Kathy'];
 const VOICE = { name: '', rate: 0.75 };
-let voices = [], voiceOpen = false;
+let voices = [], voiceOpen = false, showAllVoices = false;
 function loadVoices() {
   try {
     voices = speechSynthesis.getVoices().filter(v => v.lang.toLowerCase().indexOf('en') === 0 && !NOVELTY.some(n => v.name.indexOf(n) === 0));
     voices.sort((a, b) => (a.lang + a.name).localeCompare(b.lang + b.name));
-    const fav = voices.filter(v => v.name.indexOf('Karen') === 0 || v.name.indexOf('Tessa') === 0);
-    if (fav.length) voices = fav;
-    if (!VOICE.name && fav.length) VOICE.name = fav[0].name;
+    const ORDER = ['Karen', 'Tessa', 'Daniel', 'Samantha', 'Moira', 'Fiona', 'Rishi', 'Arthur', 'Martha', 'Aaron', 'Nicky', 'Google'];
+    const rank = v => { const i = ORDER.findIndex(n => v.name.indexOf(n) === 0); return i < 0 ? 99 : i; };
+    const fav = voices.filter(v => rank(v) < 99).sort((a, b) => rank(a) - rank(b)).slice(0, 7);
+    if (fav.length && !showAllVoices) voices = fav;
   } catch (e) { voices = []; }
 }
 function saveVoice() {
@@ -3743,7 +3800,7 @@ function pickDefault() {
   try {
     if (!voices.length) loadVoices();
     if (!voices.some(v => v.name === VOICE.name)) {
-      const f = voices.find(v => v.name.indexOf('Karen') === 0) || voices.find(v => v.name.indexOf('Tessa') === 0);
+      const f = voices.find(v => v.name.indexOf('Karen') === 0) || voices.find(v => v.name.indexOf('Tessa') === 0) || voices[0];
       if (f) VOICE.name = f.name;
     }
   } catch (e) {}
@@ -3773,10 +3830,11 @@ function renderVoicePanel() {
     return;
   }
   const opts = [`<option value=''>Voix automatique</option>`].concat(voices.map((v, i) => `<option value='${i}' ${v.name === VOICE.name ? 'selected' : ''}>${accent(v.lang)} ${v.name}</option>`)).join('');
-  b.innerHTML = `<div class='item' style='flex-direction:column;align-items:stretch'><div class='sub'>Choisis un accent. Il n'y a que les voix installées sur l'appareil : sur iPhone, Réglages, Accessibilité, Contenu énoncé, Voix, Anglais, pour en télécharger d'autres.</div><select id='vsel' style='font-size:1rem;padding:8px'>${opts}</select><select id='vrate' style='font-size:1rem;padding:8px;margin-top:6px'><option value='0.6'>Très lent</option><option value='0.75'>Lent</option><option value='0.9'>Normal</option></select><div style='text-align:center'><button class='btn soft' id='vtest'>🔊 Tester</button><button class='btn' id='vclose'>OK</button></div></div>`;
+  b.innerHTML = `<div class='item' style='flex-direction:column;align-items:stretch'><div class='sub'>Choisis un accent. Il n'y a que les voix installées sur l'appareil : sur iPhone, Réglages, Accessibilité, Contenu énoncé, Voix, Anglais, pour en télécharger d'autres.</div><select id='vsel' style='font-size:1rem;padding:8px'>${opts}</select><select id='vrate' style='font-size:1rem;padding:8px;margin-top:6px'><option value='0.6'>Très lent</option><option value='0.75'>Lent</option><option value='0.9'>Normal</option></select><div style='text-align:center'><span class='chip' id='vall'>${showAllVoices ? 'Voix choisies' : 'Voir toutes les voix'}</span><br><button class='btn soft' id='vtest'>🔊 Tester</button><button class='btn' id='vclose'>OK</button></div></div>`;
   $('vrate').value = String(VOICE.rate);
   $('vsel').onchange = () => { const i = $('vsel').value; VOICE.name = i === '' ? '' : voices[+i].name; saveVoice(); speak('Hello! Can you understand me?'); };
   $('vrate').onchange = () => { VOICE.rate = +$('vrate').value; saveVoice(); speak('Hello! Can you understand me?'); };
+  $('vall').onclick = () => { showAllVoices = !showAllVoices; loadVoices(); renderVoicePanel(); };
   $('vtest').onclick = () => speak('The weather is beautiful today.');
   $('vclose').onclick = () => { voiceOpen = false; renderVoicePanel(); };
 }
@@ -3822,7 +3880,7 @@ function parler() {
         blobUrl = URL.createObjectURL(new Blob(chunks, { type: mime }));
         $('after').style.display = '';
         h.textContent = 'Bravo ! Écoute ta voix, puis le modèle 👂. Tu peux les rejouer quand tu veux.';
-        say(`Bien joué, tu t'es enregistré(e) !`);
+        say(`Bien joué, c'est enregistré !`);
         playMine(true);
       };
       rec.start();
@@ -3836,6 +3894,38 @@ function parler() {
   };
 }
 
+let quizKind = 'mots';
+const phrPool = () => ITEMS.filter(x => sel[x.b + '-' + x.u] && isPhrase(x.en));
+function quizSwitch() {
+  return `<div class='chips' style='justify-content:center'><span class='chip ${quizKind === 'mots' ? 'on' : ''}' data-q='mots'>Les mots</span><span class='chip ${quizKind === 'phr' ? 'on' : ''}' data-q='phr'>Les phrases</span></div>`;
+}
+function bindQuizSwitch() {
+  document.querySelectorAll('[data-q]').forEach(c => { c.onclick = () => { quizKind = c.dataset.q; save(); next(); }; });
+}
+function quizPhr() {
+  const pp = phrPool();
+  const good = cur.fr;
+  const others = shuffle(pp.filter(x => x !== cur && x.fr !== good)).sort((a, b) => (b.u === cur.u && b.b === cur.b) - (a.u === cur.u && a.b === cur.b));
+  const wrong = [];
+  others.forEach(x => { if (wrong.length < 3 && wrong.indexOf(x.fr) < 0) wrong.push(x.fr); });
+  const opts = shuffle([good].concat(wrong));
+  $('main').innerHTML = quizSwitch() + `<div class='big' style='font-size:1.5rem'>${sp(cur.en)}</div><button class='btn soft' id='b1'>🔊 Écouter</button><div class='sub'>Choisis la bonne traduction</div>` + opts.map(o => `<button class='opt'>${o}</button>`).join('');
+  bindQuizSwitch();
+  $('b1').onclick = () => speak(sp(cur.en));
+  let locked = false;
+  document.querySelectorAll('.opt').forEach(b => {
+    b.onclick = () => {
+      if (locked) return;
+      locked = true;
+      if (b.textContent === good) { b.classList.add('good'); win(); setTimeout(() => next(), 1300); }
+      else {
+        b.classList.add('try'); oops();
+        document.querySelectorAll('.opt').forEach(x => { if (x.textContent === good) x.classList.add('good'); });
+        setTimeout(() => next(), 2800);
+      }
+    };
+  });
+}
 function quiz() {
   const p = pool();
   const toFr = Math.random() < 0.5;
@@ -3845,7 +3935,8 @@ function quiz() {
   const wrong = [];
   others.forEach(x => { const t = toFr ? x.fr : x.en; if (wrong.length < 3 && wrong.indexOf(t) < 0) wrong.push(t); });
   const opts = shuffle([good].concat(wrong));
-  $('main').innerHTML = `<div class='big'>${q}</div>` + (toFr ? `<button class='btn soft' id='b1'>🔊 Écouter</button>` : '') + opts.map(o => `<button class='opt'>${o}</button>`).join('');
+  $('main').innerHTML = quizSwitch() + `<div class='big'>${q}</div>` + (toFr ? `<button class='btn soft' id='b1'>🔊 Écouter</button>` : '') + opts.map(o => `<button class='opt'>${o}</button>`).join('');
+  bindQuizSwitch();
   if (toFr) $('b1').onclick = () => speak(sp(cur.en));
   let locked = false;
   document.querySelectorAll('.opt').forEach(b => {
@@ -3927,8 +4018,8 @@ function lexique() {
 }
 
 load();
-let th = 'kawaii'; try { th = localStorage.getItem('vocab-theme') || 'kawaii'; } catch (e) {}
-if (!THEMES.some(x => x.id === th)) th = 'kawaii';
+let th = 'ocean'; try { th = localStorage.getItem('vocab-theme2') || 'ocean'; } catch (e) {}
+if (!THEMES.some(x => x.id === th)) th = 'ocean';
 applyTheme(th);
 $('stars').textContent = '⭐ ' + stars;
 renderNav();
