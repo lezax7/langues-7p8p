@@ -3,7 +3,7 @@
 <head>
 <meta charset='UTF-8'>
 <meta name='viewport' content='width=device-width, initial-scale=1'>
-<title>Level Up English</title>
+<title>Level Up</title>
 <style>
 body.t-kawaii{--bg:#fff0f6;--ink:#5b4064;--card:#ffffff;--mut:#9c86a8;--bd:#fff;
 --main:#ff8fc0;--main-d:#e56aa3;--main-ink:#fff;--lav:#c9b6ff;--lav-d:#a48ae6;--lav-ink:#fff;
@@ -54,6 +54,9 @@ h1 small{display:block;font-size:.66rem;letter-spacing:.18em;color:var(--title-s
 .lvstats span{font-size:.7rem;color:var(--mut);font-weight:800}
 #themes{display:flex;flex-direction:column;align-items:center;gap:8px;justify-content:center;align-items:center;margin:2px 0 4px;font-size:.75rem;color:var(--mut);font-weight:800}
 #themes .chip{padding:4px 11px;font-size:.82rem}
+.langbar{display:flex;gap:8px;justify-content:center;margin:0 0 6px}
+.langbar .chip{padding:4px 14px;font-size:.9rem}
+.umk{font-size:1.2rem;padding:4px 16px}
 .setbox{width:100%;max-width:520px;background:var(--card);border:3px solid var(--edge);border-radius:20px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:8px}
 .setrow{display:flex;gap:6px;flex-wrap:nowrap;align-items:center;justify-content:center;color:var(--mut)}
 .setrow .chip{padding:5px 9px;font-size:.78rem;white-space:nowrap}
@@ -174,14 +177,14 @@ canvas{position:fixed;left:0;top:0;pointer-events:none;z-index:4}
 <div id='deco'><span style='top:12%;left:6%;font-size:1.6rem;color:#ffb300'>✦</span><span style='top:30%;right:5%;font-size:1.2rem;color:#ff6fae;animation-delay:.6s'>♡</span><span style='top:55%;left:3%;font-size:1.1rem;color:#9d83e6;animation-delay:1.2s'>✦</span><span style='top:72%;right:7%;font-size:1.7rem;color:#ffb300;animation-delay:1.8s'>★</span><span style='top:88%;left:10%;font-size:1.3rem;color:#ff6fae;animation-delay:.9s'>♡</span><span style='top:8%;right:22%;font-size:1rem;color:#7be0b0;animation-delay:2.2s'>✦</span></div>
 <canvas id='fx'></canvas>
 <div id='app'>
-<header><h1>Level Up<small>ENGLISH VOCAB ・ NIVEAU +1</small></h1><div id='stars'>⭐ 0</div></header>
+<header><h1>Level Up<small id='hsub'>ENGLISH VOCAB ・ NIVEAU +1</small></h1><div id='stars'>⭐ 0</div></header>
 <div id='themes'></div>
 <nav id='nav'></nav>
 <div id='filters'></div>
 <div class='box'><div id='mascot'>🦊</div><div id='bubble'></div><div id='main'></div></div>
 </div>
 <div id='toast'></div>
-<script>const VOCAB = {
+<script>let VOCAB = {
 '7P': {
 1: `# Pets
 cat = chat
@@ -3448,13 +3451,18 @@ function stripPar(s) {
 }
 const clean = s => stripPar(s).split(' / ').join(' ').replace(/ +/g, ' ').trim();
 const isPhrase = s => /[.?!]$/.test(s.trim());
-const sp = s => isPhrase(s) ? s.replace(/[()]/g, '') : clean(s);
-const fold = s => s.toLowerCase().replace(/œ/g, 'oe').normalize('NFD').replace(/[^a-z0-9 ]/g, '');
-const norm = s => s.toLowerCase().replace(/’/g, `'`).replace(/[^a-z0-9' ]/g, '').replace(/ +/g, ' ').trim();
+const sp = s => (isPhrase(s) ? s.replace(/[()]/g, '') : clean(s)).replace(/\|/g, '');
+const fold = s => s.toLowerCase().replace(/œ/g, 'oe').replace(/ß/g, 'ss').normalize('NFD').replace(/[^a-z0-9 ]/g, '');
+const foldG = s => fold(s.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue'));
+const gw = x => { let t = clean(x.en); if (LANG === 'de') t = t.replace(/^(der|die|das) /i, ''); return t; };
+const normB = s => s.toLowerCase().replace(/’/g, `'`).replace(/ß/g, 'ss').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9' ]/g, '').replace(/ +/g, ' ').trim();
+const normA = s => s.toLowerCase().replace(/’/g, `'`).replace(/ß/g, 'ss').replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9' ]/g, '').replace(/ +/g, ' ').trim();
+const norm = normB;
 const okDictee = (en, typed) => {
-  const t = norm(typed);
   const full = en.replace(/[()]/g, '');
-  return [full, clean(en)].concat(full.split(' / ')).some(v => norm(v) === t);
+  let vs = [full, clean(en)].concat(full.split(' / '));
+  if (LANG === 'de') vs = vs.concat(vs.map(v => v.replace(/^(der|die|das) /i, '')));
+  return vs.some(v => normA(v) === normA(typed) || normB(v) === normB(typed));
 };
 
 function parse(text, b, u, out) {
@@ -3468,20 +3476,600 @@ function parse(text, b, u, out) {
     out.push({ b: b, u: u, cat: cat, en: line.slice(0, i).trim(), fr: line.slice(i + 3).trim() });
   });
 }
-const ITEMS = [];
-Object.keys(VOCAB).forEach(b => Object.keys(VOCAB[b]).forEach(u => parse(VOCAB[b][u], b, u, ITEMS)));
-const LEX = { '7P': [], '8P': [] }; parse(LEXIQUE_8P, '8P', 0, LEX['8P']);
-parse(LEXIQUE_7P_1 + String.fromCharCode(10) + LEXIQUE_7P_2, '7P', 0, LEX['7P']);
+const VOCAB_DE = { '7P': {
+1: `# Das kenne ich schon
+Ich heisse … = Je m'appelle…
+Er heisst Jonas. = Il s'appelle Jonas.
+Sie heisst Lea. = Elle s'appelle Lea.
+Ich bin 11 (Jahre alt). = J'ai 11 ans.
+Er / Sie ist 11. = Il / Elle a 11 ans.
+Ich wohne in Bern. = J'habite à Bern.
+Er / Sie wohnt in Sitten. = Il / Elle habite à Sion.
+Ich komme aus der Schweiz. = Je viens de Suisse.
+Er / Sie kommt aus Österreich. = Il / Elle vient d'Autriche.
+Ich spreche Deutsch. = Je parle allemand.
+Er / Sie spricht Französisch. = Il / Elle parle français.
+Die Nummer (Telefonnummer) ist 079 421 35. = Le numéro (de téléphone) est le 079 421 35.
+Ich habe einen / keinen Bruder. = J'ai un frère. / Je n'ai pas de frère.
+Ich habe eine / keine Schwester. = J'ai une sœur. / Je n'ai pas de sœur.
+Ich habe keine Geschwister. = Je n'ai pas de frères et sœurs.
+Ich habe eine / keine Katze. = J'ai un chat. / Je n'ai pas de chat.
+Er / Sie hat einen / keinen Hund. = Il / Elle a un chien. Il / Elle n'a pas de chien.
+Ich lese gern / nicht gern. = J'aime lire. / Je n'aime pas lire.
+Er / Sie schwimmt gern / nicht gern. = Il / Elle aime nager. / Il / elle n'aime pas nager.
+Meine Lieblingsfarbe ist Grün. = Ma couleur préférée est le vert.`,
+2: `# Das kenne ich schon
+singen = chanter
+schwimmen = nager
+Musik hören = écouter de la musique
+Fussball / Klavier spielen = jouer au foot / du piano
+reiten = faire de l'équitation
+joggen = faire du jogging
+malen = peindre / dessiner
+# Lernwortschatz
+Was machst du am …? = Que fais-tu le… ?
+Am Montag schwimme ich. = Le lundi, je nage.
+Montag = lundi
+Dienstag = mardi
+Mittwoch = mercredi
+Donnerstag = jeudi
+Freitag = vendredi
+Samstag = samedi
+Sonntag = dimanche
+am Wochenende = le week-end
+am Morgen = le matin
+am Vormittag = le matin (la matinée)
+am Mittag = à midi
+am Nachmittag = l'après-midi
+am Abend = le soir
+Fahrrad fahren (ich fahre, du fährst, er / sie fährt) = faire du vélo
+eine Serie / einen Film sehen (ich sehe, du siehst, er / sie sieht) = regarder une série / un film
+lange schlafen (ich schlafe, du schläfst, er / sie schläft) = faire la grasse matinée
+Freunde treffen (ich treffe, du triffst, er / sie trifft) = rencontrer des amis
+in die Schule / ins Kino gehen (ich gehe, du gehst, er / sie geht) = aller à l'école / au cinéma
+telefonieren (ich telefoniere, du telefonierst, er / sie telefoniert) = téléphoner`,
+3: `# Das kenne ich schon
+null = zéro (0)
+eins = un (1)
+zwei = deux (2)
+drei = trois (3)
+vier = quatre (4)
+fünf = cinq (5)
+sechs = six (6)
+sieben = sept (7)
+acht = huit (8)
+neun = neuf (9)
+zehn = dix (10)
+elf = onze (11)
+zwölf = douze (12)
+dreizehn = treize (13)
+vierzehn = quatorze (14)
+fünfzehn = quinze (15)
+sechzehn = seize (16)
+siebzehn = dix-sept (17)
+achtzehn = dix-huit (18)
+neunzehn = dix-neuf (19)
+zwanzig = vingt (20)
+dreissig = trente (30)
+vierzig = quarante (40)
+fünfzig = cinquante (50)
+sechzig = soixante (60)
+einundzwanzig = vingt et un (21)
+zweiunddreissig = trente-deux (32)
+dreiundvierzig = quarante-trois (43)
+vierundfünfzig = cinquante-quatre (54)
+fünfundsechzig = soixante-cinq (65)
+# Lernwortschatz
+Wie spät ist es? = Quelle heure est-il ?
+Es ist sechs Uhr. = Il est six heures.
+Viertel nach sechs = six heures et quart
+halb sieben = six heures et demi
+Viertel vor sieben = sept heures moins le quart
+sieben Uhr fünf = sept heures cinq
+achtzehn Uhr zwanzig = dix-huit heures vingt
+Wann hast du Zeit? = Quand as-tu du temps ?
+Ich habe um vier Uhr Zeit. = J'ai du temps à quatre heures.
+Was machst du um fünf Uhr? = Que fais-tu à cinq heures ?
+Da habe ich (keine) Zeit. = Là, j'ai le temps. (Là, je n'ai pas le temps.)
+Da mache ich Hausaufgaben. = Là, je fais mes devoirs.`,
+4: `# Das kenne ich schon
+Wann …? = Quand… ?
+um drei Uhr = à trois heures
+Hausaufgaben machen = faire les devoirs
+einen Film / eine Serie sehen = regarder un film / une série
+schlafen = dormir
+# Lernwortschatz
+auf|stehen (ich stehe auf, du stehst auf, er / sie steht auf) = se lever
+frühstücken (ich frühstücke, du frühstückst, er / sie frühstückt) = prendre son petit déjeuner
+Zähne putzen (ich putze, du putzt, er / sie putzt) = se brosser les dents
+der Unterricht = le cours, les cours
+an|fangen = commencer
+Die Schule fängt um acht Uhr an. = L'école commence à huit heures.
+auf|hören = finir
+Der Unterricht hört um Viertel vor zwölf auf. = Les cours se terminent à midi moins le quart.
+Es gibt Mittagessen. = C'est l'heure du dîner.
+etwas essen = manger quelque chose
+an|rufen (ich rufe an, du rufst an, er / sie ruft an) = téléphoner / appeler
+ins Bett gehen = aller au lit`,
+5: `# Das kenne ich schon
+Fahrrad / Snowboard fahren = faire du vélo / snowboard
+Freunde und Freundinnen treffen = rencontrer des amis et amies
+# Lernwortschatz
+die Monate = les mois
+Januar = janvier
+Februar = février
+März = mars
+April = avril
+Mai = mai
+Juni = juin
+Juli = juillet
+August = août
+September = septembre
+Oktober = octobre
+November = novembre
+Dezember = décembre
+Im Januar fahre ich Schlitten. = En janvier, je fais de la luge.
+die Jahreszeiten = les saisons
+im Frühling = au printemps
+im Sommer = en été
+im Herbst = en automne
+im Winter = en hiver
+das Wetter = le temps / le météo
+Die Sonne scheint. = Le soleil brille.
+Es regnet. = Il pleut.
+Es schneit. = Il neige.
+die Sommerferien = les vacances d'été
+Weihnachten = Noël
+Ostern = Pâques
+eine Freundin / einen Freund besuchen (ich besuche, du besuchst, er / sie besucht) = rendre visite à une amie / un ami`,
+6: `# Das kenne ich schon
+der Geburtstag = l'anniversaire
+Alles Gute zum Geburtstag! = Joyeux anniversaire !
+# Lernwortschatz
+Wann hast du Geburtstag? = Quand as-tu ton anniversaire ?
+(Ich habe) im Juni (Geburtstag). = (J'ai mon anniversaire) en juin.
+Wann genau? = Quand exactement ?
+am ersten (1.) = le premier
+am zweiten (2.) = le deux
+am dritten (3.) = le trois
+am siebten (7.) = le sept
+am neunzehnten (19.) = le dix-neuf
+am zwanzigsten (20.) = le vingt
+am einundzwanzigsten (21.) = le vingt et un
+am einunddreissigsten (31.) = le trente et un
+Ich habe am fünften Januar Geburtstag. = J'ai mon anniversaire le cinq janvier.
+Die Party ist am … = La fête est le…`,
+7: `# Das kenne ich schon
+der Tee = le thé
+der Orangensaft = le jus d'orange
+die Schokolade = le chocolat
+das Eis = la glace
+der Fisch = le poisson
+# Lernwortschatz
+Ich habe Hunger / Durst. = J'ai faim / soif.
+Was isst du / trinkst du? = Que manges-tu / bois-tu ?
+zum Frühstück = au petit-déjeuner
+zum Mittagessen = au dîner
+zum Abendessen = au souper
+essen (ich esse, du isst, er / sie isst) = manger
+das Mineralwasser = l'eau minérale
+die Milch = le lait
+der Käse = le fromage
+der Reis = le riz
+die Pasta = les pâtes
+das Brot = le pain
+das Fleisch = la viande
+das Gemüse = les légumes
+die Kartoffeln = les pommes de terre
+die Früchte = les fruits
+der Apfel = la pomme
+der Kuchen = le gâteau
+nie = jamais
+manchmal = parfois
+oft = souvent
+meistens = la plupart du temps
+immer = toujours`,
+8: `# Das kenne ich schon
+mögen = aimer
+Ich mag Salat. = J'aime la salade.
+Ich esse gern Raclette. = J'aime manger la raclette.
+Ich trinke nicht gern Limonade. = Je n'aime pas boire de la limonade.
+# Lernwortschatz
+Ich esse am liebsten Pizza. = Mon plat préféré c'est la pizza.
+der Hamburger = le burger
+die Pommes = les frites
+die Brezel = le bretzel
+die Cola = le coca
+süss = sucré-e, doux-douce
+salzig = salé-e
+sauer = acide
+scharf = piquant-e, fort-e
+Das mag ich nicht. Das ist sehr süss. = Je n'aime pas ça. C'est très sucré.
+lecker = délicieux-euse
+Das schmeckt gut / nicht so gut / gar nicht. = C'est bon / Ce n'est pas très bon / Ce n'est pas bon du tout.`,
+9: `# Das kenne ich schon
+die Früchte = les fruits
+das Gemüse = les légumes
+der Apfel = la pomme
+das Brot mit Käse = le sandwich au fromage
+das Mineralwasser = l'eau minérale
+der Orangensaft = le jus d'orange
+Ich möchte … = J'aimerais…
+Fussball spielen = jouer au foot
+# Lernwortschatz
+die Pause = la récré / la récréation
+das Pausenbrot = la collation
+das Käsebrot = le sandwich au fromage
+das Brötchen = le petit pain
+die Wurst = le saucisson, la saucisse
+der Schinken = le jambon
+das Schokocroissant = le croissant au chocolat
+der Schokoriegel = la barre de chocolat
+die Banane = la banane
+die Karotte = la carotte
+die Apfelschorle = le jus de pommes dilué
+Was ist gesund (ungesund)? = Qu'est-ce qui est sain (malsain) ?
+Wie viele …? = Combien… ?
+Wann habt ihr …? = Quand avez-vous… ?
+Wir haben Pause um … = Nous avons la pause à…
+Wie lange dauert …? = Combien de temps dure… ?
+Die Pause dauert … = La pause dure…`,
+10: `# Das kenne ich schon
+der Salat = la salade
+der Kaffee = le café
+der Tee = le thé
+nett = gentil, sympa
+schnell = vite, rapide
+langsam = lent.e, lentement
+lecker = délicieux, délicieuse
+scharf = piquant.e, épicé.e
+Ich möchte … = J'aimerais…, Je voudrais…
+danke = merci
+bitte = s'il vous / te plaît, de rien
+# Lernwortschatz
+die Speisekarte = le menu, la carte
+die Vorspeise, die Vorspeisen = l'entrée
+die Hauptspeise, die Hauptspeisen = le plat principal
+das Dessert, die Desserts = le dessert
+die Tomatensuppe = la soupe à la tomate
+die Bratwurst mit Rösti = la saucisse à rôtir avec des rösti
+das Wiener Schnitzel mit Pommes = l'escalope panée avec des frites
+das Vanilleis = la glace à la vanille
+die Schokosauce = la sauce au chocolat
+der Apfelkuchen = le gâteau aux pommes
+Was möchten Sie? / Was möchtest du? = Qu'aimeriez-vous ? / Qu'est-ce que tu aimerais ?
+Ich hätte gern … = Je voudrais…
+Ich möchte bitte … = J'aimerais… s'il vous plaît.
+Ich nehme bitte … = Je prends s'il vous plaît…`,
+11: `# Das kenne ich schon
+Ich hätte gern ein Heft. = Je voudrais un cahier.
+der Stift = le stylo
+das Fleisch = la viande
+der Schinken = le jambon
+die Wurst = la saucisse
+die Getränke = les boissons
+Früchte und Gemüse = fruits et légumes
+# Lernwortschatz
+die Flasche = la bouteille
+ein Liter = un litre
+hundert Gramm = cent grammes
+ein Kilo = un kilo
+die Milch = le lait
+die Butter = le beurre
+die Eier = les œufs
+kaufen (ich kaufe, du kaufst, er / sie kauft) = acheter
+Ich kaufe einen Schokokuchen. = J'achète un gâteau au chocolat.
+Noch etwas? = Autre chose ?
+Wie viel / Was kostet eine Flasche Wasser? = Combien coûte une bouteille d'eau ?
+Wie viel / Was kosten drei Äpfel? = Combien coûtent trois pommes ?
+der Franken / die Rappen = le franc / les centimes
+Das kostet 2,50 CHF. = Cela coûte 2,50 CHF.
+teuer = cher / chère
+billig = bon marché`,
+12: `# Das kenne ich schon
+der Käse = le fromage
+Ich mag (keinen / kein / keine) … = Je n'aime pas (le / la)…
+das Gesicht = le visage
+# Lernwortschatz
+Wer macht was? = Qui fait quoi ?
+… macht Tomatensuppe. = … fait de la soupe à la tomate.
+das Rezept = la recette
+das Würstchen = la petite saucisse
+das Salz = le sel
+Ich finde das furchtbar! = Je trouve cela horrible !
+waschen (ich wasche, du wäschst, er / sie wäscht) = laver
+schneiden (ich schneide, du schneidest, er / sie schneidet) = couper
+kochen (ich koche, du kochst, er / sie kocht) = cuire
+grillen (ich grille, du grillst, er / sie grillt) = griller
+zuerst = d'abord
+dann = ensuite
+zum Schluss = pour finir`
+}};
+const LEXIQUE_DE = "ab|decken = recouvrir\nder Abend = soir, soirée\ndas Abendessen = souper\naber = mais\nab|holen = venir, aller chercher\nab|schneiden = couper\nab|wechseln = alterner\nAch so! = Ah bon!\nAch! = Ah!\nachten auf = faire attention à\ndie Adresse = adresse\nähnlich = semblable\ndie Aktivität = activité\nalles = tout\nals = que, de\nalso = alors\ndas Alter = âge\nWie alt bist du? = Quel âge as-tu\nam = le (+date, jour, horaire)\nder Amerikaner = Américain, palet glacé\nan = le, au\nanderer = autre\nanders = différent, différemment\nder Anfang = début\nan|fangen = commencer\nan|kreuzen = cocher\nan|rufen = appeler (au téléphone)\nan|sehen = regarder\ndie Antwort = réponse\nantworten = répondre\nder Apfel = pomme\nder Apfelkuchen = gâteau aux pommes\nder Apfelsaft = jus de pomme\ndie Apfelschorle = jus de pomme dilué\nder April = avril\narbeiten = travailler\ndie Armbanduhr = montre\nder Artikel = article\nder Artist = artiste (de cirque)\nAua! = Aïe!\nauch = aussi\nauf = à, au, dans, en, sur\nauf|bewahren = garder\nauf|fallen = frapper\ndie Aufgabe = tâche\nauf|hängen = accrocher\nauf|hören = arrêter\nauf|passen = faire attention\nauf|stehen = se lever\nsich auf|stellen = se mettre en rang\ndas Auge = œil\nder August = août\naus = de\naus sein = être fini\nder Ausdruck = expression\naus|schlafen (er schläft aus) = faire la grasse matinée\ndie Aussprache = prononciation\naus|stellen = exposer\ndie Ausstellung = exposition\naus|wählen = choisir\nbacken = faire frire, cuire au four\nder Bäcker = boulanger, boulangerie\ndie Bahnhofsuhr = horloge de la gare\nbald = bientôt\nder Ball = ballon\ndie Banane = banane\ndas Basilikum = basilic\nbasteln = bricoler\nder Bauer = paysan, agriculteur\nbeantworten = répondre (à)\nbedecken = recouvrir (de)\nbei = chez, chez le\nbeide = les deux\ndas Beispiel = exemple\nbekommen = recevoir\nbeliebt = apprécié\nder Berg = montagne\nberichten = rapporter, raconter\nder Berliner = Berlinois, beignet, boule de Berlin\nberühmt = célèbre\nbesonders = spécialement\nbeste = le/la meilleure\nbestellen = commander\ndie Bestellung = commande\nam besten = le mieux\nbestimmt = défini\nder Besuch = visite\ndie Betonung = accentuation\nbevor = avant de\ndie Bewegung = mouvement\ndie Biene = abeille\ndas Bild = image, tableau\nbillig = bon marché\ndie Birne = poire\nbis = à, jusqu'à\nein bisschen = un peu (de)\nbitte = s'il vous/te plaît, de rien\ndas Blatt = feuille\nblau = bleu\nbleiben = rester\nder Bleistift = crayon gris\nbraten = faire cuire\ndie Bratwurst = saucisse rôtie\nbrauchen = avoir besoin de\nbraun = marron, brun\ndie Brause = limonade\nbreit = large\ndie Brezel = bretzel\nbringen = apporter, mettre\ndas Brot = pain\ndas Brötchen = petit pain\ndie Brotdose = boîte à sandwich\nder Bruder = frère\ndas Buch = livre\nder Buchstabe = lettre (alphabet)\nbunt = de toutes les couleurs\nder Buntstift = crayon de couleur\nder Bus = bus\ndie Butter = beurre\ncampen = faire du camping\nder Charakter = caractère\nder Chili = piment fort\nder Chor = chœur\ndie Cola = coca\ndie Comics = bandes dessinées\nder Computer = ordinateur\ndas Computerspiel = jeu électronique\ndie Currywurst = saucisse au curry\nda = là\nda ist = il y a\ndabei haben = avoir, apporter\ndabei sein = participer\ndafür = pour cela\ndanach = après\ndanke = merci\ndann = après, ensuite, puis, alors\ndass = que\ndas Datum = date\ndie Datumsangabe = indication de la date\ndie Dauer = durée\ndauern = durer\ndazu = avec cela\ndazugeben = ajouter\ndein = ton, ta\ndenn = donc\ndas Dessert = dessert\ndeswegen = c'est pourquoi\nDeutsch = allemand (langue)\nDeutschland = Allemagne\nder Dezember = décembre\nder Dialog = dialogue\nder Dienstag = mardi\ndieser = ce, cette\ndigital = numérique\nder Direktor = directeur\ndie Direktorin = directrice\ndoch = si, donc\nder Donnerstag = jeudi\nder Donut = donut\ndoof = bête, stupide\ndraußen = dehors\nzu dritt = à trois\ndu = tu, toi\nder Durchschnitt = moyenne\ndürfen = pouvoir\nnicht dürfen = ne pas devoir, ne pas pouvoir\nder Durst = soif\necht = vraiment\negal = égal, sans importance\ndas Ei = œuf\neigener = propre\nein eine = un, une\neinfach = simple, simplement\nein|kaufen = faire les courses\nder Einkaufswagen = chariot, caddie\nder Einkaufszettel = liste des courses\neinmal = une fois\ndas Eis = glace\ndie E-Mail = courriel\ndas Ende = fin\nendlich = enfin\nEnglisch = anglais (langue)\nEntschuldigung. = Excusez-moi. Pardon.\ner = il, lui\ndie Erdbeere = fraise\ndie Erde = terre\nergänzen = compléter\ndas Ergebnis = résultat\nsich erinnern = se souvenir\nerreichen = atteindre, arriver à\nerzählen = raconter\nes = il, elle, cela\nessen = manger\ndas Essen = repas, cuisine\netwas = quelque chose\neuch = vous\neuer = votre\nextra = supplémentaire\ndas Fach = matière, branche\nfahren = aller (voiture, vélo)\ndas Fahrrad = vélo\nfalsch = faux, incorrect\ndie Familie = famille\nder Fan = fan\ndie Farbe = couleur, peinture\nfarbig = de couleur\nfast = presque\nFastnacht = carnaval\nder Februar = février\ndas Feld = case\ndie Ferien = vacances\nfertig = prêt, terminé\nfest = solide\ndas Fest = fête\nder Film = film\nfinden = trouver\nder Fisch = poisson\nfischen = pêcher (à la ligne)\nfit = en forme\ndie Flasche = bouteille\ndas Fleisch = viande\ndas Fleischgericht = plat de viande\ndas Fondue = fondue\ndie Form = forme\ndas Foto = photo\ndie Frage = question\nfragen = demander\nder Franken = franc (suisse)\nFrankreich = France\nFranzösisch = français\ndie Frau = femme\nfrech = insolent\nfrei haben = être libre\nder Freitag = vendredi\nFreude machen = faire plaisir\nsich freuen = se réjouir (de)\nder Freund = ami\ndie Freundin = amie\nfrisch = frais\ndie Frittatensuppe = consommé aux lamelles de crêpe\ndie Frucht = fruit\nder Fruchtsalat = salade de fruits\nder Fruchtspiess = brochette de fruits\nder Frühling = printemps\ndas Frühstück = petit déjeuner\nfrühstücken = prendre son petit déjeuner\nfüllen = remplir (de)\nfunktionieren = fonctionner\nfür = pour\nfurchtbar = terrible, horrible\nder Fussball = foot, ballon de foot\nganz = tout, entier\ngar nicht = pas du tout\ndie Garage = garage\nder Garten = jardin\nder Gast = client\ngeben = verser (dans)\nder Geburtstag = anniversaire\ndie Geburtstagsfeier = fête d'anniversaire\ndie Geburtstagsgirlande = guirlande d'anniversaire\nder Geburtstagskalender = calendrier des anniversaires\ndie Geburtstagsreihe = suite des anniversaires\ndas Gedicht = poème\ngegeneinander = l'un contre l'autre\ngehen = aller\ngehen um = s'agir de\ngehören = appartenir\ndie Geige = violon\ngelb = jaune\ndas Geld = argent\ndas Gemüse = légumes\ngenau = exactement\ngenug = assez\ngern = volontiers\ngern machen = aimer faire, etc.\ndas Geschäft = magasin\ndas Geschenk = cadeau\ndie Geschwister = frères et sœurs\ndas Gesicht = visage, mine\ndie Gestik = gestes\ngesund = sain\ndas Getränk = boisson\ngewinnen = gagner\nes gibt = il y a, c'est\ngiessen = arroser\ndie Gitarre = guitare\ngleich = identique, même, tout de suite\nder Glückwunsch = vœu\ndas Gramm = gramme\ndas Gras = herbe\ngrillen = faire griller\ngross = grand\ngrün = vert\nder grüne Hering = hareng frais\ndie Gruppe = groupe\nder Gruss = salutation\ndie Gummibärli = oursons de gomme\ngut = bien, bon\nhaben = avoir\ndas Hähnchen = poulet\nhalb = demi(e)\nHallo! = Allô!, Salut!\nHalt! = Halte!, Stop!\nder Hamburger = Hambourgeois, hamburger\nIch hätte gern ... = J'aimerais/Je voudrais...\ndie Hauptspeise = plat principal\ndie Hausaufgabe = devoir à la maison\nnach/zu Hause = à la maison\ndie Hausnummer = numéro\ndas Haustier = animal domestique\ndas Heft = cahier\nheiss = très chaud, bouillant\nheissen = s'appeler\nhelfen = aider\nder Herbst = automne\nherzlich = cordial, amical\nheute = aujourd'hui\nhier = ici, voilà\nHilfe! = Au secours!, À l'aide!\ndas Hobby = hobby\nhöchste = le/la plus élevé-e\nhoffentlich = espérons que\nHoi! = Salut!\nholen = aller chercher\nhören = entendre, écouter\ndie Hose = pantalon\nder Hund = chien\nder Hundeschlitten = traîneau tiré par des chiens\nder Hunger = faim\nich = je, moi\ndie Idee = idée\nihr = vous\nihr = son, sa, ses\nIhr = votre\nim = en (+ mois, saison)\nim Jahr = par an\nimmer = toujours\nin = dans, en, à, au\ndie Information = information\ndas Internet = internet\ndas Interview = interview\nist = égale (en mathématiques)\nItalien = Italie\nItalienisch = italien\nja = oui\ndas Jahr = année\ndie Jahreszeit = saison\nder Januar = janvier\nje = chacun-e, respectivement\njeder = chacun-e, chaque\njetzt = maintenant\njoggen = faire du jogging\nder Joghurt = yogourt\nder / die Jugendliche = adolescent-e\nder Juli = juillet\nder Junge = garçon\nder Juni = juin\nder Kaffee = café\nder Kaiserschmarrn = sorte de crêpe\nder Kakao = cacao\nder Kalender = calendrier\nkalt = froid\nder Kandidat = candidat\ndas Känguru = kangourou\nkaputt = cassé\ndie Karotte = carotte\ndas Kärtchen = petit carton\ndie Karte = carte\nder Käse = fromage\ndie Katze = chat\nkaufen = acheter\nder Kebab = kébab\nkein = pas de, aucun-e\nKeine Ahnung! = Aucune idée!\nkeins = aucun-e\nder Keks = biscuit\nder Kellner = garçon, serveur\ndie Kellnerin = serveuse\nkennen = connaître\nkennen|lernen = faire connaissance\nder Kern = noyau\ndas Kilo = kilo\ndas Kind = enfant\ndas Kinderlied = chanson d'enfant\ndas Kino = cinéma\nder Kiosk = kiosque\ndie Kirchturmuhr = horloge du clocher\ndie Kirsche = cerise\ndie Kiwi = kiwi\nklar = évident, clair, bien sûr\ndie Klasse = classe\ndas Klassenzimmer = salle de classe\nklatschen = taper dans les mains\nKlavier spielen = jouer du piano\nder Kleber = colle\nder Klebestift = bâton de colle\nklein = petit\nklingeln = sonner, cela sonne\nder Klops = boulette (à la viande)\nder Kloss = boulette (aux pommes de terre)\nnicht zu knapp = pas qu'un peu\nder Knödel = boulette (au pain)\nkochen = faire bouillir, cuisiner\nkommen = venir\nkompliziert = compliqué\ndie Konfitüre = confiture\nkönnen = pouvoir\ndie Kontrolle = contrôle\nkontrollieren = contrôler\ndas Konzert = concert\nder Kopf = tête\nkorrigieren = corriger\nkosten = coûter\nder Krakauer = Cracovien, saucisse\ndas Kraut = chou\ndie Kräuterecke = coin fines herbes\nder Kreis = cercle\nkriegen = avoir, recevoir\ndie Küche = cuisine\nder Kuchen = gâteau\ndie Küchenuhr = pendule de la cuisine\ndie Kuckucksuhr = coucou\ndie Kuh = vache\nder Kuli = stylo\nkunterbunt = de toutes les couleurs\nkurz = court\nlachen = rire\ndas Land = pays\nlang = long\nlange = longtemps\nlangsam = lentement\nlaufen = courir\nlaut = à haute voix, fort, bruyant\ndie Lebensmittel = aliments\nlecker = délicieux\nleer = vide\nlegen = poser (autour de)\nder Lehrer = enseignant\ndie Lehrerin = enseignante\nleicht = facile\ntut mir leid = je regrette, désolé-e\nleider = malheureusement\nleise = à voix basse\nlernen = apprendre\ndie Leseecke = coin lecture\nlesen = lire\ndie Leute = gens\nlieb = gentil, sage\nlieben = aimer\nlieber = plutôt\nLieber = Cher, Chère...\nLieblings-... = ... préféré\nam liebsten = aimer le plus (+ verbe)\ndie Limonade = limonade\nlinks = à gauche\ndie Liste = liste\ndas Loch = trou los sein, etwas ist los —- se passer\nLos! = Allons-y!\nlösen = résoudre\ndas Lösungswort = mot-réponse\nlustig = drôle\nmachen = faire\ndas Mädchen = fille\nder Mai = mai\ndie Mail = courriel\ndie Majo = mayonnaise\ndas Mal = fois\nmalen = peindre\ndie Mama = mère\nman = on\nmanchmal = parfois\nder Mann = homme\ndie Marmelade = confiture\nder März = mars\nMathe = maths, mathématiques\ndas Meer = mer\nmehr = plus (de), d'autres\nmehrere = plusieurs\nmein = mon, ma\ndie meisten = le plus de\nmeistens = le plus souvent\nder Mensch = homme, être humain\nsich merken = retenir, se souvenir de\nmessen = mesurer\ndie Milch = lait\ndie Mimik = mimique\ndas Mineralwasser = eau minérale\nminus = moins\ndie Minute = minute\nSo ein Mist! = Mince alors!\nmit = avec\nmit|machen = participer (à)\nmit|nehmen = emporter\nmit|sprechen = participer (à la conversation)\nder Mittag = midi\ndas Mittagessen = diner\ndie Mitte = mi- + mois)\nder Mittwoch = mercredi\ndie Moderatorin = animatrice\nIch möchte … = Je voudrais\nmögen = aimer, appréciér\ndie Möglichkeit = possibilité\nder Monatsname = nom du mois\ndas Monsterwürstchen = saucisse monstre\nder Montag = lundi\nmorgen = demain\nder Morgen = matin\ndas Müesli = muesli\nder Mülleimer = poubelle\nder Mund = bouche\ndie Musik = musique\nmüssen = devoir\ndas Muster = modèle\ndie Mutter = mère\nNa so was! = Ça alors!\nnach = après, selon\nViertel nach acht = huit heures et quart\nder Nachbar = voisin\nnach|denken = réfléchir\nnacheinander = l'un après l'autre\nder Nachmittag = après-midi\ndie Nachricht = information, message\nnach|spielen = rejouer\nnach|sprechen = répéter après qqn.\nnächste = prochain\nder Name = nom\nnatürlich = bien sûr\nneben = à côté de\nnehmen = sortir, prendre, retirer\nnein = non\nnennen = dire, nommer\nnett = gentil, sympa\nneu = nouveau\nnicht = ne... pas\nnie = jamais\nnoch = encore\nnochmal = encore une fois\nnotieren = noter\ndie Notiz = note\nder November = novembre\ndie Nudeln = nouilles, pâtes\ndie Nummer = numéro\nnummerieren = numéroter\nnur = seulement\nob = si\noder = ou\noft = souvent\nOh je! = Oh là là!\nohne = sans\nder Oktober = octobre\ndie Oma = grand-maman\nder Onkel = oncle\nder Opa = grand-papa\norange = orange\nder Orangensaft = jus d'orange\nordnen = mettre dans l'ordre\nder Ort = lieu, endroit\nOstern = Pâques\nÖsterreich = Autriche\ndie Ostseeküste = côte de la mer baltique\npacken = remplir, mettre qqch. dans\ndie Pantomime = pantomime\nder Papa = papa\nder Papagei = perroquet\nder Park = parc\nder Partner = partenaire\ndie Partnerin = partenaire\ndie Party = party, fête, soirée\npassen = correspondre (avec)\ndie Pasta = pâtes\ndie Pause = pause, récréation\ndas Pausenbrot = casse-croûte de la récréation\ndie Person = personne\nder Pfannkuchen = crêpe (épaisse)\nder Pfirsich = pêche\ndie Pizza = pizza\ndas Plakat = affiche, poster\nplanen = planifier\nder Platz = place\ndie Pommes = frites\nPortugal = Portugal\nPortugiesisch = portugais\ndie Präsentation = présentation\npräsentieren = présenter\nder Preis = prix\nprima = très bien, super\npro = par (jour)\ndas Problem = problème\ndas Produkt = produit\ndas Projekt = projet\ndas Prozent = pourcent\nder Punkt = point\nQuatsch! = N'importe quoi!\nquetschen = Écraser\ndie Quizshow = jeu télévisé\nder Rand = bord\nder Rappen = centime\nraten = deviner\ndas Rätsel = devinette\nrecherchieren = faire des recherches\nrechts = âdroite\ndie Redensart = dicton, expression\nregnen = pleuvoir\nreichen = suffire\ndie Reihe = rangée\ndie Reihenfolge = ordre\nder Reis = riz\nreiten = faire du cheval\ndas Restaurant = restaurant\ndas Rezept = recette\nder Rhabarber = rhubarbe\nrichtig = juste, bon, correct, vrai(ment)\ndie Rolle = rôle\nrollen = rouler\ndie Rösti = rôsti, galette de pommes de terre\nrund = rond\ndie Sache = chose\nder Saft = jus\nsagen = dire\nder Salat = salade\ndas Salz = sel\nsalzig = salé\ndie Salzstangen = sticks salés\nsammeln = rassembler\nder Samstag = samedi\nder Sand = sable\ndie Sanduhr = sablier\nder Satz = phrase\nsauer = acide\nschade = dommage\nschaffen = arriver (à qqch)\nscharf = piquant, épicé\nder Schauspieler = acteur\ndie Schauspielerin = actrice\ndie Scheibe = tranche\nscheinen = briller\ndie Schere = ciseaux\nder Schinken = jambon\nschlafen = dormir\nschlapp = sans force\nschlecht = mauvais\nder Schlitten = luge\nschlucken = avaler\nschlürfen = boire/manger en faisant du bruit\nzum Schluss = à la fin\ndas Schmalz = saindoux\nschmatzen = mâcher bruyamment\nschmecken = être (bon ou mauvais) ... au goût\nschneiden = couper\nschneien = neiger\nschnell = vite\nschneller = plus vite\ndas Schnitzel = escalope\nschnuppe = égal\ndie Schokocreme = crème au chocolat\ndas Schokocroissant = croissant au chocolat\ndie Schokolade = chocolat\ndas Schokomüesli = muesli au chocolat\nder Schokoriegel = barre de chocolat\ndie Schokosauce = sauce au chocolat\nschon = déjà\nschön = beau, joli, très\nschrecklich = terriblement\nschreiben = Écrire\nschüchtern = timide\ndie Schule = École\nder Schüler = élève (masculin)\ndas Schulfest = fête de l'école\nder Schultag = jour d'école\ndie Schüssel = plat creux\nschwarz = noir\ndie Schweiz = Suisse\ndie Schwester = sœur\ndas Schwimmbad = piscine\nschwimmen = nager\nder See = lac\nsehr = très\nsein = être\nsein = son, sa, ses\ndie Seite = côté, page\nim selben Haus = dans la même maison\nselbst = vous-même(s)\nder September = septembre\ndie Serie = série\nSie = vous (de politesse)\nsie = elle, ils/elles\nder Sieger = gagnant\nsingen = chanter\ndie Situation = situation\ndas Skateboard = skate(board)\nder Skateboard-Meister = champion de skate\nder Skater = skateur\nder Ski = ski\nso = comme cela, si, tellement\nso viel = tant (de)\nsollen = devoir\nder Sommer = été\ndie Sommerferien = vacances d'été\nder Song = chanson\ndie Sonne = soleil\ndie Sonnenuhr = cadran solaire\nder Sonntag = dimanche\nsonst = sinon\nSorry! = Je regrette!, Désolé-e!\nsortieren = trier\ndie Spaghetti = spaghettis (à la bolognaise)\ndie Spalte = colonne\nSpanisch = espagnol (langue)\nsparen = économiser\nder Spass = plaisir, divertissement\nSpass machen = amuser\nspät = tard, en retard\ndie Spätzle = pâtes aux œufs\ndie Speise = nourriture, plat\ndie Speisekarte = menu, carte\ndie Spezialität = spécialité\ndas Spiel = jeu, match\nspielen = jouer\ndie Spielfigur = pion\ndie Spieluhr = boîte à musique\nder Sport = sport\ndie Sprache = langue (français...)\ndie Sprechblase = bulle\nsprechen = parler\ndie Stadt = ville\nder Stapel = tas\nder Start = départ\nder Steckbrief = fiche signalétique\nstecken = enfoncer\nstehen = être (sur)\ndie Stelle = endroit\nstellen = poser (question)\nder Stift = stylo\nstimmen = être juste, correct\nstoppen = arrêter\ndie Stoppuhr = chronomètre\ndie Strasse = rue\nstreichen = rayer, barrer, tracer\nder Streifen = bande\nder Stress = stress\nstreuen = répandre\nder Strich = trait\ndas Stück = morceau\ndie Stunde = heure\nsuchen = chercher\nder Supermarkt = supermarché\ndie Suppe = soupe, potage\nsurfen = surfer\ndas Sushi = sushi\nsüss = mignon, sucré\ndie Szene = scène\ndie Tabelle = tableau\ndie Tafel = tableau (de classe)\nder Tag = jour, journée\nder Tagesablauf = déroulement de la journée\ndie Tageszeit = moment de la journée\ntäglich = chaque jour, tous les jours\ndie Tante = tante\ndie Taschenuhr = montre de poche\ntauschen = changer, échanger\nder Tee = thé\nder Teil = partie\ntelefonieren = téléphoner\ndie Telefonnummer = numéro de téléphone\ndas Tennis = tennis\nder Test = test\nteuer = cher\nder Text = texte\ndas Tier = animal\nder Tipp = conseil\nder Tisch = table\ndie Toilette = toilettes\ntoll = super, génial\ndie Tomate = tomate\nder Topf = casserole\ndas Training = entraînement\ndie Traube = raisin\nder Traum = rêve\ntraurig = triste\ntreffen = rencontrer\ntrennbar = séparable\ntrinken = boire\ntrocken = sec\nTschau! = Ciao!\nTschüs! = Salut!, Au revoir!\ndas Turnier = tournoi\nTut mir leid! = Je regrette!\nüben = s'entraîner à (ao)\nüber = de, sur\nüberlegen = réfléchir\ndie Überraschung = surprise\nübrig bleiben = rester\ndie Übung = exercice\ndie Uhr = heure, horloge, montre\ndie Uhrzeit = heure\num = à (+ heure), autour de\nund = et\nunser = notre, nos\nunten = en bas\nunter = sous\nder Unterricht = cours\nder Unterschied = différence\nunterwegs sein = être en chemin\ndas Vanilleeis = glace à la vanille\nder Vater = père\ndas Verb = verbe\nverbinden = relier\nvergessen = oublier\nvergleichen = comparer\nverschieden = différent\nverstehen = comprendre\ndas Video = vidéo\nviel = beaucoup (de)\nvielleicht = peut-être\nzu viert = à quatre\ndas Viertel = quart\nViertel vor|nach = moins quart/et quart\nder Vogel = oiseau\nvoll = plein, rempli\nder Volleyball = volleyball\ndas Vollkornbrot = pain de grains entiers\nvon = de\nvor = avant\nvorbei = terminé\nvorbei|kommen = passer\netwas vor|haben = avoir des projets\nvor|lesen = lire à haute voix\nder Vormittag = matinée\nder Vorname = prénom\ndie Vorspeise = hors d'œuvre\nvor|spielen = jouer devant qqn.\nvor|stellen = (se) présenter\ndie Vorstellung = spectacle\ndie Waffel = gaufre\nwählen = choisir\nWahnsinn! = C'est fou!\ndas Wallis = Valais\nWann? = Quand\nwarten = attendre\nwas = quelque chose\nWas? = Quoi ?, Que?, Combien\nwaschen = laver\ndas Wasser = eau\nder Wecker = réveil\nweg sein = être parti, avoir disparu\nweh|tun = faire mal\nweich = doux\nWeihnachten = Noël\nweil = parce que\ndie Weintraube = raisin\nweiss = blanc\nweitere = d'autres\nweiter|gehen = continuer\nWelcher = Quel, Quelle\nWem? = À qui\nwenig = peu\nWer? = Qui\nwerden = devenir\nder Wettbewerb = concours\ndas Wetter = temps / météo\nWie? = Comment\nWie lange? = Combien de temps\nWie oft? = Combien de fois\nWie spät ist es? = Quelle heure est-il\nwieder = à nouveau\ndie Wiederholung = répétition\nAuf Wiedersehen! = Au revoir!\nWiener = Viennois, viennois, de Vienne\ndas Wienerli = saucisse de Vienne\nWieso? = Pourquoi\nder Winter = hiver\nwir = nous\nwirklich = vraiment\nwissen = savoir, connaître\nder Witz = blague\nWo? = Où\ndie Woche = semaine\ndas Wochenende = week-end\nder Wochentag = jour de la semaine\nWoher? = D'où\nWohin? = Où\nwohnen = habiter\nwollen = vouloir\ndas Wort = mot\ndas Wortpaar = paire de mots\nder Wunsch = souhait /désir\nder Würfel = dé\nwürfeln = jeter les des\ndie Wurst = charcuterie, saucisson, saucisse\ndas Wurstbrot = tartine, sandwich à la charcuterie\ndas Würstchen = petite saucisse\ndie Zahl = nombre\nder Zahn = dent\nZähne putzen = se brosser les dents\nzeichnen = dessiner\nzeigen = montrer\ndie Zeile = ligne\ndie Zeit = temps\nziehen = tirer\ndas Ziel = but\nder Zirkus = cirque\ndie Zitrone = citron\ndie Zitronenlimonade = limonade\nzu = trop\nzu = à, au, chez\nder Zuckerkram = sucreries\nzuerst = d'abord\nzu|hören = écouter\nder Zungenbrecher = virelangue\nzu|ordnen = associer\nzurück = de retour\nzusammen = ensemble\nzu|schrauben = (re)visser\ndie Zutat = ingrédient\nzu zweit = à deux\nder/das/die zweite = deuxième\ndie Zwiebel = oignon";
+VOCAB_DE['8P'] = {
+1: `# Das kenne ich schon
+Wann …? = Quand… ? / À quelle heure… ?
+Wann stehst du auf? = À quelle heure te lèves-tu ?
+Wann frühstückst du? = À quelle heure déjeunes-tu ?
+in den Ferien = pendant les vacances
+am Montag = le lundi
+am Dienstag = le mardi
+am Mittwoch = le mercredi
+am Donnerstag = le jeudi
+am Freitag = le vendredi
+am Samstag = le samedi
+am Sonntag = le dimanche
+um 9 Uhr = à 9 heures
+um halb 10 = à 9 heures et demi
+um Viertel nach 10 = à 10 heures et quart
+um Viertel vor 11 = à 11 heures moins le quart
+Was machst du gern? = Qu'aimes-tu faire ?
+Was isst du …? = Que manges-tu… ?
+zum Frühstück? = au petit déjeuner ?
+zum Mittagessen? = au dîner ?
+zum Abendessen? = au souper ?
+Zum Abendessen esse ich gern Suppe. = Au souper, je mange volontiers une soupe.
+Wie oft? = À quelle fréquence ?
+immer = toujours
+meistens = la plupart du temps
+oft = souvent
+manchmal = parfois
+nie = jamais
+Wie oft spielst du Volleyball? = À quelle fréquence joues-tu au volleyball ?`,
+2: `# Das kenne ich schon
+Wann hast du …? = Quand as-tu… ?
+um neun Uhr (um + Uhrzeit) = à 9 heures (à + heure)
+am Montag (am + Tag) = le lundi (le + jour)
+Ich mag Sport. = J'aime le sport.
+# Lernwortschatz
+der Stundenplan = l'horaire
+das Schulfach, die Schulfächer = la branche scolaire
+Was ist dein Lieblingsfach? = Quelle est ta branche préférée ?
+Französisch = français
+Deutsch = allemand
+Englisch = anglais
+Mathe(matik) = maths
+Geografie = géographie
+Geschichte = histoire
+Biologie = biologie
+Musik = musique
+Kunst = arts visuels
+Sport = sport
+Am Montag haben wir zwei Stunden Mathe. = Le lundi, nous avons deux périodes de maths.
+In der ersten / letzten Stunde haben wir Sport. = À la première / dernière période, nous avons du sport.
+frei = congé
+Am Mittwochnachmittag habe ich frei. = Le mercredi après-midi, j'ai congé.
+Wie findest du …? = Comment trouves-tu… ?
+Ich finde … = Je trouve…
+interessant = intéressant.e
+toll = super
+langweilig = ennuyant.e
+kompliziert = compliqué.e
+schwer = difficile`,
+3: `# Das kenne ich schon
+Herr X / Frau X = Monsieur X / Madame X
+klein = petit.e
+gross = grand.e
+jung = jeune
+alt = vieux, vieille
+lang = long.ue
+kurz = court.e
+neu = nouveau, nouvelle
+nett = gentil.le
+lustig = drôle
+frech = culotté.e
+süss = chou, mignon.ne
+schwarz = noir.e
+braun = brun.e
+blond = blond.e
+lachen = rire
+# Lernwortschatz
+Mein Lehrer / Meine Lehrerin heisst … = Mon / Ma prof s'appelle…
+Sein / Ihr Name ist … = Son nom est…
+Seine / Ihre Haare sind … = Ses cheveux sont…
+Er / Sie unterrichtet Geschichte. = Elle enseigne l'histoire.
+Videos / Podcasts machen = faire des vidéos / podcasts
+der Austausch = l'échange
+geduldig = patient.e
+kreativ = créatif/-ve
+aktiv = actif/-ve
+streng = sévère
+fair = juste`,
+4: `# Das kenne ich schon
+das Klassenzimmer, die Klassenzimmer = la salle de classe
+der Tisch, die Tische = la table
+der Stuhl, die Stühle = la chaise
+der Schrank, die Schränke = l'armoire
+der Computer, die Computer = l'ordinateur
+das Regal, die Regale = l'étagère
+das Fenster, die Fenster = la fenêtre
+die Tür, die Türen = la porte
+die Tafel, die Tafeln = le tableau noir / blanc
+# Lernwortschatz
+links = à gauche
+rechts = à droite
+Das Regal ist links. = L'étagère est à gauche.
+vorne = devant
+hinten = derrière
+Die Tafel ist vorne. = Le tableau est devant.
+Die Tische sind in der Mitte. = Les tables sont au milieu.
+Das Sofa ist in der Ecke. = Le canapé est dans le coin.
+Die Poster sind an der Wand. = Les affiches sont au mur.`,
+5: `# Das kenne ich schon
+die Schule = l'école
+Wo ist …? = Où est… ?
+Vielen Dank! = Merci beaucoup !
+Bitte. = De rien.
+# Lernwortschatz
+das Lehrerzimmer = la salle des maîtres
+der Kunstraum = la salle d'arts visuels
+der Computerraum = la salle d'informatique
+der Musikraum = la salle de musique
+die Turnhalle = la salle de sport
+die Bibliothek = la bibliothèque
+die Toilette, die Toiletten = les toilettes
+Entschuldigung, wo ist die Toilette? = Excusez-moi, où sont les toilettes ?
+links neben dem Kunstraum = à gauche à côté de la salle de dessin
+rechts neben der Bibliothek = à droite à côté de la bibliothèque
+im Erdgeschoss = au rez-de-chaussée
+im ersten / zweiten / dritten Stock = au premier / 2e / 3e étage
+Der Computerraum ist im zweiten Stock. = La salle d'informatique est au deuxième étage.`,
+6: `# Das kenne ich schon
+basteln = bricoler
+backen = cuire au four
+fotografieren = photographier
+am + Tag (am Dienstag) = le + jour (le mardi)
+um + Uhrzeit (um drei Uhr) = à + heure (à trois heures)
+mögen = aimer
+Das mag ich nicht. = Je n'aime pas ça.
+Ich finde … interessant. = Je trouve … intéressant.e.
+Das ist langweilig. = C'est ennuyant.e.
+# Lernwortschatz
+Theater spielen = faire du théâtre
+Ideen sammeln = rassembler des idées
+ein Lied üben = répéter une chanson
+Wo ist der Kurs? = Où est-ce que le cours a lieu ?
+Wann ist das? = Quand est-ce que ça a lieu ?
+Was machst du? = Qu'est-ce que tu fais ?
+mit|machen (ich mache mit, du machst mit, er / sie macht mit) = participer
+Machst du mit? Hast du Lust? = Tu participes ? As-tu envie ?
+Das macht (keinen) Spass. = C'est (Ce n'est pas) amusant.
+Ich weiss (noch) nicht. = Je ne sais pas (encore).
+Ja, vielleicht. = Oui, peut-être.`,
+7: `# Das kenne ich schon
+heute = aujourd'hui
+am Morgen = le matin
+am Mittag = à midi
+am Nachmittag = l'après-midi
+am Abend = le soir
+# Lernwortschatz
+Wie ist das Wetter? = Quel temps fait-il ?
+Es regnet. = Il pleut.
+Es schneit. = Il neige.
+Es ist warm. = Il fait chaud.
+Es ist kalt. = Il fait froid.
+Es ist schön. = Il fait beau.
+Die Sonne scheint. = Le soleil brille. / Il y a du soleil.
+Es ist windig. = C'est venteux. / Il y a du vent.
+morgen = demain
+die Mütze = le bonnet
+der Schal = l'écharpe
+die Jacke = la veste
+der Pullover = le pull-over
+das T-Shirt = le t-shirt
+die Jeans = les jeans
+die Shorts = le short
+das Kleid = la robe
+der Rock = la jupe
+an|ziehen (ich ziehe an, du ziehst an, er / sie zieht an) = mettre (un vêtement)
+Was ziehst du an? = Que mets-tu ?
+Ich ziehe eine Jeans, ein T-Shirt und einen Pullover an. = Je mets des jeans, un t-shirt et un pull-over.`,
+8: `# Das kenne ich schon
+Musik hören = écouter de la musique
+Freunde treffen = rencontrer des amis
+Skateboard fahren = faire du skate
+Ich lese (nicht) gern. = J'aime (Je n'aime pas) lire.
+kreativ = créatif/-ve
+# Lernwortschatz
+Was ist deine Lieblingsaktivität? = Quelle est ton activité préférée ?
+Was machst du am liebsten? = Qu'est-ce que tu aimes le plus faire ?
+Eishockey spielen = jouer au hockey
+chatten = chatter
+Bist du lieber aktiv oder faul? = Es-tu plutôt actif/-tive ou relax.e ?
+faul = paresseux/-seuse / relax.e
+allein = seul.e
+mit anderen zusammen = avec d'autres personnes
+drinnen = dedans
+draussen = dehors
+Ich mache gern Sport, aber ich mache noch lieber Musik. = J'aime faire du sport, mais je préfère faire de la musique.`,
+9: `# Das kenne ich schon
+ein Instrument spielen = jouer d'un instrument
+eine Sprache sprechen = parler une langue
+Fahrrad fahren = faire du vélo
+schwimmen = nager
+klettern = faire de l'escalade
+üben = (s')exercer, répéter
+Das ist (nicht) schwer. = C'est (Ce n'est pas) difficile.
+# Lernwortschatz
+Was kannst du gut? = Que sais-tu bien faire ?
+Ich kann gut … = Je sais bien…
+können (ich kann, du kannst, er / sie kann) = savoir / pouvoir
+lernen = apprendre
+der Trick, die Tricks = le truc, l'astuce, la figure
+auf den Händen gehen = marcher sur les mains
+Comics zeichnen = dessiner des bandes dessinées
+balancieren = tenir en équilibre
+jonglieren = jongler
+Judo trainieren = s'entraîner au judo
+Akrobatik üben = pratiquer l'acrobatie
+eine Geschichte schreiben / erzählen = écrire / raconter une histoire`,
+10: `# Das kenne ich schon
+Weihnachten = Noël
+Ostern = Pâques
+am liebsten = le préféré / de préférence
+singen = chanter
+# Lernwortschatz
+Wo machst du Ferien? = Où passes-tu tes vacances ?
+Ich mache Ferien am Meer. = Je passe mes vacances à la mer.
+am See = au bord du lac
+in den Bergen = à la montagne
+in Italien / in der Schweiz / in Wien = en Italie / en Suisse / à Vienne
+im Feriencamp = en colonie de vacances
+zu Hause = à la maison
+bei Oma und Opa = chez grand-maman et grand-papa
+hier = ici, là
+Was möchtest du machen? = Qu'est-ce que tu aimerais faire ?
+Ich möchte wandern. = J'aimerais faire de la randonnée.
+surfen = surfer
+fischen = pêcher
+tauchen = faire de la plongée`,
+11: `# Das kenne ich schon
+Ich bin in Berlin. = Je suis à Berlin.
+Das Wetter ist schön. = Il fait beau (temps).
+Es ist warm / kalt. = Il fait chaud / froid.
+Es ist windig. = C'est venteux. / Il y a du vent.
+Wir essen … / Wir trinken … = Nous mangeons… / Nous buvons…
+Wir können reiten. = Nous pouvons faire du cheval.
+Das macht (keinen) Spass. = C'est (ce n'est pas) amusant.
+# Lernwortschatz
+die Nachricht, die Nachrichten = le message
+die Postkarte = la carte postale
+Liebe Oma, / Lieber Opa, = Chère grand-maman, / Cher grand-papa,
+Wir sind im Hotel. = Nous sommes à l'hôtel.
+Wir fahren mit der U-Bahn. = Nous nous déplaçons en métro.
+jeden Tag = chaque jour
+ein Museum / eine Stadt besuchen = visiter un musée / une ville
+shoppen = faire du shopping
+baden = (se) baigner
+das Schwimmbad = la piscine
+Viele Grüsse = Meilleures salutations
+Bis bald = À bientôt`
+};
+const LEXIQUE_DE_8P = "das Abc = alphabet\nab|decken = recouvrir\nder Abend = soir, soirée\ndas Abendessen = souper\ndas Abenteuer = aventure\naber = mais\nsich ab|wechseln = se relayer\nabwechselnd = à tour de rôle\nAch so! = Ah bon!\nachten auf = faire attention à\ndie Action = action, animation\ndie Adresse = adresse\ndie Affenhitze = chaleur insupportable\nähnlich = semblable\nder Akrobat = acrobate (m)\ndie Akrobatin = acrobate (f)\ndie Akrobatik = l'acrobatie\naktiv = actif\ndie Aktivität = activité\nalle = tous, toutes\nallein = seul\nalles = tout\nAlles Gute zum Geburtstag! = Joyeux anniversaire!\nAlles Gute! = Meilleurs vœux!\ndas Alphabet = alphabet\nals = comme, que\nalso = alors\nalt = âgé, vieux\nam = le (+ date, jour, horaire)\nam besten = le plus, le mieux\nam ersten = le premier, deux...\nam interessantesten = le plus intéressant\nam liebsten machen = aimer le plus faire\nan = à, au, pour le/la, sur\nandere = d’autres\nanderer = autre\nanders = différent, différemment\nan|fangen (er fängt an) = commencer\ndas Angebot = offre\ndie Angst = peur\nan|kreuzen = cocher\ndie Anrede = titre, formule d’appel\nan|rufen = appeler (au téléphone)\nan|sehen (er sieht an) = regarder\ndie Antwort = réponse\nantworten = répondre\ndie Anzeige = annonce\nan|ziehen = mettre (un vêtement)\nder Apfel = pomme\nder Apfelkuchen = tarte aux pommes\nder Apfelsaft = jus de pomme\ndie Apfelschorle = jus de pomme dilué\ndie App = appli, application\nder Appetit = appétit\nder April = avril\narbeiten = travailler\ndie Armbanduhr = montre\nder Artikel = article\nder Artist = artiste (de cirque) (m)\ndie Artistin = artiste (de cirque) (f)\ndas Asthma = asthme\nauch = aussi, également\nauf = à, au, dans, en, sur\nAuf Wiedersehen! = Au revoir!\nauf|fallen (es fällt auf) = frapper\ndie Aufgabe = activité, tâche\nauf|hängen = accrocher\nauf|hören = arrêter\nauf|kleben = coller\nauf|räumen = ranger\naufregend = passionnant, captivant\nauf|schreiben = écrire, noter\nauf|stehen = se lever\nder Auftritt = représentation, concert\ndas Auge = œil\nder Augenblick = instant\nder August = août\naus = de\naus (sein) = (être) fini, terminé\nder Ausdruck = expression\nausgerechnet = juste(ment)\naus|probieren = essayer\ndie Aussage = déclaration\naus|schlafen (er schläft aus) = faire la grasse matinée\naus|schneiden = découper\ndas Aussehen = aspect, allure\naus|sehen (er sieht ... aus) = avoir l'air.\ndie Aussprache = prononciation\ndie Ausstellung = exposition\nder Austausch = échange\nsich aus|tauschen = échanger des idées\ndas Auto = voiture\nAutsch! = Aïe!\nbacken = faire un/des gâteau/x\nder Bäcker = boulanger, boulangerie\nbaden = (se) baigner\nbalancieren = se tenir en équilibre\nbald = bientôt\ndie Banane = banane\ndie Band = groupe de musique\nder Bär = ours\nder Basketballkorb = panier de basket\nder Bass = basse\nbasteln = bricoler\nder Bauchtanz = danse du ventre\nder Baum = arbre\nder Beamer = projecteur\nsich beeilen = se dépêcher\ndas Beet = carré, plate-bande\nbegeistert = enthousiaste\nder Beginn = début, commencement\nbeginnen = commencer\nbei = chez, près de\nbeide = les deux\ndas Bein = jambe\ndas Beispiel = exemple\nbekommen = recevoir, obtenir\nbeobachten = observer\ndie Berge = montagne(s)\nberühmt = célèbre\nbeschreiben = décrire\ndie Beschreibung = description\nbesichtigen = visiter\nbesondere = spécial\nbesser = mieux, meilleur\nbeste = le/la meilleur-e\nbesuchen = visiter\nbetont = accentué\ndie Betonung = accentuation\ndas Bett = lit\ndie Bibliothek = bibliothèque\ndie Biene = abeille\ndas Bild = image, tableau\nbilden = former\nbillig = bon marché\nBio (= Biologie) = bio (= biologie)\ndie Biologie = biologie\nbis hin zu = jusqu'à\nein bisschen = un peu (de)\nbitte = s’il vous/te plaît, je vous/t'en prie, de rien\nbitten (zu) = prier (de)\ndas Blatt = feuille\nblau = bleu\nbleiben = rester\nder Bleistift = crayon gris\nblond = blond\ndas BMX = bicross\nbohren = percer\ndas Bouldern = bloc\nbraten (er brät) = faire cuire, rôtir\ndie Bratwurst = saucisse rôtie\nbrauchen = avoir besoin de\nbraun = marron, brun\nbreit = large\ndie Brille = lunettes\nder Brokkoli = brocoli\ndas Brot = pain\ndas Brötchen = petit pain\nder Bruder = frère\nder Bubble Soccer = football bulle\ndas Buch = livre\nder Buchstabe = lettre (de l'alphabet)\nbunt = de toutes les couleurs\ndie Burg = château fort\nder Bus = bus\ndie Butter = beurre\ndas Chaos = chaos, désordre\nder Charakter = caractère\ndie Charaktereigenschaft = trait de caractère\nchatten = chatter\ndie Choreografie = chorégraphie\nder Clown = clown\ndie Cola = coca\ndie Collage = collage\nder Comic = bande dessinée, B. D.\nder Computer = ordinateur\ndie Computergruppe = groupe ordinateurs\nder Computerraum = local d'informatique\ncool = cool\ndabei haben = avoir, apporter\ndabei sein = accompagner, participer\ndafür = pour cela\ndie Dampflokomotive = locomotive à vapeur\ndanach = après\ndanke = merci\ndann = après, ensuite, alors\ndauern = durer\ndazu = à ce sujet, pour accompagner\ndazu kommen = se joindre à gan.\ndein = ton, ta\ndenken = penser\ndenn = donc\nderselbe = le/la même\ndeshalb = c'est pourquoi\nDeutsch = allemand (langue)\nDeutschland = Allemagne\nder Dezember = décembre\nder Dialog = dialogue\ndich (cf. du) = te,toi\nder Dienstag = mardi\ndies = ceci\ndieser = ce, cette\ndigital = numérique\ndas Ding = chose\nder Dino (= Dinosaurier) = dinosaure\ndir (cf. du) = te, toi, à toi\nder Direktor = directeur\ndie Direktorin = directrice\ndoch = si, donc\nder Donnerstag = jeudi\ndoof = bête, stupide\ndort = là\ndraussen = dehors\ndreimal = trois fois\ndrinnen = dedans\ndritthöchste = le/la troisième plus haut-e\ndu = tu, toi\ndurch = à travers\ndurcheinander = en désordre, pêle-mêle\ndie Durchsage = communiqué\ndurch|streichen = tracer, biffer\ndürfen (er darf) = pouvoir\nnicht dürfen (er darf nicht) = ne pas devoir, ne pas pouvoir\nder Durst = soif\necht = vrai(ment)\ndie Ecke = coin\negal wo = peu importe oû\neher = plutôt\neigene = propre\nder Eimer = seau\nein = un, une\neinfach = facile, simplement, vraiment\neinige = quelques\nein|kaufen = faire les courses\nein|laden (er lädt ein) = inviter\neinmal = une fois\nder Einwohner = habitant\ndie Einwohnerin = habitante\ndas Eishockey = hockey sur glace\nder Elefant = éléphant\nelfjährig = âgé de onze ans\ndie Eltern = parents\ndie E-Mail = courriel\ndie Emotion = émotion\ndas Ende = fin\nendlich = enfin\nEnglisch = anglais (langue)\nentdecken = découvrir\nEntschuldigung. = Excuse(z)-moi., Pardon.\nentstehen = naître, se former\ner = il, lui\ndas Erdgeschoss = rez-de-chaussée\nerfahren (er erfährt) = apprendre\nergänzen = ajouter, compléter\ndas Ergebnis = résultat\nerkältet = enrhumé\nerkennen = reconnaître\nerklären = expliquer\nernten = récolter\nerreichen = arriver à\nerschrecken (er erschrickt) = être effrayé, sursauter\nersetzen = remplacer\nerste = le/la premier-iere\nerzählen = raconter\nes = il/elle, cela\nes ist = ilest (+ heure), il fait (+ météo)\nessen = manger\ndas Essen = repas\ndie Ethik = éthique\netwas = quelque chose, un peu de\neuch (cf. ihr) = vous\neuer = votre\nder Euro = euro\nexperimentieren = expérimenter\ndas Fach = branche, matière\ndie Fähigkeit = capacité\nfahren (er fährt) = aller (en voiture, à skis...)\ndas Fahrrad = vélo\nFahrrad fahren (er fährt Fahrrad) = faire du vélo\nfair = juste, correct\nfallen (er fällt) = tomber\nfalsch = faux\ndie Familie = famille\ndie Fantasie = imagination\nfantastisch = formidable, fantastique\ndie Farbe = couleur, peinture\nder Farbstift = crayon de couleur\nfast = presque\ndie Fastnacht = carnaval\nfaul = paresseux/relax\nder Februar = février\ndas Federmäppchen = étui\nfehlen = manquer\nder Fehler = faute, erreur\nfeiern = fêter\nder Feiertag = jour férié\ndas Feld = case\ndas Fenster = fenêtre\ndie Ferien = vacances\ndas Feriencamp = colonie de vacances\ndas Fernsehen = télévision, télé\nfernsehen (er sieht fern) = regarder la télé\nder Fernsehturm = tour de télévision\ndas Fest = fête\nfeststellen (er stellt fest) = identifier, constater\ndas Fieber = fièvre\nder Film = film\ndie Filmaufnahmen = tournage\nfilmen = filmer\nder Filmstar = vedette de cinéma\nfinden = trouver\nder Fisch = poisson\nfischen = pêcher (à la ligne)\nfit (in = en forme, très bon (en, à)\ndas Fleisch = viande\nfliegen = voler (avion)\nfliessen = couler\nder Fluss = fleuve\nder Flyer = dépliant\ndie Form = forme\nfotografieren = prendre des photos\ndie Frage = question\nfragen = demander\ndie Fragerei = interrogatoire\nder Franken = franc (suisse)\nFrankreich = France\nFranzösisch = français (langue)\nFrau... = Madame...\nfrech = insolent\nfrei = libre\nfrei haben = être libre, ne pas avoir cours\ndas Freibad = piscine en plain air\nder Freitag = vendredi\ndie Freizeit = loisirs\nsich freuen = se réjouir\nder Freund = ami\ndie Freundin = amie\nfreundlich = amical\ndas Frisbee = frisbee\nfroh = content\ndie Früchte = fruits\nder Frühling = printemps\ndas Frühstück = petit déjeuner\nfrühstücken = prendre son petit déjeuner\ndas Frühstücksbuffet = buffet de petit- dejeuner\nder Füller = stylo-plume\nfunktionieren = fonctionner\nfür = pour\nfurchtbar = terrible, horrible\nder Fussball = foot, ballon de foot\nFussball spielen = jouer au foot\nder Fussballplatz = terrain de foot\nder Fussballverein = club de foot\nganz = assez, tout à fait\nganze = tout le/toute la\ngar nicht = pas du tout\nder Garten = jardin\ndas Gebäude = bâtiment\ngeben = donner\nder Geburtstag = anniversaire\nIch habe Geburtstag. = J'ai mon anniversaire.\nder Gedanke = pensée\ndas Gedicht = poème\ngeduldig = patient\ngefallen (es gefällt) = plaire\ndie Geheimschrift = écriture secrète\ngehen = aller, fonctionner\ngehören = appartenir à\ngelb = jaune\ndas Geld = argent\ndas Gemüse = légumes\ngenau = précisément, exactement\ngenial = génial\ndie Geografie = géographie\ngerade (etwas tun) = être en train de...\ndas Gerät = outil, dispositif\ngern = volontiers\netwas gern machen = aimer faire qqch.\ndas Geschäft = magasin\ndas Geschenk = cadeau\ndie Geschichte = histoire\ndie Geschwister (Pl) = frères et sœurs\ndas Gesicht = visage, mine\ndas Gespräch = conversation\ngesund = sain\nes gibt = il y a,cest\ngiessen = arroser\nder Gips = plâtre\ndie Giraffe = girafe\ndie Gitarre = guitare\ngleich = tout de suite, pareil\ngleich hier = juste ici\ndas Glück = chance\nglücklich = heureux\nder Glückwunsch = félicitation, voeu\ndas Gold = or\ngrillen = faire un barbecue, faire griller...\ngross = grand\ngrösste = le/la plus grand-e\ngrün = vert\ndas Grün = verdure\ndie Gruppe = groupe\ngut = bien, bon\nGuten Abend! = Bonsoir!\nGuten Morgen! = Bonjour!\nGuten Tag! = Bonjour!\ndas Haar = cheveu(x)\nhaben = avoir\nder Hafen = port\nhalb = demi\ndie Halle = salle\nHallo! = Salut!, Allô!\ndie Hand = main\nauf den Händen gehen = marcher sur les mains\nhappy = content\nIch hätte gern ... = Je voudrais...\ndie Hauptstadt = capitale\ndas Haus = maison\ndie Hausaufgabe = devoir à la maison\ndie Hausnummer = numéro\ndas Haustier = animal domestique\ndas Heft = cahier\nheiss = très chaud, bouillant\nheissen = s'appeler, se dire\nhelfen (er hilft) = aider\ndas Hemd = chemise\nher damit = donne-moi ça\nheraus|finden = chercher, identifier\nder Herbst = automne\nHerr ... = Monsieur...\nherum|laufen (er läuft herum) = circuler\nherzlich = cordialement\nHerzliche Grüsse = Amicalement\nHerzlichen Dank! = Merci beaucoup!\nHerzlichen Glückwunsch! = Meilleurs vœux !\nheute = aujourd'hui\nheute Abend = ce soir\nHi. = Salut.\nhier = ici, voilà\nHilfe! = Au secours!, À l'aide!\nder Himmel = ciel\nhin|fahren (er fährt hin) = y aller\nhinten = au fond\nhinter = derriere\ndie Hitze = chaleur, canicule\ndas Hobby = hobby, passe-temps\nhoch = haut\ndas Hochhaus = building, tour\nhöchste = le/la plus haut-e\nhoffentlich = j'espère que...\nHoi! = Salut!\nhören = entendre, écouter\ndas Hotel = hôtel\nder Hund = chien\nder Hunger = faim\nich = je, moi\ndie Idee = idée\nihr = vous\nihr = son, sa, ses\nIhr = votre, vos (de politesse)\nimmer = toujours\nimmer wieder = sans cesse\nin = en, dans, par, à\ndie Info = info\ndie Information = information\ndie Inlineskates (Pl) = roller\ndas Instrument = instrument\ninteressant = intéressant\nsich interessieren (für) = s'intéresser (à)\ndas Internet = internet\ndas Interview = interview\ndie Intonation = intonation\nirgendwas = quelque chose\nist = égale (en mathématiques)\nItalienisch = italien (langue)\nja = oui\ndie Jacke = veste\ndas Jahr = an, année\nder Januar = janvier\nJapan = Japon\ndie Jeans = jean\njeden Tag = chaque jour\njeder = chacun-e, chaque\njetzt = maintenant\njoggen = faire du jogging\nder Joghurt = yogourt\njonglieren = jongler\ndas Judo = judo\nder / die Jugendliche = adolescent-e\nder Juli = juillet\njung = jeune\nder Junge = garçon\nder Juni = juin\njunior = junior\nder Kaiserschmarrn = sorte de crêpe\nder Kakao = cacao\nkalt = froid\nMir ist kalt. = J'ai froid.\nder Kandidat = candidat\ndie Kandidatin = candidate\ndas Känguru = kangourou\ndas Kaninchen = lapin\nder Kanton = canton\nkaputt gehen = se casser\nder Karneval = carnaval\ndie Karotte = carotte\ndas Kärtchen = petit carton\ndie Karte = carte\ndie Kartoffel = pomme de terre\ndas Karussell = manège\nder Käse = fromage\ndas Käsebrot = tartine au fromage\ndas Kästchen = case\nder Kasten = tableau\ndie Katze = chat\nkaufen = acheter\nkein = pas de, aucun-e\nKeine Ahnung! = Aucune idée!\nkennen = connaître, faire (la) connaissance de\ndas Kilo = kilo\ndas Kinderzimmer = chambre d’enfant\ndas Kino = cinéma\ndie Kinokarte = billet, place de cinema\ndie Kirche = Église\nKlar! = Bien sûr!\ndie Klasse = classe\nklasse = super\nder Klassenkamerad = camarade de classe (m)\ndie Klassenkameradin = camarade de classe (f)\nder Klassenlehrer = professeur principal (m)\ndie Klassenlehrerin = professeur principal (f)\ndas Klassenzimmer = salle de classe\nklassisch = classique\nklatschen = applaudir\nKlavier spielen = jouer du piano\nder Kleber = colle\nder Klebestift = bâton de colle\nder Klecks = tache\ndas Kleid = robe\ndie Kleider = habits, vêtements\ndie Kleidung = habits, vêtements\ndas Kleidungsstück = vêtement\nklein = petit\nder Klettergarten = parcours accrobranche\nklettern = faire de l'escalade\nklingen = sonner\nkm (= Kilometer) = km\nkochen = faire bouillir/cuire, cuisiner\ndie Koch-Gruppe = groupe cuisine\nder Kochkurs = cours de cuisine\nkommen (aus) = venir (de)\nkompliziert = compliqué\nkönnen (er kann) = pouvoir, savoir (faire)\ndie Kontrolle = contrôle\nkontrollieren = contrôler\ndas Konzert = concert\nder Kopf = tête\nkorrigieren = corriger\nkosten = coûter\ndas Kostüm = costume\nkrank = malade\ndas Krankenhaus = hôpital\nkreativ = créatif\nder Kreis = cercle\nder Kuchen = gâteau\ndie Kuh = vache\ndie Kunst = arts plastiques\nder Kunstraum = espace d'arts visuels\nkunterbunt = pêle-mêle\nder Kürbis = citrouille\nder Kurs = cours\nkurz = court\nkurz vor = peu avant\nlachen = rire\nder Laden = magasin\ndie Lampe = lampe\ndas Land = pays\ndie Landkarte = carte géographique\nlang = long\nlange = longtemps\nlangweilig = ennuyeux\nder Laptop = portable\nlassen (er lässt) = laisser\nlaufen = courir\nlaut = à voix haute, fort, bruyant\nleben = vivre\nlebensgross = grandeur nature\nlecker = delicieux\nder Lehrer = maître, professeur (m)\ndie Lehrerin = maitresse, professeur (f)\ndas Lehrerzimmer = salle des professeurs\nleicht = facile, simple\nleider = malheureusement\nlernen = apprendre\nlesen (er liest) = lire\nletzte = le/la dernier-iere\ndie Leute = gens\nlieb = gentil, sage\nLiebe Grüsse ... = Bien le bonjour...\nlieben = aimer\nlieber = plutôt\nlieber haben = preferer\nlieber machen = préférer faire\nLieber/Liebe ... = Cher/Chere...\nLieblings- = préféré\nam liebsten ... (+ Verb) = aimer le plus, préférer. (+ verbe)\ndas Lied = chanson\nliegen = être situé\ndie Limonade = limonade\ndas Lineal = règle\nlinks (neben) = à gauche (de)\ndie Liste = liste\nLogisch. = Bien sûr.\nlos sein = se passer, bouger\nlösen = résoudre\nlos|gehen = commencer\ndas Lösungswort = mot-réponse\ndie Lücke = lacune\nlügen = mentir\nLust haben = avoir envie\nlustig = drôle, amusant\nmachen = faire, réaliser\ndas Mädchen = fille\nmagisch = magique\nder Mai = mai\ndas Mal = fois\nmalen = colorier, peindre\ndie Mama = maman, mere\nman = on\nmanchmal = parfois\ndie Mappe = chemise fourre\nmarkieren = marquer, surligner\nder Markt = marché\nder März = mars\nMathe = maths\ndie Mathematik = mathématiques\ndie Medien (Pl) = médias\ndas Meer = mer\ndas Meerschweinchen = cochon d’Inde\nmehr = plus (de)\nmehrere = plusieurs\nmein = mon, ma\nmeistens = le plus souvent\nder Mensch = homme, être humain\nmessen (er misst) = mesurer\nder Meter = mètre\nmich (cf. ich) = me, moi\ndie Milch = lait\nmindestens = au moins\ndas Mineralwasser = eau minerale\nminus = moins\ndie Minute = minute\nmir (cf. ich) = me, moi, à moi\nMist! = Zut!\nmit = avec, en\nmit|kommen = venir avec qqn.\nmit|machen = participer\nder Mitschüler = camarade de classe\ndie Mitschülerin = camarade de classe\nmit|singen = chanter aussi\nder Mittag = midi\ndas Mittagessen = diner\ndie Mitte = milieu\nmitten in = au milieu de\nder Mittwoch = mercredi\nmodern = moderne\ner möchte = il aimerait, voudrait\nmögen = aimer (bien), apprécier\nmöglich = possible\nder Moment = moment\nder Monat = mois\nder Montag = lundi\nMontagabend = lundi soir\nder Morgen = matin\nmorgen = demain\ndas Müesli = muesli\nder Mund = bouche\ndas Museum = musée\ndie Musik = musique\nder Musiker = musicien\ndie Musikerin = musicienne\ndas Musikinstrument = instrument de musique\nder Musiklehrer = professeur de musique (m)\ndie Musiklehrerin = professeur de musique (f)\nder Musikraum = salle de musique\nmüssen (er muss) = devoir\nmutig = courageux\ndie Mutter = mère\ndie Muttersprache = langue maternelle\ndie Mütze = bonnet\nnach = après, à\nnach Hause = à la maison\ndie Nachbarklasse = classe voisine\nnach|denken = réfléchir\nder Nachmittag = après-midi\nder Nachname = nom de famille\ndie Nachricht = information, texto\nnach|sprechen (er spricht nach) = répéter\nnächste = le/la prochain-e\nder Name = nom\ndie Nase = nez\nnass = mouillé\ndie Natur = nature\nnatürlich = bien sûr, naturellement\nneben = à côté de\nnehmen = prendre\nnein = non\nnennen = nommer, indiquer\nnerven = énerver, agacer\nnervös = nerveux\nnett = gentil, sympa\nneu = nouveau\nnicht = pas\nnicht mal = même pas\nnichts = rien\nnie = jamais\nnoch = encore\nnoch einmal = encore une fois\nnoch nicht = pas encore\ndas Nomen = nom\nder Norden = nord\nnormal = normal\ndie Note = note\nder Notfall = cas d'urgence\nnotieren = noter\ndie Notiz = note\nder November = novembre\ndie Nudeln = nouilles, pâtes\ndie Nummer = numéro\nnummerieren = numéroter\nnun = maintenant\nnur = seulement\noder = ou\noder? = n'est-ce pas\noffen = ouvert\ndie Öffnungszeiten = heures d'ouverture\noft = souvent\ndas Ohr = oreille\nder Oktober = octobre\ndas Oktoberfest = fête de la bière (à Munich)\ndie Oma = grand maman\nder Onkel = oncle\nonline = en ligne\nder Opa = grand papa\nder Orangensaft = jus d'orange\nordnen = classer, mettre dans l’ordre\norganisieren = organiser\nder Ort = lieu\nOstern = Pâques\nÖsterreich = Autriche\ndas Paar = paire, couple\ndie Pantomime = pantomime\nder Papa = papa\ndas Papier = popier\nder Papierkorb = corbeille à papier\ndie Pappe = carton\ndas Parlament = parlement\nder Partner = partenaire (m)\ndie Partnerin = partenaire (f)\ndie Party = party, fête, soirée\nPass auf! = Attention!\npassen (zu) = correspondre (avec)\npassend = qui va avec, qui convient\npassieren = se passer\ndie Pause = pause, récréation\nper = par\nperfekt = parfait\ndie Person = personne\nder Pfeil = flèche\ndas Pferd = cheval\ndie Pflanze = plante\npflanzen = planter\ndas Plakat = affiche, poster\nder Plan = plan\nPlatsch! = Plouf!\nplanen = planifier\nder Platz = place\nder Plural = pluriel\nplus = plus\nder Podcast = podcast\ndas Pony = poney\nder Ponyhof = ferme de poneys\nder Popsong = chanson pop\ndas Porträt = portrait\ndas Poster = poster\ndie Postkarte = carte postale\npräsentieren = présenter\nder Preis = prix\nprima = super, très bien\ndie Probe = répétition\nproben = répéter\nprobieren = goûter\ndas Problem = problème\nder Profi = pro\ndas Projekt = projet\ndie Projektgruppe = groupe de projet\ndas Publikum = public\nder Pullover = pull-over\nder Punkt = point\npünktlich = ponctuel\nputzen = nettoyer\nZähne putzen = se brosser les dents\ndas Puzzle = puzzle\ndas Quadrat = carré\ndas Quartett = quatuor\nQuatsch! = N'importe quoi!\ndas Rad = vélo\nder Radiergummi = gomme\ndie Rakete = fusée\nraten = deviner\ndas Rätsel = devinette\nder Raum = pièce, salle, espace, local\ndas Raumschiff = navette spatiale\nraus|hängen = pendre dehors\nreagieren (auf) = réagir (à)\nrecherchieren = faire des recherches\nrechnen = calculer\nrechts (neben) = à droite (de)\ndie Redensart = dicton, expression\ndas Regal = étagère\ndas Regenwetter = temps pluvieux\nregnen = pleuvoir\nreichen = suffire\ndie Reihe = série, ligne\ndie Reihenfolge = ordre\nreihum = à tour de rôle\nder Reim = rime\nrein|hören = écouter un extrait de qqch.\nrein|kommen = entrer\ndie Reise = voyage\nreiten = faire du cheval\ndie Religion = religion\nreparieren = réparer\ndas Rezept = recette\nder Rhythmus = rythme\nrichtig = juste, correct, vraiment\ndie Richtung = direction\nder Rock = jupe\nder Rock (Musik) = rock\nrocken = mettre en mouvement\nrodeln = faire de la luge\ndie Rolle = rôle\nder Roller = trottinette\ndie Romandie = Suisse romande\nrosa = rose\nrot = rouge\nder Rucksack = sac à dos\nrückwärts = en arrière\nrufen = appeler, crier\ndie Ruhe = calme, silence\nrund = rond\nrund um = autour de\ndie Sache = chose\nder Saft = jus\nsagen = dire\nder Salat = salade\nSalü! = Salut!\ndas Salz = sel\nsalzig = salé\ndie Salzwelt = monde du sel\nsammeln = rassembler, recueillir\nder Samstag = samedi\nder Sand = sable\nder Sänger = chanteur\ndie Sängerin = chanteuse\nder Satz = phrase\nder Satzanfang = début de phrase\nsauber machen = nettoyer\nsauer = acide\ndas Sauwetter = temps de chien\ndas Saxofon = saxophone\nschade = dommage\nschaffen = réussir, arriver à\nder Schal = écharpe\nscharf = piquant, épicé\nscheinen = briller\ndie Schere = ciseaux\ndie Schildkröte = tortue\nder Schinken = jambon\nschlafen (er schläft) = dormir\ndas Schlagzeug = batterie\nschlecht = mauvais, mal\nMir ist schlecht. = J'ai mal au cœur.\nschlecken = lécher\nder Schlitten = luge\ndas Schloss = château\nschmecken = être (bon ou mauvais) au goût, goûter (à qqch.)\ndie Schnecke = escargot\nschneiden = couper\nschneien = neiger\nschnell = rapide, vite\ndas Schnitzel = escalope\ndie Schokolade = chocolat\nder Schokoriegel = barre de chocolat\nschon = déjà\nschön = beau, joli\nder Schrank = armoire\nschreiben = écrire\nschreien = crier\nschüchtern = timide\ndie Schule = école\nder Schüler = élève (m)\nschwarz = noir\ndas Schwein = cochon\ndie Schweiz = Suisse\nschwer = difficile\ndie Schwester = sœur\ndas Schwimmbad = piscine\nschwimmen = nager\nder See = lac\nsehen (er sieht) = voir, regarder\ndie Sehenswürdigkeit = attraction\nsehr = très\ndas Seil = corde\nsein (er ist) = être\nsein = son, sa, ses\ndie Seite = côté, page\nselber = moi-même, toi-même, etc.\nselten = rarement\nder September = septembre\nshoppen = faire du shopping\ndie Shorts = short\ndie Show = show, spectacle\nsich = se, soi\nsie = elle, ils/elles\nSie = vous (de politesse)\ndas Signal = signal\nsingen = chonter\nder Singular = singulier\ndas Skateboard = skate(board)\nskaten = faire du roller\nder Skatepark = skatepark\nSki fahren = faire du ski\ndas Smiley = smiley\ndas Snowboard = snowboard\nso = si,tellement\nso la la = comme ci comme ça\nsosehr = tellement\nso viel(e) = tant de\ndas Sofa = canapé\nsofort = tout de suite\nsogar = même\nder Sohn = fils\nsolche = de tels, telles\nder Sommer = été\ndie Sommerferien = vacances d'été\nder Song = chanson, tube\ndie Sonne = soleil\nsonnenklar = clair comme de l’eau de roche\nsonnig = ensoleillé\nder Sonntag = dimanche\nsonst = d’habitude, sinon\nsortieren = trier\ndie Spaghetti = spaghettis\ndie Spalte = colonne\nSpanisch = espagnol (langue)\nspannend = passionnant, captivant\nder Spass = plaisir, divertissement\nSpass machen = être amusant\nspäter = plus tard\nspazieren (gehen) = (aller) se promener\ndie Speise = nourriture, plat\ndas Spiel = jeu\nspielen = jouer\nder Spieler = joueur\ndie Spielerin = joueuse\ndie Spielfigur = pion\nspinnen = délirer, raconter des bêtises\nspitze = super\nder Spitzer = taille-crayon\nder Sport = sport\ndie Sportart = discipline sportive\nder Sportlehrer = professeur de sport (m)\ndie Sportlehrerin = professeur de sport (f)\nder Sportunterricht = cours de sport\nsportlich = sportif\ndie Sprache = langue\nder Sprachkurs = cours de langue\ndie Sprachnachricht = message vocal\ndie Sprechblase = bulle\nsprechen (er spricht (über)) = parler (de)\ndie Stadt = ville\nder Start = depart\nstattfinden = avoir lieu\nstecken = mettre, enfoncer\nstehen = figurer, être\nder Stern = étoile\ndie Stimme = voix\nstimmen = être juste\nder Stock = étage\nstoppen = s'arrêter\nder Strand = plage\ndie Strasse = rue\nder Streetdance = danse de rue\nstreng = sévère\nder Stress = stress\ndas Stück = pièce\ndie Stunde = heure\nder Stundenplan = emploi du temps\nsuchen = chercher\nder Supermarkt = supermarché\nder Superstar = superstar\ndie Suppe = soupe, potage\nsurfen = faire de la planche à voile, surfer\nsüss = sucré, mignon\ndas Symbol = symbole\nsympathisch = sympathique\ndie Szene = scène\ndie Tafel = tableau (dans la classe)\nder Tag = jour, journée\nam Tag = par jour\ndas Tagebuch = journal intime\ntäglich = chaque jour, tous les jours\ndie Tante = tante\ntanzen = danser\ntauchen = faire de la plongée\ntauschen = échanger, changer\ndie Täuschung = illusion\ndie Technik = technique\nder Tee = thé\nder Teil = partie\ntelefonieren = téléphoner\ndie Telefonnummer = numéro de téléphone\ndas Tennis = tennis\nder Termin = date\nder Test = test\nteuer = cher\nder Text = texte\ndas Theater = théâtre\ndas Thema = thème, sujet\ndas Tier = animal\nder Tipp = conseil\nder Tisch = table\ndie Toilette = toilettes, WC\ntoll = super, génial\ndie Tomate = tomate\ntotal = totalement, complètement\ntouren = être en tournée\ntrainieren = s'entraîner\ndie Traube = raisin\nder Traum = rêve\ntraurig = triste\ntreffen (er trifft) = rencontrer, toucher\nder Trick = truc\ntrinken = boire\ntrommeln = jouer du tambour\ntrotzdem = quand même\nTschau! = Ciao!\nTschüs! = Salut!, Au revoir!\ndas T-Shirt = t-shirt\ndie Tür = porte\nder Turm = tour\ndie Turnhalle = salle de sport, de gymnastique\ndas Turnier = tournoi\nTut mir leid! = Je regrette!, Désolé!\ntypisch = typique\ndie U-Bahn = métro\nüben = travailler, s'entraîner\nüber = de, sur\nüberlegen = reflechir\ndie Überraschung = surprise\ndie Überschrift = titre\nübrig bleiben/sein = rester\ndie Übung = exercice\ndie Uhr = heure, horloge, montre\num = à (+ heure)\nund = et\nunser = notre\nunten = en bas\nsich unterhalten = discuter, s’entretenir\nder Unterricht = cours\nunterrichten = enseigner\nder Unterschied = difference\nder Urlaub = vacances\nvariieren = varier, changer\nder Vater = père\ndas Velo = vélo, bicyclette\ndas Verb = verbe\nverbinden = raccorder, relier\nvergessen (er vergisst) = oublier\nvergleichen (mit) = comparer (à, avec)\ndas Verkehrsmittel = moyen de transport\nvermuten = supposer\nverrückt = fou\nverstehen = comprendre\nversuchen = essayer\nverteilen = disposer, répartir\ndie Verwandten = membres de la famille\nverwenden = utiliser, se servir de\ndas Video = vidéo\nviel = beaucoup (de)\nviel zu ... = beaucoup trop...\nVielen Dank! = Merci beaucoup!\nvielleicht = peut-être\ndas Viertel = quart\nViertel vor|nach = moins quart/et quart\nder Vogel = oiseau\ndie Vokabeln = vocabulaire\ndas Volksfest = fête populaire\nvoll = plein\nder Volleyball = volley(ball)\nvon = de\nvor = avant\nvorbei = fini, terminé\nder Vormittag = matinée\nder Vorname = prénom\nvorne = devont\nder Vorschlag = proposition\nvor|schlagen (er schlägt vor) = proposer\nvor|spielen = jouer (devant qqn.)\nvorstellen = présenter\nwachsen (er wächst) = pousser\nwählen = choisir\nWahnsinn! = C'est fou!\nwahr = vrai\nder Wald = forêt\ndie Wand = mur\nwandern = faire de la randonnée\nWann? = Quand\nwarm = chaud\nwarten (auf) = attendre\nWarum? = Pourquoi\nWas? = Quoi?, Que?, Combien\nwaschen (er wäscht) = laver\ndas Wasser = eau\nder Wechsel = changement\nwechseln = changer de\nweg sein = être parti, avoir disparu\nweg|fahren (er fährt weg) = partir\nwehen = souffler\nweich = doux\nWeihnachten = Noël\nweil = parce que\nweiss = blanc\nweiter|arbeiten = continuer de travailler\nweitere = d’autres\nweiter|gehen = continuer\nWelcher = Quel, Quelle\ndie Welt = monde\nWem? = À qui\nwenig = peu\nwenn = si, quand\nwer = (celui) qui\nWer? = Qui\ndas Wetter = temps (climat)\nder Wetterbericht = bulletin météo\ndie Wetterstation = station météorologique\ndas Whiteboard = tableau blanc interactif\nwie = comme\nWie alt …? = Quelâge...\nWie bitte? = Comment?, Pardon\nWie viel/e ...? = Combien de...\nwieder = de nouveau, à nouveau\nwiederholen = répéter\ndie Wiederholung = répétition\nWieso? = Pourquoi\nEs ist windig. = Il y a du vent.\ndie Windrichtung = direction du vent\nder Winter = hiver\nwir = nous\nder Wirbelsturm = cyclone\nwirklich = vraiment\nwissen (er weiss) = savoir\nder Witz = blague, histoire drôle\nWo? = Où\ndie Woche = semaine\ndas Wochenende = week-end\nWoher? = D'où\nwohnen = habiter\nder Wohnort = domicile\nder Wohnwagen = caravane\nwollen (er will) = vouloir\nWomit? = Avec quoi\nWoran? = Aquoi\ndas Wort = mot\nWorüber? = De quoi\nWow! = Oh!\nWürdest du ... machen? = Ferais-tu...\nwürfeln = jouer aux dés, jeter les des\ndie Wurst = charcuterie, saucisson, saucisse\ndas Würstchen = petite saucisse\ndie Zahl = nombre\nzählen = compter\nder Zahn = dent\nder Zahnarzt = dentiste (m)\ndie Zahnärztin = dentiste (f)\ndie Zahnpasta = dentifrice\nzaubern = faire de la magie\nzeichnen = dessiner\nzeigen (auf) = montrer\ndie Zeit = temps\ndie Zeitung = journal\nder Zettel = bout de papier\nziehen = tirer\ndas Ziel = arrivee, but, destination\ndas Zimmer = pièce, chambre\ndas Zirkuskind = enfant de cirque\nder Zoo = zoo\nzu = à, à propos de, chez, sur\nzu (sehr) = trop\nzu Hause = à la maison, chez soi\nzu viel/e = trop de\nzu zweit = à deux, à trois.\nzu = à, au\nzuerst = d'abord\nZugabe! = Bis!\nzu|hören = écouter\nZuhörer = auditeurs, public\nzu|machen = fermer\nder Zungenbrecher = virelangue\nzu|ordnen = associer, classer\nzusammen = ensemble\nzusammen|gehören = aller ensemble\nzwischen = entre\nzwölfjährig = âgé de douze ans\ndie Zytglogge = Tour de l’Horloge";
+const VOCAB_EN = VOCAB;
+let LANG = 'en'; try { LANG = localStorage.getItem('vocab-lang') === 'de' ? 'de' : 'en'; } catch (e) {}
+let ITEMS = [], LEX = {};
+function buildData() {
+  VOCAB = LANG === 'de' ? VOCAB_DE : VOCAB_EN;
+  ITEMS = []; LEX = {};
+  Object.keys(VOCAB).forEach(b => Object.keys(VOCAB[b]).forEach(u => parse(VOCAB[b][u], b, u, ITEMS)));
+  if (LANG === 'de') { LEX['7P'] = []; LEX['8P'] = []; parse(LEXIQUE_DE, '7P', 0, LEX['7P']); parse(LEXIQUE_DE_8P, '8P', 0, LEX['8P']); }
+  else { LEX = { '7P': [], '8P': [] }; parse(LEXIQUE_8P, '8P', 0, LEX['8P']); parse(LEXIQUE_7P_1 + String.fromCharCode(10) + LEXIQUE_7P_2, '7P', 0, LEX['7P']); }
+}
+buildData();
+const LT = () => LANG === 'de' ? { adj: 'allemand', Adj: 'Allemand' } : { adj: 'anglais', Adj: 'Anglais' };
 
 let mode = 'cards', cur = null, stars = 0, streak = 0, withPhrases = false, flipped = false, lexBook = '7P', cardFr = true, cardMode = 'fr';
 const sel = {};
-ITEMS.forEach(x => { sel[x.b + '-' + x.u] = true; });
+function initSel() { Object.keys(sel).forEach(k => delete sel[k]); ITEMS.forEach(x => { sel[x.b + '-' + x.u] = true; }); }
+initSel();
+const SKEY = () => LANG === 'de' ? 'vocab-state-de' : 'vocab-state';
 function save() {
-  try { localStorage.setItem('vocab-state', JSON.stringify({ sel: sel, stars: stars, withPhrases: withPhrases, cardMode: cardMode, quizKind: quizKind, mast: mast, missed: missed, best: best, ult: ult, stageMax: stageMax })); } catch (e) {}
+  try { localStorage.setItem(SKEY(), JSON.stringify({ sel: sel, stars: stars, withPhrases: withPhrases, cardMode: cardMode, quizKind: quizKind, mast: mast, missed: missed, best: best, ult: ult, stageMax: stageMax })); } catch (e) {}
 }
 function load() {
   try {
-    const s = JSON.parse(localStorage.getItem('vocab-state') || 'null');
+    const s = JSON.parse(localStorage.getItem(SKEY()) || 'null');
     if (s) { Object.assign(sel, s.sel || {}); stars = s.stars || 0; withPhrases = !!s.withPhrases; cardMode = s.cardMode || 'fr'; quizKind = s.quizKind === 'phr' ? 'phr' : 'mots'; Object.assign(mast, s.mast || {}); Object.assign(missed, s.missed || {}); best = s.best || 0; ult = !!s.ult; stageMax = s.stageMax || 0; }
   } catch (e) {}
 }
@@ -3679,6 +4267,21 @@ function applyTheme(t) {
   if ($('nav')) renderNav();
   renderSettings();
 }
+function applyHeader() {
+  const h = $('hsub'); if (h) h.textContent = LANG === 'de' ? 'DEUTSCH VOCAB ・ NIVEAU +1' : 'ENGLISH VOCAB ・ NIVEAU +1';
+  try { document.documentElement.lang = 'fr'; } catch (e) {}
+}
+function setLang(l) {
+  if (l === LANG) return;
+  save();
+  LANG = l;
+  try { localStorage.setItem('vocab-lang', l); } catch (e) {}
+  stars = 0; withPhrases = false; cardMode = 'fr'; quizKind = 'mots'; best = 0; ult = false; stageMax = 0; lexBook = '7P'; streak = 0;
+  Object.keys(mast).forEach(k => delete mast[k]); Object.keys(missed).forEach(k => delete missed[k]);
+  buildData(); initSel(); load();
+  voices = []; showAllVoices = false; voiceMenu = false; VOICE.name = ''; loadVoice(); loadVoices(); pickDefault();
+  applyHeader(); renderLevel(); renderNav(); renderFilters(); renderSettings(); next();
+}
 let settingsOpen = false;
 let voiceMenu = false;
 function renderSettings() {
@@ -3686,15 +4289,16 @@ function renderSettings() {
   try { if (!voices.length) loadVoices(); pickDefault(); } catch (e) {}
   const sfxl = v => v.lang.replace('_', '-').slice(-2).toUpperCase();
   const rows = voices.map((v, i) => `<button class='vrow ${v.name === VOICE.name ? 'on' : ''}' data-v='${i}'>${v.name} <small>${sfxl(v)}</small></button>`).join('') + `<button class='vrow vmore' data-v='all'>${showAllVoices ? '↩ Voix choisies' : '… Toutes les voix'}</button>`;
-  $('themes').innerHTML = `<div class='topbar'><div class='tgroup'>` + THEMES.map(x => `<span class='chip ${x.id === t ? 'on' : ''}' data-t='${x.id}' title='${x.n}'>${x.n.split(' ')[0]}</span>`).join('') +
+  $('themes').innerHTML = `<div class='langbar'><span class='chip ${LANG === 'en' ? 'on' : ''}' data-l='en'>🇬🇧 Anglais</span><span class='chip ${LANG === 'de' ? 'on' : ''}' data-l='de'>🇩🇪 Allemand</span></div><div class='topbar'><div class='tgroup'>` + THEMES.map(x => `<span class='chip ${x.id === t ? 'on' : ''}' data-t='${x.id}' title='${x.n}'>${x.n.split(' ')[0]}</span>`).join('') +
     `</div><span class='chip vb ${voiceMenu ? 'on' : ''}' id='vbtn' title='Voix et vitesse'>🔊</span></div>` +
     (voiceMenu ? `<div class='vpop'><div class='vlist'>${voices.length ? rows : `<div class='sub'>Voix automatique</div>`}</div></div>` : '');
   $('themes').querySelectorAll('.chip[data-t]').forEach(c => { c.onclick = () => applyTheme(c.dataset.t); });
+  $('themes').querySelectorAll('.chip[data-l]').forEach(c => { c.onclick = () => setLang(c.dataset.l); });
   $('vbtn').onclick = e => { e.stopPropagation(); voiceMenu = !voiceMenu; renderSettings(); };
   $('themes').querySelectorAll('[data-v]').forEach(bn => { bn.onclick = e => {
     e.stopPropagation();
     if (bn.dataset.v === 'all') { showAllVoices = !showAllVoices; loadVoices(); renderSettings(); return; }
-    VOICE.name = voices[+bn.dataset.v].name; saveVoice(); renderSettings(); speak('Hello! Can you understand me?');
+    VOICE.name = voices[+bn.dataset.v].name; saveVoice(); renderSettings(); speak(LANG === 'de' ? 'Hallo! Verstehst du mich?' : 'Hello! Can you understand me?');
   }; });
   }
 document.addEventListener('click', e => { if (voiceMenu && !e.target.closest('#themes')) { voiceMenu = false; renderSettings(); } });
@@ -3763,7 +4367,7 @@ function next(keep) {
   $('mascot').innerHTML = iconFor(m);
   flipped = false;
   if (mode === 'lexique') {
-    if (!keep) say('Cherche un mot, en anglais ou en français !');
+    if (!keep) say(`Cherche un mot, en ${LT().adj} ou en français !`);
     lexique();
     return;
   }
@@ -3790,7 +4394,7 @@ function next(keep) {
 // ===== JEUX : pendu, paires, mots mêlés =====
 let ws = null;
 const uniqWords = a => { const seen = {}; return a.filter(x => { const k = clean(x.en).toLowerCase(); if (seen[k]) return false; seen[k] = 1; return true; }); };
-const gamePool = () => uniqWords(pool().filter(x => !isPhrase(x.en)));
+const gamePool = () => uniqWords(pool().filter(x => !isPhrase(x.en) && (LANG !== 'de' || (gw(x).split(' ').length <= 3 && gw(x).length <= 22))));
 const backChip = `<div class='chips' style='justify-content:center'><span class='chip' id='gback'>← Les jeux</span></div>`;
 
 function jeux() {
@@ -3811,11 +4415,11 @@ function needWords(n) {
 function goBack() { $('gback').onclick = () => { say('À quoi on joue ?'); jeux(); }; }
 
 function pendu() {
-  const w = pick(gamePool().filter(x => fold(clean(x.en)).replace(/ /g, '').length >= 3));
-  const word = fold(clean(w.en)).toUpperCase().replace(/ +/g, ' ').trim();
+  const w = pick(gamePool().filter(x => { const L = foldG(gw(x)).replace(/ /g, '').length; return L >= 3 && (LANG !== 'de' || L <= 14); }));
+  const word = foldG(gw(w)).toUpperCase().replace(/ +/g, ' ').trim();
   const guessed = {};
   let lives = 7, over = false;
-  say('Devine le mot anglais !');
+  say(`Devine le mot ${LT().adj} !`);
   const draw = () => {
     const won = word.split('').every(c => c === ' ' || guessed[c]);
     const shown = word.split('').map(c => c === ' ' ? '&nbsp;&nbsp;' : (guessed[c] || over ? c : '_')).join(' ');
@@ -3847,7 +4451,7 @@ function paires() {
   const cardsArr = shuffle(ws6.map((x, i) => ({ id: i, t: clean(x.en), l: 'en', w: x })).concat(ws6.map((x, i) => ({ id: i, t: x.fr, l: 'fr', w: x }))));
   let open = [], matched = {}, lock = false, moves = 0;
   window.memState = { cardsArr: cardsArr, matched: matched };
-  say('Retrouve les paires : anglais et français !');
+  say(`Retrouve les paires : ${LT().adj} et français !`);
   const draw = () => {
     const done = Object.keys(matched).length === 6;
     $('main').innerHTML = backChip + `<div class='sub'>Essais : ${moves}</div><div class='mem'>` + cardsArr.map((c, i) => {
@@ -3882,7 +4486,7 @@ function paires() {
 
 function motsmeles() {
   const N = 10;
-  const cands = shuffle(gamePool().map(x => ({ x: x, s: fold(clean(x.en)).toUpperCase() })).filter(o => /^[A-Z]{3,9}$/.test(o.s)));
+  const cands = shuffle(gamePool().map(x => ({ x: x, s: foldG(gw(x)).toUpperCase() })).filter(o => /^[A-Z]{3,9}$/.test(o.s)));
   const grid = []; for (let r = 0; r < N; r++) grid.push(new Array(N).fill(''));
   const dirs = [[0, 1], [1, 0], [1, 1]];
   const placed = [];
@@ -3905,7 +4509,7 @@ function motsmeles() {
   const L = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
   for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) if (!grid[r][c]) grid[r][c] = L[Math.floor(Math.random() * 26)];
   ws = { grid: grid, placed: placed, start: -1, N: N };
-  say('Trouve les mots anglais cachés ! Touche la 1re lettre, puis la dernière.');
+  say(`Trouve les mots ${LT().adj}s cachés ! Touche la 1re lettre, puis la dernière.`);
   const draw = () => {
     const foundCells = {};
     placed.forEach(p => { if (p.found) p.cells.forEach(i => { foundCells[i] = 1; }); });
@@ -3954,7 +4558,7 @@ function cards() {
   const front = cardFr ? cur.fr : cur.en;
   const answer = cardFr ? cur.en : cur.fr;
   const listen = (back || !cardFr) ? `<button class='btn soft' id='b1'>🔊 Écouter</button>` : '';
-  const dirBtn = `<span class='chip on' id='dir'>${cardMode === 'fr' ? 'Français → anglais' : (cardMode === 'en' ? 'Anglais → français' : 'Mélangé')} 🔁</span>`;
+  const dirBtn = `<span class='chip on' id='dir'>${cardMode === 'fr' ? 'Français → ' + LT().adj : (cardMode === 'en' ? LT().Adj + ' → français' : 'Mélangé')} 🔁</span>`;
   $('main').innerHTML = `<div class='chips' style='justify-content:center'>${dirBtn}</div><div class='big'>${back ? answer : front}</div><div class='sub'>${back ? front : cur.cat + ' · ' + cur.b + ' · Unit ' + cur.u}</div>` + listen + (back
     ? `<button class='btn' id='b2'>Je le savais ✅</button><button class='btn alt' id='b3'>On le revoit 🔁</button>`
     : `<button class='btn' id='b2'>🔄 Retourner</button><button class='btn alt' id='b3'>Suivant ➜</button>`);
@@ -3969,28 +4573,29 @@ const VOICE = { name: '', rate: 0.75 };
 let voices = [], voiceOpen = false, showAllVoices = false;
 function loadVoices() {
   try {
-    voices = speechSynthesis.getVoices().filter(v => v.lang.toLowerCase().indexOf('en') === 0 && !NOVELTY.some(n => v.name.indexOf(n) === 0));
+    voices = speechSynthesis.getVoices().filter(v => v.lang.toLowerCase().indexOf(LANG) === 0 && !NOVELTY.some(n => v.name.indexOf(n) === 0));
     voices.sort((a, b) => (a.lang + a.name).localeCompare(b.lang + b.name));
-    const ORDER = ['Moira', 'Samantha', 'Karen', 'Tessa', 'Fiona', 'Rishi', 'Arthur', 'Martha', 'Aaron', 'Nicky', 'Google'];
+    const ORDER = LANG === 'de' ? ['Anna', 'Petra', 'Markus', 'Yannick', 'Helena', 'Viktor', 'Google'] : ['Moira', 'Samantha', 'Karen', 'Tessa', 'Fiona', 'Rishi', 'Arthur', 'Martha', 'Aaron', 'Nicky', 'Google'];
     const rank = v => { const i = ORDER.findIndex(n => v.name.indexOf(n) === 0); return i < 0 ? 99 : i; };
     const fav = voices.filter(v => rank(v) < 99).sort((a, b) => rank(a) - rank(b)).slice(0, 7);
     if (fav.length && !showAllVoices) voices = fav;
   } catch (e) { voices = []; }
 }
 function saveVoice() {
-  try { localStorage.setItem('vocab-voice3', JSON.stringify(VOICE)); } catch (e) {}
+  try { localStorage.setItem(LANG === 'de' ? 'vocab-voice-de' : 'vocab-voice3', JSON.stringify(VOICE)); } catch (e) {}
 }
 function loadVoice() {
   try {
-    const s = JSON.parse(localStorage.getItem('vocab-voice3') || 'null');
-    if (s) { VOICE.name = s.name || ''; }
+    const s = JSON.parse(localStorage.getItem(LANG === 'de' ? 'vocab-voice-de' : 'vocab-voice3') || 'null');
+    VOICE.name = s ? (s.name || '') : '';
   } catch (e) {}
 }
 function pickDefault() {
   try {
     if (!voices.length) loadVoices();
     if (!voices.some(v => v.name === VOICE.name)) {
-      const f = voices.find(v => v.name.indexOf('Moira') === 0) || voices.find(v => v.name.indexOf('Samantha') === 0) || voices.find(v => v.name.indexOf('Karen') === 0) || voices.find(v => v.name.indexOf('Tessa') === 0) || voices[0];
+      const pref = LANG === 'de' ? ['Anna', 'Petra', 'Markus', 'Helena', 'Google'] : ['Moira', 'Samantha', 'Karen', 'Tessa'];
+      let f = null; pref.some(n => (f = voices.find(v => v.name.indexOf(n) === 0))); f = f || voices[0];
       if (f) VOICE.name = f.name;
     }
   } catch (e) {}
@@ -3999,9 +4604,9 @@ function speak(t) {
   try {
     pickDefault();
     speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(t.split(' / ').join(', '));
+    const u = new SpeechSynthesisUtterance(t.split(' / ').join(', ').replace(/\|/g, ''));
     const v = voices.find(x => x.name === VOICE.name);
-    if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = 'en-GB'; }
+    if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = LANG === 'de' ? 'de-DE' : 'en-GB'; }
     u.rate = VOICE.rate;
     speechSynthesis.speak(u);
   } catch (e) {}
@@ -4131,10 +4736,14 @@ function quiz() {
 }
 
 function dictee() {
-  $('main').innerHTML = `<button class='btn soft' id='b1'>🔊 Écouter</button><br><input type='text' id='ans' autocomplete='off' autocapitalize='off' spellcheck='false' placeholder='Écris ici'><div class='sub' id='hint'></div><button class='btn' id='b2'>Vérifier ✔</button><button class='btn soft' id='b4'>💡 Indice</button><button class='btn alt' id='b3'>Passer ➜</button>`;
+  $('main').innerHTML = `<button class='btn soft' id='b1'>🔊 Écouter</button><br><input type='text' id='ans' autocomplete='off' autocapitalize='off' spellcheck='false' placeholder='Écris ici'>${LANG === 'de' ? `<div class='chips' style='justify-content:center'>${['ä','ö','ü','ß'].map(c => `<span class='chip umk' data-k='${c}'>${c}</span>`).join('')}</div>` : ''}<div class='sub' id='hint'></div><button class='btn' id='b2'>Vérifier ✔</button><button class='btn soft' id='b4'>💡 Indice</button><button class='btn alt' id='b3'>Passer ➜</button>`;
   $('b1').onclick = () => speak(sp(cur.en));
   $('b3').onclick = () => next();
   $('b4').onclick = () => { const e = sp(cur.en); $('hint').textContent = `${cur.fr} · commence par ${e[0]} · ${e.length} lettres`; };
+  document.querySelectorAll('.umk').forEach(k => {
+    k.onmousedown = e => e.preventDefault();
+    k.onclick = () => { const a = $('ans'), p = a.selectionStart == null ? a.value.length : a.selectionStart; a.value = a.value.slice(0, p) + k.dataset.k + a.value.slice(a.selectionEnd == null ? p : a.selectionEnd); a.focus(); try { a.setSelectionRange(p + 1, p + 1); } catch (e) {} };
+  });
   let done = false;
   const check = () => {
     const t = $('ans').value;
@@ -4194,6 +4803,7 @@ load();
 let th = 'ocean'; try { th = localStorage.getItem('vocab-theme4') || 'ocean'; } catch (e) {}
 if (!THEMES.some(x => x.id === th)) th = 'ocean';
 applyTheme(th);
+applyHeader();
 renderLevel();
 renderNav();
 renderFilters();
