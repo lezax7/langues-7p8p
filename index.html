@@ -54,6 +54,7 @@ h1 small{display:block;font-size:.66rem;letter-spacing:.18em;color:var(--title-s
 .lvstats span{font-size:.7rem;color:var(--mut);font-weight:800}
 #themes{display:flex;flex-direction:column;align-items:center;gap:8px;justify-content:center;align-items:center;margin:2px 0 4px;font-size:.75rem;color:var(--mut);font-weight:800}
 #themes .chip{padding:4px 11px;font-size:.82rem}
+#hflag{font-size:1.45rem;vertical-align:middle;margin-left:2px;filter:drop-shadow(0 2px 0 rgba(0,0,0,.15))}
 .langbar{display:flex;gap:8px;justify-content:center;margin:0 0 6px}
 .langbar .chip{padding:4px 14px;font-size:.9rem}
 .umk{font-size:1.2rem;padding:4px 16px}
@@ -172,6 +173,8 @@ body.t-neon input[type=text]{border-color:var(--main);border-radius:0}
 .lcard .lgrid{margin:4px 0 0;gap:4px}
 .lc{min-width:0}
 .lc.blank{background:repeating-linear-gradient(45deg,var(--lav) 0 5px,transparent 5px 10px);border-style:dashed;opacity:.45;box-shadow:none;cursor:default}
+.lhist{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;max-height:190px;overflow:auto;margin:6px 0}
+.lhist .chip{font-size:.8rem;padding:3px 10px}
 .lbig{font-size:3.2rem;font-weight:900;margin:4px 0;min-height:1.2em}
 .mc.done{background:var(--ok-bg);border-color:var(--ok);box-shadow:0 4px 0 var(--mint-d)}
 .wgrid{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;margin:10px 0}
@@ -188,7 +191,7 @@ canvas{position:fixed;left:0;top:0;pointer-events:none;z-index:4}
 <div id='deco'><span style='top:12%;left:6%;font-size:1.6rem;color:#ffb300'>✦</span><span style='top:30%;right:5%;font-size:1.2rem;color:#ff6fae;animation-delay:.6s'>♡</span><span style='top:55%;left:3%;font-size:1.1rem;color:#9d83e6;animation-delay:1.2s'>✦</span><span style='top:72%;right:7%;font-size:1.7rem;color:#ffb300;animation-delay:1.8s'>★</span><span style='top:88%;left:10%;font-size:1.3rem;color:#ff6fae;animation-delay:.9s'>♡</span><span style='top:8%;right:22%;font-size:1rem;color:#7be0b0;animation-delay:2.2s'>✦</span></div>
 <canvas id='fx'></canvas>
 <div id='app'>
-<header><h1>Level Up<small id='hsub'>ENGLISH VOCAB ・ NIVEAU +1</small></h1><div id='stars'>⭐ 0</div></header>
+<header><h1>Level Up <span id='hflag'>🇬🇧</span><small id='hsub'>ENGLISH VOCAB ・ NIVEAU +1</small></h1><div id='stars'>⭐ 0</div></header>
 <div id='themes'></div>
 <nav id='nav'></nav>
 <div id='filters'></div>
@@ -4280,6 +4283,7 @@ function applyTheme(t) {
 }
 function applyHeader() {
   const h = $('hsub'); if (h) h.textContent = LANG === 'de' ? 'DEUTSCH VOCAB ・ NIVEAU +1' : 'ENGLISH VOCAB ・ NIVEAU +1';
+  const f = $('hflag'); if (f) f.textContent = LANG === 'de' ? '🇩🇪' : '🇬🇧';
   try { document.documentElement.lang = 'fr'; } catch (e) {}
 }
 function setLang(l) {
@@ -4461,25 +4465,28 @@ function loto(max) {
   });
   const rows = card.map(r => r.filter(n => n !== null));
   const bag = shuffle(all);
-  let called = [], marked = {}, ms = 0, show = true, said = { q: 0, d: 0, c: 0 }, over = false;
-  const SPEEDS = [[0, 'Manuel'], [8000, 'Lent'], [5000, 'Moyen'], [3000, 'Rapide']];
+  let called = [], marked = {}, ms = 4000, auto = false, show = true, said = { q: 0, d: 0, c: 0 }, over = false;
   const rowsDone = () => rows.filter(r => r.every(n => marked[n])).length;
   const say1 = n => speak(String(n));
   function next() {
     if (over) return;
-    if (!bag.length) { lotoStop(); say('Tous les chiffres sont tombés ! On rejoue ? 😊'); draw(); return; }
-    const n = bag.pop(); called.push(n); say1(n); draw();
+    if (!bag.length) { lotoStop(); auto = false; say('Tous les chiffres sont tombés ! On rejoue ? 😊'); draw(); return; }
+    const n = bag.pop(); called.push(n); say1(n); if (auto) runTimer(); draw();
   }
-  function setSpeed(v) {
-    lotoStop(); ms = v;
-    if (ms && !over) { if (!called.length) next(); lotoT = setInterval(() => { if (!$('lt')) { lotoStop(); return; } next(); }, ms); }
-    draw();
+  function runTimer() {
+    lotoStop();
+    if (auto && !over) lotoT = setInterval(() => { if (!$('lt')) { lotoStop(); return; } next(); }, ms);
+  }
+  function setAuto(on) {
+    auto = on;
+    if (auto && !called.length) next();
+    runTimer(); draw();
   }
   function check() {
     const d = rowsDone();
     if (d >= 1 && !said.q) { said.q = 1; say('QUINE ! 🎉 Bravo !', 1); confetti(); toast('🎉 Quine !'); }
     if (d >= 2 && !said.d) { said.d = 1; say('DOUBLE QUINE ! 🎉🎉', 1); confetti(); toast('🎉 Double quine !'); }
-    if (d >= 3 && !said.c) { said.c = 1; over = true; lotoStop(); say('CARTON PLEIN ! 🏆 Champion·ne !', 1); confetti(); setTimeout(confetti, 700); toast('🏆 Carton !'); }
+    if (d >= 3 && !said.c) { said.c = 1; over = true; auto = false; lotoStop(); say('CARTON PLEIN ! 🏆 Champion·ne !', 1); confetti(); setTimeout(confetti, 700); toast('🏆 Carton !'); }
   }
   function draw() {
     const cur = called.length ? called[called.length - 1] : null;
@@ -4487,18 +4494,21 @@ function loto(max) {
       `<div class='sub'>Loto de 1 à ${max} · Tirés : ${called.length}/${max}</div>` +
       `<div class='lbig' style='font-size:2.6rem'>${cur === null ? '👂' : '🔊'}</div><div class='big' style='font-size:1.9rem;min-height:1.6em;word-break:break-word'>${cur !== null && show ? numWord(cur) : ''}</div>` +
       (over ? `<div><button class='btn' id='lnew'>Rejouer ➜</button></div>` :
-        `<div><button class='btn' id='lnext'>▶ Suivant</button> <button class='btn soft' id='lrep'>🔁 Répéter</button></div>`) +
-      `<div class='chips' style='justify-content:center'>` + SPEEDS.map(x => `<span class='chip ${ms === x[0] ? 'on' : ''}' data-s='${x[0]}'>${x[1]}</span>`).join('') +
-      `<span class='chip ${show ? 'on' : ''}' id='lshow'>👁 Mot écrit</span></div>` +
+        `<div><button class='btn' id='lnext'>▶ ${called.length ? 'Suivant' : 'Démarrer'}</button> <button class='btn soft' id='lrep'>🔁 Répéter</button></div><div><button class='btn alt' id='lauto'>${auto ? '⏸ Pause' : '⏱ Automatique'}</button></div>`) +
+      `<div class='chips' style='justify-content:center'>` + `<span class='sub' style='margin:0 4px'>Cadence :</span><span class='chip' id='lminus'>➖</span><span class='chip on' style='min-width:3.2em;text-align:center'>${ms / 1000} s</span><span class='chip' id='lplus'>➕</span>` +
+      `<span class='chip ${show ? 'on' : ''}' id='lshow'>👁 Mots écrits</span></div>` +
       `<div class='lcard'><div class='lt'>🎯 MA GRILLE DE LOTO</div><div class='lgrid' style='grid-template-columns:repeat(${cols},1fr);font-size:${cols === 9 ? '1rem' : cols === 7 ? '1.2rem' : '1.4rem'}'>` +
       card.map(r => r.map(n => n === null ? `<div class='lc blank'></div>` : `<button class='lc ${marked[n] ? 'on' : ''}' data-n='${n}' style='font-size:inherit;min-height:${cols === 9 ? 46 : 54}px'>${n}</button>`).join('')).join('') + `</div></div>` +
+      (show && called.length ? `<div class='sub' style='margin-top:8px'>Déjà tombés (${called.length}) :</div><div class='lhist'>` + called.slice().reverse().map((n, k) => `<span class='chip ${k === 0 ? 'on' : ''}'>${numWord(n)}</span>`).join('') + `</div>` : '') +
       `<div class='sub'>Quine : ${said.q ? '✅' : '⬜'} · Double quine : ${said.d ? '✅' : '⬜'} · Carton : ${said.c ? '✅' : '⬜'}</div></div>`;
     goBack();
     const nx = $('lnext'); if (nx) nx.onclick = () => next();
     const rp = $('lrep'); if (rp) rp.onclick = () => { if (called.length) say1(called[called.length - 1]); };
     const nw = $('lnew'); if (nw) nw.onclick = () => loto(max);
     $('lshow').onclick = () => { show = !show; draw(); };
-    document.querySelectorAll('[data-s]').forEach(c => { c.onclick = () => setSpeed(+c.dataset.s); });
+    const au = $('lauto'); if (au) au.onclick = () => setAuto(!auto);
+    $('lminus').onclick = () => { ms = Math.max(2000, ms - 1000); runTimer(); draw(); };
+    $('lplus').onclick = () => { ms = Math.min(15000, ms + 1000); runTimer(); draw(); };
     document.querySelectorAll('button.lc').forEach(b => { b.onclick = () => {
       const n = +b.dataset.n;
       if (marked[n] || over) return;
