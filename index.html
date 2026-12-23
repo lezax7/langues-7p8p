@@ -162,6 +162,12 @@ body.t-neon input[type=text]{border-color:var(--main);border-radius:0}
 .mc{min-height:74px;border:3px solid var(--bd);border-radius:18px;background:var(--lav);color:var(--lav-ink);font-size:1.4rem;font-weight:900;box-shadow:0 4px 0 var(--lav-d);cursor:pointer;padding:4px;word-break:break-word}
 .mc.up{background:var(--panel);color:var(--ink);font-size:.95rem;border-color:var(--edge);box-shadow:0 4px 0 var(--edge)}
 .mc.up.en{color:var(--bubble-ink)}
+.lgrid{display:grid;gap:7px;margin:10px 0}
+.lc{min-height:58px;border:3px solid var(--bd);border-radius:16px;background:var(--panel);color:var(--ink);font-size:1.35rem;font-weight:900;box-shadow:0 4px 0 var(--edge);cursor:pointer;padding:0}
+.lc.on{background:var(--ok-bg);border-color:var(--ok);box-shadow:0 4px 0 var(--mint-d)}
+.lc.shake{animation:lshake .35s}
+@keyframes lshake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.lbig{font-size:3.2rem;font-weight:900;margin:4px 0;min-height:1.2em}
 .mc.done{background:var(--ok-bg);border-color:var(--ok);box-shadow:0 4px 0 var(--mint-d)}
 .wgrid{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;margin:10px 0}
 .wc{aspect-ratio:1;border:2px solid var(--bd);border-radius:9px;background:var(--soft-btn);color:var(--ink);font-weight:900;font-size:.95rem;padding:0;cursor:pointer}
@@ -4398,14 +4404,98 @@ const gamePool = () => uniqWords(pool().filter(x => !isPhrase(x.en) && (LANG !==
 const backChip = `<div class='chips' style='justify-content:center'><span class='chip' id='gback'>← Les jeux</span></div>`;
 
 function jeux() {
+  lotoStop();
   $('main').innerHTML = `<div class='big' style='font-size:1.3rem'>À quoi on joue ?</div>
     <button class='btn' id='g1'>🔤 Le pendu</button><br>
     <button class='btn alt' id='g2'>🃏 Les paires</button><br>
-    <button class='btn soft' id='g3'>🔎 Les mots mêlés</button>
+    <button class='btn soft' id='g3'>🔎 Les mots mêlés</button><br>
+    <button class='btn' id='g4'>🎯 Le loto des chiffres</button>
     <div class='sub'>Les jeux utilisent les mots des unités cochées.</div>`;
   $('g1').onclick = () => { if (needWords(3)) pendu(); };
   $('g2').onclick = () => { if (needWords(6)) paires(); };
   $('g3').onclick = () => { if (needWords(4)) motsmeles(); };
+  $('g4').onclick = () => loto(0);
+}
+
+// ===== LOTO DES CHIFFRES =====
+const NW_EN = ['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'];
+const NT_EN = ['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
+const NW_DE = ['null','eins','zwei','drei','vier','fünf','sechs','sieben','acht','neun','zehn','elf','zwölf','dreizehn','vierzehn','fünfzehn','sechzehn','siebzehn','achtzehn','neunzehn'];
+const NT_DE = ['','','zwanzig','dreissig','vierzig','fünfzig','sechzig','siebzig','achtzig','neunzig'];
+function numWord(n) {
+  if (n === 100) return LANG === 'de' ? 'hundert' : 'one hundred';
+  if (n < 20) return (LANG === 'de' ? NW_DE : NW_EN)[n];
+  const t = Math.floor(n / 10), o = n % 10;
+  if (LANG === 'de') return o ? (o === 1 ? 'ein' : NW_DE[o]) + 'und' + NT_DE[t] : NT_DE[t];
+  return o ? NT_EN[t] + '-' + NW_EN[o] : NT_EN[t];
+}
+let lotoT = null;
+function lotoStop() { if (lotoT) { clearInterval(lotoT); lotoT = null; } }
+function loto(max) {
+  lotoStop();
+  if (!max) {
+    $('main').innerHTML = backChip + `<div class='big' style='font-size:1.3rem'>🎯 Loto des chiffres</div>
+      <div class='sub'>Écoute le chiffre en ${LT().adj} et touche-le sur ta grille.<br>Le chiffre s’affiche aussi en toutes lettres (tu peux le cacher pour t’entraîner à l’oreille).<br>Quine = 1 ligne, double quine = 2 lignes, carton = les 3 lignes !</div>
+      <button class='btn' data-m='20'>De 1 à 20</button><br>
+      <button class='btn alt' data-m='50'>De 1 à 50</button><br>
+      <button class='btn soft' data-m='100'>De 1 à 100</button>`;
+    goBack();
+    document.querySelectorAll('[data-m]').forEach(b => { b.onclick = () => loto(+b.dataset.m); });
+    say('Choisis les chiffres du loto 🎯');
+    return;
+  }
+  const cols = max === 20 ? 3 : max === 50 ? 4 : 5;
+  const all = Array.from({ length: max }, (_, i) => i + 1);
+  const mine = shuffle(all).slice(0, 3 * cols);
+  const rows = [0, 1, 2].map(r => mine.slice(r * cols, (r + 1) * cols).sort((a, b) => a - b));
+  const bag = shuffle(all);
+  let called = [], marked = {}, ms = 0, show = true, said = { q: 0, d: 0, c: 0 }, over = false;
+  const SPEEDS = [[0, 'Manuel'], [8000, 'Lent'], [5000, 'Moyen'], [3000, 'Rapide']];
+  const rowsDone = () => rows.filter(r => r.every(n => marked[n])).length;
+  const say1 = n => speak(String(n));
+  function next() {
+    if (over) return;
+    if (!bag.length) { lotoStop(); say('Tous les chiffres sont tombés ! On rejoue ? 😊'); draw(); return; }
+    const n = bag.pop(); called.push(n); say1(n); draw();
+  }
+  function setSpeed(v) {
+    lotoStop(); ms = v;
+    if (ms && !over) { if (!called.length) next(); lotoT = setInterval(() => { if (!$('lt')) { lotoStop(); return; } next(); }, ms); }
+    draw();
+  }
+  function check() {
+    const d = rowsDone();
+    if (d >= 1 && !said.q) { said.q = 1; say('QUINE ! 🎉 Bravo !', 1); confetti(); toast('🎉 Quine !'); }
+    if (d >= 2 && !said.d) { said.d = 1; say('DOUBLE QUINE ! 🎉🎉', 1); confetti(); toast('🎉 Double quine !'); }
+    if (d >= 3 && !said.c) { said.c = 1; over = true; lotoStop(); say('CARTON PLEIN ! 🏆 Champion·ne !', 1); confetti(); setTimeout(confetti, 700); toast('🏆 Carton !'); }
+  }
+  function draw() {
+    const cur = called.length ? called[called.length - 1] : null;
+    $('main').innerHTML = `<div id='lt'>` + backChip +
+      `<div class='sub'>Loto de 1 à ${max} · Tirés : ${called.length}/${max}</div>` +
+      `<div class='lbig'>${cur === null ? '👂' : (show ? cur : '🔊')}</div><div class='big' style='font-size:1.3rem;min-height:1.5em'>${cur !== null && show ? numWord(cur) : ''}</div>` +
+      (over ? `<div><button class='btn' id='lnew'>Rejouer ➜</button></div>` :
+        `<div><button class='btn' id='lnext'>▶ Suivant</button> <button class='btn soft' id='lrep'>🔁 Répéter</button></div>`) +
+      `<div class='chips' style='justify-content:center'>` + SPEEDS.map(x => `<span class='chip ${ms === x[0] ? 'on' : ''}' data-s='${x[0]}'>${x[1]}</span>`).join('') +
+      `<span class='chip ${show ? 'on' : ''}' id='lshow'>👁 Chiffre et mot</span></div>` +
+      `<div class='lgrid' style='grid-template-columns:repeat(${cols},1fr)'>` +
+      rows.map(r => r.map(n => `<button class='lc ${marked[n] ? 'on' : ''}' data-n='${n}'>${n}</button>`).join('')).join('') + `</div>` +
+      `<div class='sub'>Quine : ${said.q ? '✅' : '⬜'} · Double quine : ${said.d ? '✅' : '⬜'} · Carton : ${said.c ? '✅' : '⬜'}</div></div>`;
+    goBack();
+    const nx = $('lnext'); if (nx) nx.onclick = () => next();
+    const rp = $('lrep'); if (rp) rp.onclick = () => { if (called.length) say1(called[called.length - 1]); };
+    const nw = $('lnew'); if (nw) nw.onclick = () => loto(max);
+    $('lshow').onclick = () => { show = !show; draw(); };
+    document.querySelectorAll('[data-s]').forEach(c => { c.onclick = () => setSpeed(+c.dataset.s); });
+    document.querySelectorAll('.lc').forEach(b => { b.onclick = () => {
+      const n = +b.dataset.n;
+      if (marked[n] || over) return;
+      if (called.indexOf(n) < 0) { b.classList.add('shake'); say('Ce chiffre n\u2019est pas encore tombé, écoute bien 😉'); return; }
+      marked[n] = 1; check(); draw();
+    }; });
+  }
+  say(`Écoute bien : les chiffres arrivent en ${LT().adj} !`);
+  draw();
 }
 function needWords(n) {
   if (gamePool().length >= n) return true;
