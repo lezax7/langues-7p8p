@@ -4439,7 +4439,16 @@ function numWord(n) {
   if (LANG === 'de') return o ? (o === 1 ? 'ein' : NW_DE[o]) + 'und' + NT_DE[t] : NT_DE[t];
   return o ? NT_EN[t] + '-' + NW_EN[o] : NT_EN[t];
 }
-let lotoT = null;
+const FR_U = ['zéro','un','deux','trois','quatre','cinq','six','sept','huit','neuf','dix','onze','douze','treize','quatorze','quinze','seize','dix-sept','dix-huit','dix-neuf'];
+const FR_T = ['','','vingt','trente','quarante','cinquante','soixante','septante','huitante','nonante'];
+function frWord(n) {
+  if (n === 100) return 'cent';
+  if (n < 20) return FR_U[n];
+  const t = Math.floor(n / 10), o = n % 10;
+  if (!o) return FR_T[t];
+  return FR_T[t] + (o === 1 ? ' et un' : '-' + FR_U[o]);
+}
+let lotoT = null, flipT = null;
 function lotoStop() { if (lotoT) { clearInterval(lotoT); lotoT = null; } }
 function loto(max) {
   lotoStop();
@@ -4471,7 +4480,7 @@ function loto(max) {
   const rows = card.map(r => r.filter(n => n !== null));
   const bag = shuffle(all);
   let called = [], marked = {}, ms = 5000, auto = false, show = true, said = { q: 0, d: 0, c: 0 }, over = false;
-  let tStart = 0, pAt = 0, pausedMs = 0, instant = 0, early = 0, qAt = 0, dAt = 0, result = null;
+  let flip = null, tStart = 0, pAt = 0, pausedMs = 0, instant = 0, early = 0, qAt = 0, dAt = 0, result = null;
   const BKEY = `vocab-loto-best-${LANG}-${max}`;
   const resumeClock = () => { if (pAt) { pausedMs += Date.now() - pAt; pAt = 0; } };
   const rowsDone = () => rows.filter(r => r.every(n => marked[n])).length;
@@ -4520,13 +4529,17 @@ function loto(max) {
       `<div class='lcard'><div class='lt'>🎯 MA GRILLE DE LOTO</div><div class='lgrid' style='grid-template-columns:repeat(${cols},1fr);font-size:${cols === 9 ? '1rem' : cols === 7 ? '1.2rem' : '1.4rem'}'>` +
       card.map(r => r.map(n => n === null ? `<div class='lc blank'></div>` : `<button class='lc ${marked[n] ? 'on' : ''}' data-n='${n}' style='font-size:inherit;min-height:${cols === 9 ? 46 : 54}px'>${n}</button>`).join('')).join('') + `</div></div>` +
       `<div class='big' style='font-size:1.9rem;min-height:1.6em;word-break:break-word;margin:6px 0'>${cur !== null && show ? numWord(cur) : ''}</div>` +
-      (show && called.length ? `<div class='sub' style='margin-top:8px'>Déjà tombés (${called.length}) :</div><div class='lhist'>` + called.slice().reverse().map((n, k) => `<span class='chip ${k === 0 ? 'on' : ''}'>${numWord(n)}</span>`).join('') + `</div>` : '') +
+      (show && called.length ? `<div class='sub' style='margin-top:8px'>Déjà tombés (${called.length}) · touche un mot pour le voir en français</div><div class='lhist'>` + called.slice().reverse().map((n, k) => `<span class='chip lh ${k === 0 ? 'on' : ''}' data-w='${n}'>${flip && flip === n ? '🇫🇷 ' + frWord(n) : numWord(n)}</span>`).join('') + `</div>` : '') +
       `<div class='sub'>Quine : ${said.q ? '✅' : '⬜'} · Double quine : ${said.d ? '✅' : '⬜'} · Carton : ${said.c ? '✅' : '⬜'}</div></div>`;
     goBack();
     const nx = $('lnext'); if (nx) nx.onclick = () => { if (!called.length) setAuto(true); else next(); };
     const rp = $('lrep'); if (rp) rp.onclick = () => { if (called.length) say1(called[called.length - 1]); };
     const nw = $('lnew'); if (nw) nw.onclick = () => loto(max);
     $('lshow').onclick = () => { show = !show; draw(); };
+    document.querySelectorAll('.lh').forEach(c => { c.onclick = () => {
+      flip = +c.dataset.w; draw(); clearTimeout(flipT);
+      flipT = setTimeout(() => { flip = null; if ($('lt')) draw(); }, 2000);
+    }; });
     const au = $('lauto'); if (au) au.onclick = () => setAuto(!auto);
     $('lminus').onclick = () => { ms = Math.max(2000, ms - 1000); runTimer(); draw(); };
     $('lplus').onclick = () => { ms = Math.min(15000, ms + 1000); runTimer(); draw(); };
