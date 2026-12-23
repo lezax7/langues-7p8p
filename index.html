@@ -4507,7 +4507,6 @@ function loto(max) {
     const cur = called.length ? called[called.length - 1] : null;
     $('main').innerHTML = `<div id='lt'>` + backChip +
       `<div class='sub'>${isSim ? '🎧 Chiffres qui se ressemblent' : 'Loto de 1 à ' + max} · Tirés : ${called.length}/${all.length}</div>` +
-      `<div class='big' style='font-size:1.9rem;min-height:1.6em;word-break:break-word;margin:10px 0'>${cur !== null && show ? numWord(cur) : ''}</div>` +
       (over ? (result ? `<div class='lcard' style='text-align:left'><div class='lt' style='text-align:center'>🏆 TON BILAN</div>
         <div>⏱ Temps de jeu : <b>${Math.floor(result.secs / 60)} min ${result.secs % 60} s</b></div>
         <div>🎲 Chiffres tirés : <b>${result.draws}</b></div>
@@ -4520,6 +4519,7 @@ function loto(max) {
       `<span class='chip ${show ? 'on' : ''}' id='lshow'>👁 Mots écrits</span></div>` +
       `<div class='lcard'><div class='lt'>🎯 MA GRILLE DE LOTO</div><div class='lgrid' style='grid-template-columns:repeat(${cols},1fr);font-size:${cols === 9 ? '1rem' : cols === 7 ? '1.2rem' : '1.4rem'}'>` +
       card.map(r => r.map(n => n === null ? `<div class='lc blank'></div>` : `<button class='lc ${marked[n] ? 'on' : ''}' data-n='${n}' style='font-size:inherit;min-height:${cols === 9 ? 46 : 54}px'>${n}</button>`).join('')).join('') + `</div></div>` +
+      `<div class='big' style='font-size:1.9rem;min-height:1.6em;word-break:break-word;margin:6px 0'>${cur !== null && show ? numWord(cur) : ''}</div>` +
       (show && called.length ? `<div class='sub' style='margin-top:8px'>Déjà tombés (${called.length}) :</div><div class='lhist'>` + called.slice().reverse().map((n, k) => `<span class='chip ${k === 0 ? 'on' : ''}'>${numWord(n)}</span>`).join('') + `</div>` : '') +
       `<div class='sub'>Quine : ${said.q ? '✅' : '⬜'} · Double quine : ${said.d ? '✅' : '⬜'} · Carton : ${said.c ? '✅' : '⬜'}</div></div>`;
     goBack();
