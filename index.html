@@ -167,6 +167,11 @@ body.t-neon input[type=text]{border-color:var(--main);border-radius:0}
 .lc.on{background:var(--ok-bg);border-color:var(--ok);box-shadow:0 4px 0 var(--mint-d)}
 .lc.shake{animation:lshake .35s}
 @keyframes lshake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.lcard{border:4px solid var(--edge);border-radius:20px;padding:8px 8px 10px;background:var(--panel);box-shadow:0 5px 0 var(--edge);margin:10px 0}
+.lcard .lt{font-weight:900;letter-spacing:.18em;font-size:.8rem;color:var(--bubble-ink);margin-bottom:4px}
+.lcard .lgrid{margin:4px 0 0;gap:4px}
+.lc{min-width:0}
+.lc.blank{background:repeating-linear-gradient(45deg,var(--lav) 0 5px,transparent 5px 10px);border-style:dashed;opacity:.45;box-shadow:none;cursor:default}
 .lbig{font-size:3.2rem;font-weight:900;margin:4px 0;min-height:1.2em}
 .mc.done{background:var(--ok-bg);border-color:var(--ok);box-shadow:0 4px 0 var(--mint-d)}
 .wgrid{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;margin:10px 0}
@@ -4435,7 +4440,7 @@ function loto(max) {
   lotoStop();
   if (!max) {
     $('main').innerHTML = backChip + `<div class='big' style='font-size:1.3rem'>🎯 Loto des chiffres</div>
-      <div class='sub'>Écoute le chiffre en ${LT().adj} et touche-le sur ta grille.<br>Le chiffre s’affiche aussi en toutes lettres (tu peux le cacher pour t’entraîner à l’oreille).<br>Quine = 1 ligne, double quine = 2 lignes, carton = les 3 lignes !</div>
+      <div class='sub'>Écoute le chiffre en ${LT().adj} et touche-le sur ta grille.<br>Le chiffre tiré s’écrit en toutes lettres (tu peux aussi le cacher pour jouer à l’oreille).<br>Quine = 1 ligne, double quine = 2 lignes, carton = les 3 lignes !</div>
       <button class='btn' data-m='20'>De 1 à 20</button><br>
       <button class='btn alt' data-m='50'>De 1 à 50</button><br>
       <button class='btn soft' data-m='100'>De 1 à 100</button>`;
@@ -4444,10 +4449,17 @@ function loto(max) {
     say('Choisis les chiffres du loto 🎯');
     return;
   }
-  const cols = max === 20 ? 3 : max === 50 ? 4 : 5;
+  const cols = max === 20 ? 5 : max === 50 ? 7 : 9, per = max === 20 ? 3 : max === 50 ? 4 : 5;
   const all = Array.from({ length: max }, (_, i) => i + 1);
-  const mine = shuffle(all).slice(0, 3 * cols);
-  const rows = [0, 1, 2].map(r => mine.slice(r * cols, (r + 1) * cols).sort((a, b) => a - b));
+  const binSz = Math.ceil(max / cols);
+  const card = [0, 1, 2].map(() => Array(cols).fill(null));
+  const colRows = Array.from({ length: cols }, () => []);
+  [0, 1, 2].forEach(r => shuffle(Array.from({ length: cols }, (_, c) => c)).slice(0, per).forEach(c => colRows[c].push(r)));
+  colRows.forEach((rs, c) => {
+    const bin = all.filter(n => Math.floor((n - 1) / binSz) === c);
+    shuffle(bin).slice(0, rs.length).sort((a, b) => a - b).forEach((n, k) => { card[rs[k]][c] = n; });
+  });
+  const rows = card.map(r => r.filter(n => n !== null));
   const bag = shuffle(all);
   let called = [], marked = {}, ms = 0, show = true, said = { q: 0, d: 0, c: 0 }, over = false;
   const SPEEDS = [[0, 'Manuel'], [8000, 'Lent'], [5000, 'Moyen'], [3000, 'Rapide']];
@@ -4473,13 +4485,13 @@ function loto(max) {
     const cur = called.length ? called[called.length - 1] : null;
     $('main').innerHTML = `<div id='lt'>` + backChip +
       `<div class='sub'>Loto de 1 à ${max} · Tirés : ${called.length}/${max}</div>` +
-      `<div class='lbig'>${cur === null ? '👂' : (show ? cur : '🔊')}</div><div class='big' style='font-size:1.3rem;min-height:1.5em'>${cur !== null && show ? numWord(cur) : ''}</div>` +
+      `<div class='lbig' style='font-size:2.6rem'>${cur === null ? '👂' : '🔊'}</div><div class='big' style='font-size:1.9rem;min-height:1.6em;word-break:break-word'>${cur !== null && show ? numWord(cur) : ''}</div>` +
       (over ? `<div><button class='btn' id='lnew'>Rejouer ➜</button></div>` :
         `<div><button class='btn' id='lnext'>▶ Suivant</button> <button class='btn soft' id='lrep'>🔁 Répéter</button></div>`) +
       `<div class='chips' style='justify-content:center'>` + SPEEDS.map(x => `<span class='chip ${ms === x[0] ? 'on' : ''}' data-s='${x[0]}'>${x[1]}</span>`).join('') +
-      `<span class='chip ${show ? 'on' : ''}' id='lshow'>👁 Chiffre et mot</span></div>` +
-      `<div class='lgrid' style='grid-template-columns:repeat(${cols},1fr)'>` +
-      rows.map(r => r.map(n => `<button class='lc ${marked[n] ? 'on' : ''}' data-n='${n}'>${n}</button>`).join('')).join('') + `</div>` +
+      `<span class='chip ${show ? 'on' : ''}' id='lshow'>👁 Mot écrit</span></div>` +
+      `<div class='lcard'><div class='lt'>🎯 MA GRILLE DE LOTO</div><div class='lgrid' style='grid-template-columns:repeat(${cols},1fr);font-size:${cols === 9 ? '1rem' : cols === 7 ? '1.2rem' : '1.4rem'}'>` +
+      card.map(r => r.map(n => n === null ? `<div class='lc blank'></div>` : `<button class='lc ${marked[n] ? 'on' : ''}' data-n='${n}' style='font-size:inherit;min-height:${cols === 9 ? 46 : 54}px'>${n}</button>`).join('')).join('') + `</div></div>` +
       `<div class='sub'>Quine : ${said.q ? '✅' : '⬜'} · Double quine : ${said.d ? '✅' : '⬜'} · Carton : ${said.c ? '✅' : '⬜'}</div></div>`;
     goBack();
     const nx = $('lnext'); if (nx) nx.onclick = () => next();
@@ -4487,7 +4499,7 @@ function loto(max) {
     const nw = $('lnew'); if (nw) nw.onclick = () => loto(max);
     $('lshow').onclick = () => { show = !show; draw(); };
     document.querySelectorAll('[data-s]').forEach(c => { c.onclick = () => setSpeed(+c.dataset.s); });
-    document.querySelectorAll('.lc').forEach(b => { b.onclick = () => {
+    document.querySelectorAll('button.lc').forEach(b => { b.onclick = () => {
       const n = +b.dataset.n;
       if (marked[n] || over) return;
       if (called.indexOf(n) < 0) { b.classList.add('shake'); say('Ce chiffre n\u2019est pas encore tombé, écoute bien 😉'); return; }
